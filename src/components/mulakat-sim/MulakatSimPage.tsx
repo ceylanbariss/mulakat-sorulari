@@ -1,7 +1,6 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { useAppStore } from '../../store/useAppStore'
 import { useAuthStore } from '../../store/useAuthStore'
 import { useMulakatStore } from '../../store/useMulakatStore'
@@ -10,8 +9,9 @@ import { Step1Upload } from './Step1Upload'
 import { Step2TypeSelect } from './Step2TypeSelect'
 import { Step3Chat } from './Step3Chat'
 import { HistoryPanel } from './HistoryPanel'
-import { SplineScene } from '../ui/SplineScene'
-import { Spotlight } from '../ui/Spotlight'
+import { OdaTuvali } from '../oda/OdaTuvali'
+
+const ODA = { soru: 'Bize biraz kendinden bahseder misin?', cevap: '', dosyalar: [] }
 
 export function MulakatSimPage() {
   const theme = useAppStore((s) => s.theme)
@@ -48,15 +48,12 @@ export function MulakatSimPage() {
     }
   }
 
-  const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)'
-  const cardBorder = d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)'
-  const cardShadow = '0 4px 24px rgba(0,0,0,0.07)'
 
   // ── Auth yükleniyor ──
   if (authLoading) {
     return (
       <div style={{ minHeight: '100vh', paddingTop: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: '3px solid rgba(99,102,241,0.2)', borderTopColor: '#6366f1', animation: 'spin 0.8s linear infinite' }} />
+        <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: '3px solid rgba(28,133,120,0.2)', borderTopColor: '#1C8578', animation: 'spin 0.8s linear infinite' }} />
       </div>
     )
   }
@@ -64,28 +61,27 @@ export function MulakatSimPage() {
   // ── Giriş yapılmamış ──
   if (!user) {
     return (
-      <div style={{ minHeight: '100vh', paddingTop: '120px', paddingBottom: '80px' }}>
-        <div style={{ maxWidth: '560px', margin: '0 auto', padding: '0 24px' }}>
+      <div className="kap sayfa">
+        <div className="iki-yan">
+          <div className="iki-yan__oda"><OdaTuvali icerik={ODA} ilerleme={0.4} className="oda__tuval" /></div>
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            style={{ background: cardBg, border: cardBorder, boxShadow: cardShadow, borderRadius: '24px', textAlign: 'center', padding: '64px 40px' }}
+            
           >
-            <div style={{ fontSize: '64px', marginBottom: '24px', lineHeight: 1 }}>🤖</div>
-            <h2 style={{ fontSize: '24px', fontWeight: 800, color: d ? 'white' : '#0f172a', marginBottom: '12px', letterSpacing: '-0.02em' }}>
-              AI Mülakat Simülasyonu
-            </h2>
-            <p style={{ fontSize: '15px', color: d ? 'rgba(148,163,184,0.75)' : 'rgba(71,85,105,0.75)', maxWidth: '360px', margin: '0 auto 32px', lineHeight: 1.75 }}>
-              CV'nizi yükleyip yapay zeka ile gerçekçi mülakat pratiği yapmak için giriş yapın.
+            <h1 className="baslik" style={{ fontSize: 'clamp(38px, 5vw, 68px)' }}>
+              Provaya başlamak için giriş yap
+            </h1>
+            <p style={{ fontSize: 18, color: 'var(--muted)', maxWidth: '26em', margin: '22px 0 32px', lineHeight: 1.55 }}>
+              CV'ni yükle, başvurduğun ilanı ekle. Sorular sana göre hazırlansın, sonuçların hesabında kalsın.
             </p>
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <Link
                 to="/giris"
-                className="btn-gradient-bg"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '14px', fontSize: '14px', fontWeight: 700, boxShadow: '0 8px 24px rgba(99,102,241,0.35)', textDecoration: 'none' }}
+                className="btn-ana"
               >
-                Giriş Yap <ArrowRight size={16} />
+                Giriş yap
               </Link>
             </div>
           </motion.div>
@@ -104,7 +100,7 @@ export function MulakatSimPage() {
 
   return (
     /* Sayfa scroll'una izin verir; kart viewport'a kilitli kalır */
-    <div style={{ minHeight: '100vh', paddingTop: '80px', paddingBottom: '40px', boxSizing: 'border-box', overflowX: 'hidden' }}>
+    <div style={{ minHeight: '100vh', paddingTop: '96px', paddingBottom: '40px', boxSizing: 'border-box', overflowX: 'hidden' }}>
       <div style={{ maxWidth: '1400px', width: '100%', margin: '0 auto', padding: '0 24px' }}>
 
         {/* ── Tek büyük kart: viewport yüksekliğine kilitli ── */}
@@ -116,13 +112,8 @@ export function MulakatSimPage() {
               : { minHeight: 'min(calc(100vh - 100px), 900px)' }),
             position: 'relative',
           }}>
-          <Spotlight
-            className="-top-40 left-0 md:left-60 md:-top-20"
-            fill="white"
-          />
-
           {/* ── Sol: form içeriği ── */}
-          <div className="w-full lg:w-3/5" style={{ minWidth: 0, minHeight: 0, padding: step === 3 ? '12px 20px' : '16px 28px', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', justifyContent: step === 3 ? 'flex-start' : 'center', overflow: step === 3 ? 'hidden' : 'visible' }}>
+          <div className="w-full lg:w-3/5" style={{ minWidth: 0, minHeight: 0, padding: step === 3 ? '12px 0' : '16px 0', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', justifyContent: step === 3 ? 'flex-start' : 'center', overflow: step === 3 ? 'hidden' : 'visible' }}>
             {/* Başlık — step 3'te gizli */}
             {step !== 3 && (
               <motion.div
@@ -132,10 +123,10 @@ export function MulakatSimPage() {
                 className="px-4 sm:px-8"
                 style={{ marginBottom: '12px', textAlign: 'center' }}
               >
-                <h1 style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)', fontWeight: 900, color: 'white', letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '6px' }}>
+                <h1 style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)', fontWeight: 680, color: 'var(--text)', letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '6px' }}>
                   AI Mülakat Simülasyonu
                 </h1>
-                <p style={{ fontSize: '13px', color: 'rgba(148,163,184,0.65)' }}>
+                <p style={{ fontSize: '15px', color: 'var(--muted)' }}>
                   {stepDescs[step - 1]}
                 </p>
               </motion.div>
@@ -150,11 +141,11 @@ export function MulakatSimPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className={step === 3 ? 'p-0' : 'p-4 sm:p-6'}
+              className={step === 3 ? 'p-0' : 'py-4 sm:p-6'}
               style={{ marginTop: step === 3 ? 0 : '6px', ...(step === 3 ? { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}) }}
             >
               {step !== 3 && (
-                <h2 style={{ fontSize: '16px', fontWeight: 800, color: d ? 'white' : '#0f172a', marginBottom: '16px', letterSpacing: '-0.01em' }}>
+                <h2 style={{ fontSize: '16px', fontWeight: 680, color: d ? 'white' : '#102B2A', marginBottom: '16px', letterSpacing: '-0.01em' }}>
                   {stepTitles[step - 1]}
                 </h2>
               )}
@@ -171,15 +162,9 @@ export function MulakatSimPage() {
             </motion.div>
           </div>
 
-          {/* ── Sağ: Spline robot (mobilde gizli, kart yüksekliğini doldurur) ── */}
-          <div
-            className="hidden lg:block lg:w-2/5"
-            style={{ flexShrink: 0 }}
-          >
-            <SplineScene
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-              className="w-full h-full"
-            />
+          {/* ── Sağ: mülakat odası, soru sorulan an ── */}
+          <div className="hidden lg:block lg:w-2/5" style={{ flexShrink: 0, position: 'relative', borderRadius: 10, overflow: 'hidden', background: 'var(--petrol)' }}>
+            <OdaTuvali icerik={ODA} ilerleme={0.4} className="oda__tuval" />
           </div>
 
         </div>

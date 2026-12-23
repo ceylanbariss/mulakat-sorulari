@@ -6,13 +6,13 @@ import { useAuthStore } from '../../store/useAuthStore'
 import { logout } from '../../lib/auth'
 
 const S = {
-  page:    { background: '#0a0f1e', minHeight: '100vh' } as React.CSSProperties,
-  sidebar: { width: 240, background: '#0d1117', borderRight: '1px solid rgba(255,255,255,0.06)', display: 'flex', flexDirection: 'column' as const, height: '100vh', position: 'sticky' as const, top: 0 },
+  page:    { background: '#0A2928', minHeight: '100vh' } as React.CSSProperties,
+  sidebar: { width: 240, background: '#0A2928', borderRight: '1px solid rgba(255,255,255,0.06)', display: 'flex', flexDirection: 'column' as const, height: '100vh', position: 'sticky' as const, top: 0 },
   logoBox: { padding: '20px 20px 16px', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: 10 },
-  logoIcon:{ width: 34, height: 34, borderRadius: 10, background: 'linear-gradient(135deg, #06b6d4, #8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 0 16px rgba(6,182,212,0.3)' },
+  logoIcon:{ width: 34, height: 34, borderRadius: 6, background: '#1C8578', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: 'none' },
   navArea: { flex: 1, overflowY: 'auto' as const, padding: '12px 10px' },
   userBox: { padding: '12px 10px', borderTop: '1px solid rgba(255,255,255,0.06)' },
-  avatar:  { width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, #06b6d4, #8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12, fontWeight: 700, flexShrink: 0 },
+  avatar:  { width: 32, height: 32, borderRadius: '50%', background: '#1C8578', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12, fontWeight: 700, flexShrink: 0 },
   main:    { flex: 1, minWidth: 0, overflow: 'auto' },
 }
 
@@ -27,24 +27,24 @@ function NavItem({ id, label, icon: Icon, path }: { id: string; label: string; i
         alignItems: 'center',
         gap: 10,
         padding: '9px 12px',
-        borderRadius: 8,
+        borderRadius: 6,
         marginBottom: 2,
         fontSize: 13,
         fontWeight: 500,
         textDecoration: 'none',
         transition: 'all 0.15s ease',
         cursor: 'pointer',
-        borderLeft: isActive ? '2px solid #06b6d4' : '2px solid transparent',
-        background: isActive ? 'rgba(6,182,212,0.08)' : 'transparent',
-        color: isActive ? '#06b6d4' : '#94a3b8',
+        borderLeft: isActive ? '2px solid #1C8578' : '2px solid transparent',
+        background: isActive ? 'rgba(28,133,120,0.08)' : 'transparent',
+        color: isActive ? '#1C8578' : '#93AAA6',
       })}
       onMouseEnter={e => {
         const el = e.currentTarget as HTMLElement
-        if (!el.dataset.active) { el.style.background = 'rgba(255,255,255,0.04)'; el.style.color = '#e2e8f0' }
+        if (!el.dataset.active) { el.style.background = 'rgba(255,255,255,0.04)'; el.style.color = '#DCE5E3' }
       }}
       onMouseLeave={e => {
         const el = e.currentTarget as HTMLElement
-        if (!el.dataset.active) { el.style.background = 'transparent'; el.style.color = '#94a3b8' }
+        if (!el.dataset.active) { el.style.background = 'transparent'; el.style.color = '#93AAA6' }
       }}
     >
       {({ isActive }) => (
@@ -78,11 +78,11 @@ export function AdminLayout() {
         <img src="/logo.png" alt="logo" style={{ width: 44, height: 44, objectFit: 'contain', flexShrink: 0 }} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <p style={{ color: '#fff', fontWeight: 700, fontSize: 13, lineHeight: 1.2 }}>Admin Panel</p>
-          <p style={{ color: '#64748b', fontSize: 11, lineHeight: 1.3 }}>Mülakat Soruları</p>
+          <p style={{ color: '#5F7875', fontSize: 11, lineHeight: 1.3 }}>Mülakat Soruları</p>
         </div>
         <button
           onClick={() => setMobileOpen(false)}
-          style={{ color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', padding: 4, display: 'none' }}
+          style={{ color: '#5F7875', background: 'none', border: 'none', cursor: 'pointer', padding: 4, display: 'none' }}
           className="md-hide-close"
         >
           <X size={16} />
@@ -91,7 +91,7 @@ export function AdminLayout() {
 
       {/* Nav */}
       <nav style={S.navArea}>
-        <p style={{ color: '#334155', fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', padding: '0 12px', marginBottom: 8 }}>
+        <p style={{ color: '#24504D', fontSize: 10, fontWeight: 700, letterSpacing: 'normal', textTransform: 'none', padding: '0 12px', marginBottom: 8 }}>
           MENÜ
         </p>
         {ADMIN_MODULES.map(m => (
@@ -101,20 +101,20 @@ export function AdminLayout() {
 
       {/* User */}
       <div style={S.userBox}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 8, background: 'rgba(255,255,255,0.03)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.03)' }}>
           <div style={S.avatar}>{initials}</div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ color: '#e2e8f0', fontSize: 12, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <p style={{ color: '#DCE5E3', fontSize: 12, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {user?.displayName ?? user?.email}
             </p>
-            <p style={{ color: '#06b6d4', fontSize: 10, fontWeight: 600 }}>Admin</p>
+            <p style={{ color: '#1C8578', fontSize: 10, fontWeight: 600 }}>Admin</p>
           </div>
           <button
             onClick={handleLogout}
             title="Çıkış Yap"
-            style={{ color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', padding: 4, borderRadius: 6, transition: 'color 0.15s' }}
-            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = '#ef4444')}
-            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = '#64748b')}
+            style={{ color: '#5F7875', background: 'none', border: 'none', cursor: 'pointer', padding: 4, borderRadius: 6, transition: 'color 0.15s' }}
+            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = '#C8452F')}
+            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = '#5F7875')}
           >
             <LogOut size={14} />
           </button>
@@ -133,7 +133,7 @@ export function AdminLayout() {
       {/* Mobile Overlay */}
       {mobileOpen && (
         <div
-          style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'rgba(0,0,0,0.7)', backdropFilter: 'none' }}
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -159,12 +159,12 @@ export function AdminLayout() {
       <div style={S.main}>
         {/* Mobile top bar */}
         <div
-          style={{ background: '#0d1117', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12 }}
+          style={{ background: '#0A2928', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12 }}
           className="md:hidden sticky top-0 z-30"
         >
           <button
             onClick={() => setMobileOpen(true)}
-            style={{ background: 'rgba(255,255,255,0.06)', border: 'none', borderRadius: 8, padding: 6, cursor: 'pointer', color: '#94a3b8' }}
+            style={{ background: 'rgba(255,255,255,0.06)', border: 'none', borderRadius: 6, padding: 6, cursor: 'pointer', color: '#93AAA6' }}
           >
             <Menu size={18} />
           </button>

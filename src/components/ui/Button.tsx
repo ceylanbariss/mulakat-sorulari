@@ -11,7 +11,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-blue-500 hover:bg-blue-600 text-white shadow-sm shadow-blue-200 dark:shadow-blue-900',
+    'bg-[#F5B32E] hover:bg-[#FFC54D] text-[#102B2A]',
   ghost:
     'bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300',
   outline:
@@ -37,7 +37,7 @@ export function Button({
     <button
       className={cn(
         'inline-flex items-center justify-center gap-2 rounded-xl font-medium',
-        'transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed',
+        'transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed',
         variants[variant],
         sizes[size],
         className

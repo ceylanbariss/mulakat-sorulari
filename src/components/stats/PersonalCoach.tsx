@@ -17,7 +17,7 @@ const MODE_ICONS: Record<string, React.ElementType> = {
   flashcard: CreditCard, quiz: ListChecks, written: PenLine,
 }
 const MODE_COLORS: Record<string, string> = {
-  flashcard: '#f97316', quiz: '#6366f1', written: '#10b981',
+  flashcard: '#D9702B', quiz: '#1C8578', written: '#4C8F3F',
 }
 
 // ── Algorithm Types ───────────────────────────────────────────────────────────
@@ -65,22 +65,22 @@ function analyzeWeakTopics(categoryStats: CategoryStat[]): WeakTopic[] {
   for (const cat of categoryStats) {
     if (cat.score < 60) {
       results.push({
-        category: cat.category, score: cat.score, priority: 'Kritik', color: '#ef4444',
+        category: cat.category, score: cat.score, priority: 'Kritik', color: '#C8452F',
         text: `${CATEGORY_LABELS[cat.category] ?? cat.category} alanında ciddi eksikler var. Temel kavramları tekrar gözden geçir.`,
       })
     } else if (cat.score < 80) {
       results.push({
-        category: cat.category, score: cat.score, priority: 'Geliştirilmeli', color: '#f97316',
+        category: cat.category, score: cat.score, priority: 'Geliştirilmeli', color: '#D9702B',
         text: `${CATEGORY_LABELS[cat.category] ?? cat.category} alanında gelişime açık noktalar mevcut. Pratik yapmaya devam et.`,
       })
     } else {
-      results.push({ category: cat.category, score: cat.score, priority: 'İyi', color: '#10b981', text: '' })
+      results.push({ category: cat.category, score: cat.score, priority: 'İyi', color: '#4C8F3F', text: '' })
     }
   }
 
   for (const cat of ALL_CATEGORIES) {
     if (!studied.has(cat)) {
-      results.push({ category: cat, score: null, priority: 'Henüz başlanmadı', color: '#64748b', text: '' })
+      results.push({ category: cat, score: null, priority: 'Henüz başlanmadı', color: '#5F7875', text: '' })
     }
   }
 
@@ -102,7 +102,7 @@ function computeCategoryWrongs(sessions: TrainingSession[]): CategoryWrong[] {
       const level: CategoryWrong['level'] =
         v.totalWrong >= 10 || wrongRate >= 40 ? 'kritik' :
         v.totalWrong >= 5 || wrongRate >= 25 ? 'gelistir' : 'dikkat'
-      const color = level === 'kritik' ? '#ef4444' : level === 'gelistir' ? '#f97316' : '#f59e0b'
+      const color = level === 'kritik' ? '#C8452F' : level === 'gelistir' ? '#D9702B' : '#D08A0E'
       const badgeText = level === 'kritik' ? 'Kritik' : level === 'gelistir' ? 'Gözden Geçir' : 'Dikkat Et'
       const catName = CATEGORY_LABELS[cat] ?? cat
       const text =
@@ -219,8 +219,8 @@ export function PersonalCoach({ stats, d }: Props) {
 
   const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)'
   const cardBorder = d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)'
-  const textPrimary = d ? 'rgba(226,232,240,0.9)' : '#0f172a'
-  const textSecondary = d ? 'rgba(148,163,184,0.7)' : 'rgba(71,85,105,0.8)'
+  const textPrimary = d ? 'rgba(220,229,227,0.9)' : '#102B2A'
+  const textSecondary = d ? 'rgba(160,184,179,0.92)' : 'rgba(63,92,89,0.92)'
   const divider = d ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)'
 
   const insufficient = stats.totalSessions < 2
@@ -239,16 +239,16 @@ export function PersonalCoach({ stats, d }: Props) {
   const goals = generateGoals(stats.totalSessions, stats.avgScore)
 
   const subLabel = (color: string) => ({
-    fontSize: '11px' as const,
+    fontSize: '13px' as const,
     fontWeight: 700,
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.1em',
+    textTransform: 'none' as const,
+    letterSpacing: 'normal',
     color,
     marginBottom: '14px',
   })
 
   const innerCard = (accentColor: string) => ({
-    borderRadius: '16px',
+    borderRadius: '10px',
     padding: '20px',
     background: d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.025)',
     borderTop: `1px solid ${accentColor}25`,
@@ -262,12 +262,12 @@ export function PersonalCoach({ stats, d }: Props) {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.5, duration: 0.5 }}
-      style={{ marginTop: '32px', background: cardBg, border: cardBorder, borderRadius: '20px', padding: '28px', boxShadow: '0 4px 24px rgba(0,0,0,0.07)' }}
+      style={{ marginTop: '32px', background: cardBg, border: cardBorder, borderRadius: '10px', padding: '28px', boxShadow: '0 4px 24px rgba(0,0,0,0.07)' }}
     >
       {/* ── Header ── */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '18px', fontWeight: 800, color: textPrimary, display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
-          <Zap size={20} style={{ color: '#f59e0b' }} />
+        <h2 style={{ fontSize: '18px', fontWeight: 680, color: textPrimary, display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
+          <Zap size={20} style={{ color: '#D08A0E' }} />
           Kişisel Koç
         </h2>
         {state !== 'done' && (
@@ -276,10 +276,10 @@ export function PersonalCoach({ stats, d }: Props) {
             disabled={state === 'loading' || insufficient}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: '10px 20px', borderRadius: '12px',
-              background: insufficient ? (d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)') : 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+              padding: '10px 20px', borderRadius: '8px',
+              background: insufficient ? (d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)') : '#1C8578',
               color: insufficient ? textSecondary : 'white',
-              fontSize: '14px', fontWeight: 700,
+              fontSize: '16px', fontWeight: 700,
               border: 'none', cursor: insufficient ? 'not-allowed' : 'pointer',
               opacity: state === 'loading' ? 0.7 : 1, transition: 'opacity 0.2s',
             }}
@@ -297,8 +297,7 @@ export function PersonalCoach({ stats, d }: Props) {
       {/* ── Insufficient data ── */}
       {insufficient && (
         <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-          <div style={{ fontSize: '48px', marginBottom: '12px', lineHeight: 1 }}>🤖</div>
-          <p style={{ fontSize: '14px', color: textSecondary, lineHeight: 1.7, margin: 0 }}>
+          <p style={{ fontSize: '16px', color: textSecondary, lineHeight: 1.7, margin: 0 }}>
             En az 2 antrenman tamamladıktan sonra analiz yapılabilir.
           </p>
         </div>
@@ -307,11 +306,10 @@ export function PersonalCoach({ stats, d }: Props) {
       {/* ── Idle state ── */}
       {!insufficient && state === 'idle' && (
         <div style={{ textAlign: 'center', padding: '32px 20px' }}>
-          <div style={{ fontSize: '48px', marginBottom: '12px', lineHeight: 1 }}>🤖</div>
-          <p style={{ fontSize: '14px', color: textSecondary, lineHeight: 1.75, margin: 0 }}>
+          <p style={{ fontSize: '16px', color: textSecondary, lineHeight: 1.75, margin: 0 }}>
             Antrenman verilerini analiz ederek sana özel öneriler, hedefler ve hata pattern'leri çıkartıyorum.
             <br />
-            <span style={{ fontWeight: 600, color: d ? 'rgba(148,163,184,0.9)' : '#475569' }}>
+            <span style={{ fontWeight: 600, color: d ? 'rgba(160,184,179,0.92)' : '#3F5C59' }}>
               Başlamak için "Analiz Et" butonuna tıkla.
             </span>
           </p>
@@ -327,24 +325,24 @@ export function PersonalCoach({ stats, d }: Props) {
             <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: '16px' }}>
 
               {/* Card 1 — Zayıf Konular */}
-              <div style={innerCard('#ef4444')}>
-                <p style={subLabel('#ef4444')}>Zayıf Konular</p>
+              <div style={innerCard('#C8452F')}>
+                <p style={subLabel('#C8452F')}>Zayıf Konular</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {weakTopics.map(topic => (
                     <div key={topic.category}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: topic.text ? '4px' : 0 }}>
-                        <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: topic.color + '20', color: topic.color, flexShrink: 0 }}>
+                        <span style={{ fontSize: '12px', fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: topic.color + '20', color: topic.color, flexShrink: 0 }}>
                           {topic.priority}
                         </span>
-                        <span style={{ fontSize: '13px', fontWeight: 600, color: textPrimary, flex: 1 }}>
+                        <span style={{ fontSize: '15px', fontWeight: 600, color: textPrimary, flex: 1 }}>
                           {CATEGORY_LABELS[topic.category] ?? topic.category}
                         </span>
                         {topic.score !== null && (
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: topic.color, flexShrink: 0 }}>%{topic.score}</span>
+                          <span style={{ fontSize: '14px', fontWeight: 700, color: topic.color, flexShrink: 0 }}>%{topic.score}</span>
                         )}
                       </div>
                       {topic.text && (
-                        <p style={{ fontSize: '12px', color: textSecondary, lineHeight: 1.55, margin: 0 }}>{topic.text}</p>
+                        <p style={{ fontSize: '14px', color: textSecondary, lineHeight: 1.55, margin: 0 }}>{topic.text}</p>
                       )}
                     </div>
                   ))}
@@ -353,24 +351,24 @@ export function PersonalCoach({ stats, d }: Props) {
                 {/* EK 1: Kategori Bazlı Yanlış Dağılımı */}
                 {categoryWrongs.length > 0 && (
                   <div style={{ marginTop: '16px', paddingTop: '14px', borderTop: divider }}>
-                    <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: d ? 'rgba(148,163,184,0.6)' : 'rgba(100,116,139,0.7)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      📌 Kategori Bazlı Yanlış Dağılımı
+                    <p style={{ fontSize: '13px', fontWeight: 700, textTransform: 'none', letterSpacing: 'normal', color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Kategori Bazlı Yanlış Dağılımı
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                       {categoryWrongs.map(cw => (
                         <div key={cw.category}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: cw.color + '20', color: cw.color, flexShrink: 0 }}>
+                            <span style={{ fontSize: '12px', fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: cw.color + '20', color: cw.color, flexShrink: 0 }}>
                               {cw.badgeText}
                             </span>
-                            <span style={{ fontSize: '13px', fontWeight: 600, color: textPrimary, flex: 1 }}>
+                            <span style={{ fontSize: '15px', fontWeight: 600, color: textPrimary, flex: 1 }}>
                               {CATEGORY_LABELS[cw.category] ?? cw.category}
                             </span>
-                            <span style={{ fontSize: '11px', fontWeight: 700, color: cw.color, flexShrink: 0 }}>
+                            <span style={{ fontSize: '13px', fontWeight: 700, color: cw.color, flexShrink: 0 }}>
                               {cw.totalWrong} yanlış · %{cw.wrongRate}
                             </span>
                           </div>
-                          <p style={{ fontSize: '12px', color: textSecondary, lineHeight: 1.55, margin: 0 }}>{cw.text}</p>
+                          <p style={{ fontSize: '14px', color: textSecondary, lineHeight: 1.55, margin: 0 }}>{cw.text}</p>
                         </div>
                       ))}
                     </div>
@@ -379,22 +377,22 @@ export function PersonalCoach({ stats, d }: Props) {
               </div>
 
               {/* Card 2 — Mod Önerileri */}
-              <div style={innerCard('#6366f1')}>
-                <p style={subLabel('#6366f1')}>Mod Önerileri</p>
+              <div style={innerCard('#1C8578')}>
+                <p style={subLabel('#1C8578')}>Mod Önerileri</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {modeSuggestions.map((s, i) => {
                     const ModeIcon = s.mode ? MODE_ICONS[s.mode] : null
-                    const modeColor = s.mode ? (MODE_COLORS[s.mode] ?? '#6366f1') : '#6366f1'
+                    const modeColor = s.mode ? (MODE_COLORS[s.mode] ?? '#1C8578') : '#1C8578'
                     return (
                       <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                         {ModeIcon ? (
-                          <div style={{ width: '28px', height: '28px', borderRadius: '8px', flexShrink: 0, background: modeColor + '20', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: '28px', height: '28px', borderRadius: '6px', flexShrink: 0, background: modeColor + '20', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <ModeIcon size={14} style={{ color: modeColor }} />
                           </div>
                         ) : (
                           <span style={{ fontSize: '16px', lineHeight: '28px', flexShrink: 0 }}>✓</span>
                         )}
-                        <p style={{ fontSize: '13px', color: textSecondary, lineHeight: 1.55, margin: '4px 0 0 0' }}>{s.text}</p>
+                        <p style={{ fontSize: '15px', color: textSecondary, lineHeight: 1.55, margin: '4px 0 0 0' }}>{s.text}</p>
                       </div>
                     )
                   })}
@@ -402,23 +400,23 @@ export function PersonalCoach({ stats, d }: Props) {
               </div>
 
               {/* Card 3 — Hata Analizi */}
-              <div style={innerCard('#f59e0b')}>
-                <p style={subLabel('#f59e0b')}>Hata Analizi</p>
+              <div style={innerCard('#D08A0E')}>
+                <p style={subLabel('#D08A0E')}>Hata Analizi</p>
                 {patterns.length === 0 ? (
-                  <p style={{ fontSize: '13px', color: textSecondary, lineHeight: 1.65, margin: 0 }}>
+                  <p style={{ fontSize: '15px', color: textSecondary, lineHeight: 1.65, margin: 0 }}>
                     Henüz yeterli veri yok, antrenmanlarına devam et.
                   </p>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {patterns.map((p, i) => {
-                      const c = p.type === 'error' ? '#ef4444' : p.type === 'warning' ? '#f59e0b' : '#3b82f6'
+                      const c = p.type === 'error' ? '#C8452F' : p.type === 'warning' ? '#D08A0E' : '#1C8578'
                       const sym = p.type === 'error' ? '↓' : p.type === 'warning' ? '!' : 'i'
                       return (
                         <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                          <span style={{ width: '18px', height: '18px', borderRadius: '50%', flexShrink: 0, background: c + '20', color: c, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 900, marginTop: '1px' }}>
+                          <span style={{ width: '18px', height: '18px', borderRadius: '50%', flexShrink: 0, background: c + '20', color: c, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 680, marginTop: '1px' }}>
                             {sym}
                           </span>
-                          <p style={{ fontSize: '13px', color: textSecondary, lineHeight: 1.55, margin: 0 }}>{p.text}</p>
+                          <p style={{ fontSize: '15px', color: textSecondary, lineHeight: 1.55, margin: 0 }}>{p.text}</p>
                         </div>
                       )
                     })}
@@ -427,18 +425,18 @@ export function PersonalCoach({ stats, d }: Props) {
               </div>
 
               {/* Card 4 — Hedefler */}
-              <div style={innerCard('#10b981')}>
-                <p style={subLabel('#10b981')}>Hedefler</p>
+              <div style={innerCard('#4C8F3F')}>
+                <p style={subLabel('#4C8F3F')}>Hedefler</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div>
-                    <p style={{ fontSize: '11px', fontWeight: 600, color: textSecondary, margin: '0 0 4px 0' }}>Günlük Hedef</p>
-                    <p style={{ fontSize: '22px', fontWeight: 900, color: textPrimary, letterSpacing: '-0.02em', margin: 0 }}>{goals.daily}</p>
+                    <p style={{ fontSize: '13px', fontWeight: 600, color: textSecondary, margin: '0 0 4px 0' }}>Günlük Hedef</p>
+                    <p style={{ fontSize: '22px', fontWeight: 680, color: textPrimary, letterSpacing: '-0.02em', margin: 0 }}>{goals.daily}</p>
                   </div>
                   <div>
-                    <p style={{ fontSize: '11px', fontWeight: 600, color: textSecondary, margin: '0 0 4px 0' }}>Haftalık Hedef</p>
-                    <p style={{ fontSize: '14px', fontWeight: 700, color: textPrimary, margin: 0 }}>{goals.weekly}</p>
+                    <p style={{ fontSize: '13px', fontWeight: 600, color: textSecondary, margin: '0 0 4px 0' }}>Haftalık Hedef</p>
+                    <p style={{ fontSize: '16px', fontWeight: 700, color: textPrimary, margin: 0 }}>{goals.weekly}</p>
                   </div>
-                  <p style={{ fontSize: '13px', fontStyle: 'italic', color: textSecondary, lineHeight: 1.65, borderTop: divider, paddingTop: '12px', margin: 0 }}>
+                  <p style={{ fontSize: '15px', fontStyle: 'italic', color: textSecondary, lineHeight: 1.65, borderTop: divider, paddingTop: '12px', margin: 0 }}>
                     "{goals.motivation}"
                   </p>
                 </div>

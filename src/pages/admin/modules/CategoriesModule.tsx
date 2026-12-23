@@ -56,22 +56,22 @@ const SEED_SUBCATEGORIES: Record<string, string[]> = {
 }
 
 const PRESET_COLORS = [
-  { color: '#3B82F6', bg: '#EFF6FF', name: 'Mavi' },
-  { color: '#10B981', bg: '#ECFDF5', name: 'Yeşil' },
-  { color: '#F59E0B', bg: '#FFFBEB', name: 'Altın' },
-  { color: '#8B5CF6', bg: '#F5F3FF', name: 'Mor' },
-  { color: '#EF4444', bg: '#FEF2F2', name: 'Kırmızı' },
-  { color: '#EC4899', bg: '#FDF2F8', name: 'Pembe' },
-  { color: '#14B8A6', bg: '#F0FDFA', name: 'Teal' },
-  { color: '#F97316', bg: '#FFF7ED', name: 'Turuncu' },
+  { color: '#1C8578', bg: '#F5F8F7', name: 'Mavi' },
+  { color: '#4C8F3F', bg: '#EFF6EA', name: 'Yeşil' },
+  { color: '#D08A0E', bg: '#FFFBEB', name: 'Altın' },
+  { color: '#1C8578', bg: '#F5F8F7', name: 'Mor' },
+  { color: '#C8452F', bg: '#FBEEEA', name: 'Kırmızı' },
+  { color: '#1C8578', bg: '#F5F8F7', name: 'Pembe' },
+  { color: '#14B8A6', bg: '#F5F8F7', name: 'Teal' },
+  { color: '#D9702B', bg: '#FFF7ED', name: 'Turuncu' },
 ]
 
 function emptyForm(): Category {
-  return { id: '', label: '', emoji: '📌', description: '', color: '#3B82F6', bgColor: '#EFF6FF', order: 0 }
+  return { id: '', label: '', emoji: '📌', description: '', color: '#1C8578', bgColor: '#F5F8F7', order: 0 }
 }
 
 function emptySubForm(): Subcategory {
-  return { categoryId: '', parentId: '', name: '', slug: '', description: '', color: '#3B82F6', orderIndex: 0 }
+  return { categoryId: '', parentId: '', name: '', slug: '', description: '', color: '#1C8578', orderIndex: 0 }
 }
 
 // ─── Yazılım 3-kademeli hiyerarşi seed verisi ──────────────────────────────────
@@ -421,15 +421,15 @@ const CAT_LEGACY_MAPS: Record<string, Record<string, string>> = {
 
 // ─── Shared design tokens ──────────────────────────────────────────────────────
 const C = {
-  bg: '#0a0f1e', card: '#111827', sidebar: '#0d1117',
-  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(6,182,212,0.35)',
-  cyan: '#8b5cf6', purple: '#06b6d4',
-  t1: '#ffffff', t2: '#94a3b8', t3: '#64748b',
-  gradient: 'linear-gradient(135deg, #8b5cf6, #06b6d4)',
+  bg: '#0A2928', card: '#0A2928', sidebar: '#0A2928',
+  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(28,133,120,0.35)',
+  cyan: '#1C8578', purple: '#1C8578',
+  t1: '#ffffff', t2: '#93AAA6', t3: '#5F7875',
+  gradient: '#1C8578',
 }
 
 const INPUT_STYLE: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 8,
+  width: '100%', padding: '10px 14px', borderRadius: 6,
   background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
   color: C.t1, fontSize: 13, outline: 'none', boxSizing: 'border-box',
   transition: 'border-color 0.15s',
@@ -437,7 +437,7 @@ const INPUT_STYLE: React.CSSProperties = {
 
 const LABEL_STYLE: React.CSSProperties = {
   display: 'block', color: C.t3, fontSize: 11, fontWeight: 700,
-  textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 6,
+  textTransform: 'none', letterSpacing: 'normal', marginBottom: 6,
 }
 
 function Spinner() {
@@ -450,13 +450,13 @@ function Modal({ open, onClose, title, children, footer }: { open: boolean; onCl
       {open && (
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          style={{ position: 'fixed', inset: 0, zIndex: 80, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(6px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 80, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.8)', backdropFilter: 'none' }}
           onClick={e => e.target === e.currentTarget && onClose()}
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.18 }}
-            style={{ background: '#0d1117', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, width: '100%', maxWidth: 500, maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
+            style={{ background: '#0A2928', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, width: '100%', maxWidth: 500, maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
               <h2 style={{ color: C.t1, fontWeight: 700, fontSize: 16, margin: 0 }}>{title}</h2>
@@ -480,19 +480,19 @@ function DeleteConfirm({ open, message, errorMsg, onCancel, onConfirm }: { open:
       {open && (
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          style={{ position: 'fixed', inset: 0, zIndex: 90, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 90, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.85)', backdropFilter: 'none' }}
         >
           <motion.div
             initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }}
-            style={{ background: '#0d1117', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 14, width: '100%', maxWidth: 400, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
+            style={{ background: '#0A2928', border: '1px solid rgba(200,69,47,0.2)', borderRadius: 8, width: '100%', maxWidth: 400, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
           >
             <h3 style={{ color: C.t1, fontWeight: 700, fontSize: 15, margin: '0 0 10px' }}>Silmek istediğinden emin misin?</h3>
             <p style={{ color: C.t2, fontSize: 13, margin: '0 0 16px', lineHeight: 1.6 }}>{message}</p>
-            {errorMsg && <div style={{ color: '#ef4444', fontSize: 12, marginBottom: 24 }}>{errorMsg}</div>}
+            {errorMsg && <div style={{ color: '#C8452F', fontSize: 12, marginBottom: 24 }}>{errorMsg}</div>}
             {!errorMsg && <div style={{ marginBottom: 24 }} />}
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
               <CancelBtn onClick={onCancel} />
-              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', background: '#ef4444', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
+              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#C8452F', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
             </div>
           </motion.div>
         </motion.div>
@@ -503,7 +503,7 @@ function DeleteConfirm({ open, message, errorMsg, onCancel, onConfirm }: { open:
 
 function PrimaryBtn({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} disabled={disabled} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, opacity: disabled ? 0.6 : 1, transition: 'opacity 0.15s' }}>
+    <button onClick={onClick} disabled={disabled} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, opacity: disabled ? 0.6 : 1, transition: 'opacity 0.15s' }}>
       {children}
     </button>
   )
@@ -512,7 +512,7 @@ function PrimaryBtn({ onClick, disabled, children }: { onClick: () => void; disa
 function CancelBtn({ onClick }: { onClick: () => void }) {
   const [hov, setHov] = useState(false)
   return (
-    <button onClick={onClick} style={{ padding: '9px 20px', borderRadius: 8, border: `1px solid rgba(255,255,255,0.1)`, cursor: 'pointer', background: hov ? 'rgba(255,255,255,0.06)' : 'transparent', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+    <button onClick={onClick} style={{ padding: '9px 20px', borderRadius: 6, border: `1px solid rgba(255,255,255,0.1)`, cursor: 'pointer', background: hov ? 'rgba(255,255,255,0.06)' : 'transparent', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
       İptal
     </button>
   )
@@ -521,7 +521,7 @@ function CancelBtn({ onClick }: { onClick: () => void }) {
 function IconBtn({ onClick, hoverColor, children }: { onClick: () => void; hoverColor: string; children: React.ReactNode }) {
   const [hov, setHov] = useState(false)
   return (
-    <button onClick={onClick} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#64748b', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
+    <button onClick={onClick} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#5F7875', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
       {children}
     </button>
@@ -532,7 +532,7 @@ function IconBtn({ onClick, hoverColor, children }: { onClick: () => void; hover
 
 // ─── SubTreeNode ───────────────────────────────────────────────────────────────
 
-const DEPTH_COLORS = ['#8b5cf6', '#06b6d4', '#10b981']
+const DEPTH_COLORS = ['#1C8578', '#1C8578', '#4C8F3F']
 
 function SubTreeNode({ sub, subs, depth, qCounts, onEdit, onDelete }: {
   sub: SubDoc; subs: SubDoc[]; depth: number
@@ -552,7 +552,7 @@ function SubTreeNode({ sub, subs, depth, qCounts, onEdit, onDelete }: {
           display: 'flex', alignItems: 'center', gap: 8,
           padding: `${depth === 0 ? 10 : 7}px 10px`,
           marginLeft: depth * 22,
-          borderRadius: 8,
+          borderRadius: 6,
           background: hov ? 'rgba(255,255,255,0.04)' : (depth === 0 ? 'rgba(255,255,255,0.02)' : 'transparent'),
           border: `1px solid ${depth === 0 ? 'rgba(255,255,255,0.07)' : 'transparent'}`,
           transition: 'all 0.15s',
@@ -568,19 +568,19 @@ function SubTreeNode({ sub, subs, depth, qCounts, onEdit, onDelete }: {
         )}
         <div style={{ width: 6, height: 6, borderRadius: '50%', background: dotColor, flexShrink: 0, opacity: depth === 0 ? 1 : 0.65 }} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ color: depth === 0 ? C.t1 : depth === 1 ? C.t2 : '#94a3b8', fontWeight: depth === 0 ? 700 : depth === 1 ? 600 : 400, fontSize: depth === 0 ? 13 : 12, margin: '0 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <p style={{ color: depth === 0 ? C.t1 : depth === 1 ? C.t2 : '#93AAA6', fontWeight: depth === 0 ? 700 : depth === 1 ? 600 : 400, fontSize: depth === 0 ? 13 : 12, margin: '0 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {sub.name}
           </p>
           <p style={{ color: C.t3, fontSize: 10, margin: 0, fontFamily: 'monospace' }}>{sub.slug}</p>
         </div>
         {!hasChildren && (
-          <span style={{ fontSize: 10, color: C.t3, background: 'rgba(255,255,255,0.05)', padding: '2px 7px', borderRadius: 5, flexShrink: 0 }}>
+          <span style={{ fontSize: 10, color: C.t3, background: 'rgba(255,255,255,0.05)', padding: '2px 7px', borderRadius: 6, flexShrink: 0 }}>
             {qCounts[sub.slug] ?? 0} soru
           </span>
         )}
         <div style={{ display: 'flex', gap: 2, opacity: hov ? 1 : 0, transition: 'opacity 0.15s' }}>
           <IconBtn onClick={() => onEdit(sub)} hoverColor={C.cyan}><Pencil size={12} /></IconBtn>
-          <IconBtn onClick={() => onDelete(sub)} hoverColor="#ef4444"><Trash2 size={12} /></IconBtn>
+          <IconBtn onClick={() => onDelete(sub)} hoverColor="#C8452F"><Trash2 size={12} /></IconBtn>
         </div>
       </div>
       {hasChildren && expanded && (
@@ -717,14 +717,14 @@ function SubcategoryPanel({ cat, onClose }: { cat: CatDoc; onClose: () => void }
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose}
-        style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)' }}
+        style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'rgba(0,0,0,0.5)', backdropFilter: 'none' }}
       />
 
       {/* Slide-over panel */}
       <motion.div
         initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-        style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: '100%', maxWidth: 480, zIndex: 50, background: '#0d1117', borderLeft: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+        style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: '100%', maxWidth: 480, zIndex: 50, background: '#0A2928', borderLeft: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
       >
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)', flexShrink: 0 }}>
@@ -739,11 +739,11 @@ function SubcategoryPanel({ cat, onClose }: { cat: CatDoc; onClose: () => void }
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {CAT_HIERARCHIES[cat.id] && (
-              <button onClick={handleSeedHierarchy} disabled={seeding} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 8, border: '1px solid rgba(139,92,246,0.4)', cursor: seeding ? 'wait' : 'pointer', background: 'rgba(139,92,246,0.12)', color: '#a78bfa', fontSize: 12, fontWeight: 600, opacity: seeding ? 0.6 : 1, transition: 'all 0.15s' }}>
+              <button onClick={handleSeedHierarchy} disabled={seeding} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 6, border: '1px solid rgba(28,133,120,0.4)', cursor: seeding ? 'wait' : 'pointer', background: 'rgba(28,133,120,0.12)', color: '#F2BE55', fontSize: 12, fontWeight: 600, opacity: seeding ? 0.6 : 1, transition: 'all 0.15s' }}>
                 <Database size={13} /> {seeding ? 'Seeding...' : 'Seed Et'}
               </button>
             )}
-            <button onClick={openAdd} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 12, fontWeight: 600 }}>
+            <button onClick={openAdd} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 6, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 12, fontWeight: 600 }}>
               <Plus size={13} /> Alt Dal Ekle
             </button>
             <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: C.t3, padding: 6, borderRadius: 6, display: 'flex', alignItems: 'center', transition: 'color 0.15s' }}
@@ -759,12 +759,12 @@ function SubcategoryPanel({ cat, onClose }: { cat: CatDoc; onClose: () => void }
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, gap: 16, padding: '60px 0' }}>
               <p style={{ color: C.t3, fontSize: 13, textAlign: 'center', margin: 0 }}>Bu kategoride henüz alt dal yok.</p>
               {CAT_HIERARCHIES[cat.id] && (
-                <button onClick={handleSeedHierarchy} disabled={seeding} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: '1px solid rgba(139,92,246,0.4)', cursor: seeding ? 'wait' : 'pointer', background: 'rgba(139,92,246,0.12)', color: '#a78bfa', fontSize: 13, fontWeight: 600, transition: 'all 0.15s', opacity: seeding ? 0.6 : 1 }}>
+                <button onClick={handleSeedHierarchy} disabled={seeding} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: '1px solid rgba(28,133,120,0.4)', cursor: seeding ? 'wait' : 'pointer', background: 'rgba(28,133,120,0.12)', color: '#F2BE55', fontSize: 13, fontWeight: 600, transition: 'all 0.15s', opacity: seeding ? 0.6 : 1 }}>
                   <Database size={14} /> {seeding ? 'Ekleniyor...' : '3-Kademeli Hiyerarşi Seed Et'}
                 </button>
               )}
               {!CAT_HIERARCHIES[cat.id] && SEED_SUBCATEGORIES[cat.id] && (
-                <button onClick={handleSeedDefaults} disabled={seeding} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.1)', cursor: seeding ? 'wait' : 'pointer', background: 'rgba(255,255,255,0.04)', color: C.t1, fontSize: 13, fontWeight: 600, transition: 'all 0.15s', opacity: seeding ? 0.6 : 1 }}>
+                <button onClick={handleSeedDefaults} disabled={seeding} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.1)', cursor: seeding ? 'wait' : 'pointer', background: 'rgba(255,255,255,0.04)', color: C.t1, fontSize: 13, fontWeight: 600, transition: 'all 0.15s', opacity: seeding ? 0.6 : 1 }}>
                   <Database size={14} /> {seeding ? 'Ekleniyor...' : 'Varsayılan Alt Dalları Ekle'}
                 </button>
               )}
@@ -947,7 +947,7 @@ export function CategoriesModule() {
         for (const [slug, name] of slugToName) {
            await addDocument(subcategoriesCol(), {
             categoryId: catId, name, slug, description: '',
-            color: cat?.color ?? '#3b82f6', orderIndex: orderIndex++,
+            color: cat?.color ?? '#1C8578', orderIndex: orderIndex++,
           } as any)
           subCreated++
         }
@@ -1094,14 +1094,14 @@ export function CategoriesModule() {
         <div style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={handleMigrate} disabled={migrating}
-            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 18px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.1)', cursor: migrating ? 'wait' : 'pointer', background: 'rgba(255,255,255,0.04)', color: C.t2, fontSize: 13, fontWeight: 600, opacity: migrating ? 0.6 : 1, transition: 'all 0.15s' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 18px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.1)', cursor: migrating ? 'wait' : 'pointer', background: 'rgba(255,255,255,0.04)', color: C.t2, fontSize: 13, fontWeight: 600, opacity: migrating ? 0.6 : 1, transition: 'all 0.15s' }}
             title="Mevcut soruları alt dal slug'larına eşle, eksik alt dalları oluştur"
           >
             <Database size={14} /> {migrating ? 'Migrate ediliyor…' : 'Soruları Migrate Et'}
           </button>
           <button
             onClick={openAdd}
-            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: '0 4px 14px rgba(139,92,246,0.25)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'none' }}
           >
             <Plus size={15} /> Kategori Ekle
           </button>
@@ -1164,7 +1164,7 @@ export function CategoriesModule() {
               <button
                 key={color} type="button" title={name} onClick={() => setForm(f => ({ ...f, color, bgColor: bg }))}
                 style={{
-                  width: 28, height: 28, borderRadius: 8, background: color, border: 'none', cursor: 'pointer',
+                  width: 28, height: 28, borderRadius: 6, background: color, border: 'none', cursor: 'pointer',
                   boxShadow: form.color === color ? `0 0 0 2px ${C.card}, 0 0 0 4px ${color}` : 'none',
                   transform: form.color === color ? 'scale(1.1)' : 'scale(1)', transition: 'all 0.15s'
                 }}
@@ -1178,7 +1178,7 @@ export function CategoriesModule() {
       <DeleteConfirm
         open={!!deleteTarget}
         message={`"${deleteTarget?.label ?? ''}" kategorisini silmek istediğinden emin misin?`}
-        errorMsg={(questionCounts[deleteTarget?.id ?? ''] ?? 0) > 0 ? <span style={{ color: '#f59e0b' }}>Bu kategorideki {questionCounts[deleteTarget?.id ?? '']} soru veritabanında kalacak.</span> : undefined}
+        errorMsg={(questionCounts[deleteTarget?.id ?? ''] ?? 0) > 0 ? <span style={{ color: '#D08A0E' }}>Bu kategorideki {questionCounts[deleteTarget?.id ?? '']} soru veritabanında kalacak.</span> : undefined}
         onCancel={() => setDeleteTarget(null)} onConfirm={handleDelete}
       />
 
@@ -1205,7 +1205,7 @@ function CatCard({ cat, count, subcount, onEdit, onDelete, onOpenPanel, onAddQue
     <div
       onClick={onOpenPanel}
       style={{
-        background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, display: 'flex', flexDirection: 'column', gap: 14,
+        background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20, display: 'flex', flexDirection: 'column', gap: 14,
         transition: 'all 0.15s', transform: hov ? 'translateY(-2px)' : 'none', boxShadow: hov ? `0 8px 24px rgba(0,0,0,0.3)` : 'none',
         borderColor: hov ? C.borderHover : C.border, cursor: 'pointer',
       }}
@@ -1213,7 +1213,7 @@ function CatCard({ cat, count, subcount, onEdit, onDelete, onOpenPanel, onAddQue
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 42, height: 42, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, background: cat.color + '20' }}>
+          <div style={{ width: 42, height: 42, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, background: cat.color + '20' }}>
             {cat.emoji}
           </div>
           <div>
@@ -1224,7 +1224,7 @@ function CatCard({ cat, count, subcount, onEdit, onDelete, onOpenPanel, onAddQue
         {/* Stop propagation so card click (open panel) doesn't fire */}
         <div style={{ display: 'flex', gap: 4, opacity: hov ? 1 : 0, transition: 'opacity 0.15s' }} onClick={e => e.stopPropagation()}>
           <IconBtn onClick={onEdit} hoverColor={C.cyan}><Pencil size={14} /></IconBtn>
-          <IconBtn onClick={onDelete} hoverColor="#ef4444"><Trash2 size={14} /></IconBtn>
+          <IconBtn onClick={onDelete} hoverColor="#C8452F"><Trash2 size={14} /></IconBtn>
         </div>
       </div>
 
@@ -1249,9 +1249,9 @@ function CatCard({ cat, count, subcount, onEdit, onDelete, onOpenPanel, onAddQue
 
       <button 
         onClick={e => { e.stopPropagation(); onAddQuestion(); }} 
-        style={{ marginTop: 6, padding: '10px', borderRadius: 8, border: 'none', background: 'rgba(6, 182, 212, 0.12)', color: C.cyan, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'all 0.15s' }}
-        onMouseEnter={e => e.currentTarget.style.background = 'rgba(6, 182, 212, 0.2)'}
-        onMouseLeave={e => e.currentTarget.style.background = 'rgba(6, 182, 212, 0.12)'}
+        style={{ marginTop: 6, padding: '10px', borderRadius: 6, border: 'none', background: 'rgba(28,133,120, 0.12)', color: C.cyan, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'all 0.15s' }}
+        onMouseEnter={e => e.currentTarget.style.background = 'rgba(28,133,120, 0.2)'}
+        onMouseLeave={e => e.currentTarget.style.background = 'rgba(28,133,120, 0.12)'}
       >
         <BookOpen size={15} /> Kategoriye Sorular Ekle
       </button>
@@ -1379,7 +1379,7 @@ Kurallar:
         <div style={{ padding: 40, textAlign: 'center', color: C.t3 }}>Yükleniyor...</div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ background: 'rgba(139,92,246,0.07)', border: '1px solid rgba(139,92,246,0.25)', borderRadius: 12, padding: '16px 18px' }}>
+          <div style={{ background: 'rgba(28,133,120,0.07)', border: '1px solid rgba(28,133,120,0.25)', borderRadius: 8, padding: '16px 18px' }}>
             <p style={{ color: C.purple, fontSize: 13, fontWeight: 700, margin: '0 0 10px', display: 'flex', alignItems: 'center', gap: 6 }}>
               ✦ AI ile Soruları Oluştur
             </p>
@@ -1390,11 +1390,11 @@ Kurallar:
               readOnly
               value={buildPrompt()}
               rows={5}
-              style={{ ...INPUT_STYLE, resize: 'none', fontFamily: 'monospace', fontSize: 11, lineHeight: 1.5, color: 'rgba(148,163,184,0.7)', cursor: 'text' }}
+              style={{ ...INPUT_STYLE, resize: 'none', fontFamily: 'monospace', fontSize: 11, lineHeight: 1.5, color: 'rgba(160,184,179,0.7)', cursor: 'text' }}
             />
             <button
               onClick={handleCopy}
-              style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, border: `1px solid ${copied ? 'rgba(52,211,153,0.4)' : 'rgba(139,92,246,0.4)'}`, background: copied ? 'rgba(16,185,129,0.12)' : 'rgba(139,92,246,0.12)', color: copied ? '#34d399' : C.purple, fontSize: 12, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s' }}
+              style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 6, border: `1px solid ${copied ? 'rgba(147,201,122,0.4)' : 'rgba(28,133,120,0.4)'}`, background: copied ? 'rgba(76,143,63,0.12)' : 'rgba(28,133,120,0.12)', color: copied ? '#93C97A' : C.purple, fontSize: 12, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s' }}
             >
               {copied ? <><CheckCircle2 size={13} /> Kopyalandı!</> : <><FileText size={13} /> Promptu Kopyala</>}
             </button>
@@ -1412,15 +1412,15 @@ Kurallar:
           </div>
 
           {importError && (
-            <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 8, background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)' }}>
-              <AlertCircle size={14} style={{ color: '#f59e0b', flexShrink: 0, marginTop: 1 }} />
-              <p style={{ color: '#fbbf24', fontSize: 12, margin: 0, lineHeight: 1.5 }}>{importError}</p>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 6, background: 'rgba(208,138,14,0.08)', border: '1px solid rgba(208,138,14,0.25)' }}>
+              <AlertCircle size={14} style={{ color: '#D08A0E', flexShrink: 0, marginTop: 1 }} />
+              <p style={{ color: '#F5B32E', fontSize: 12, margin: 0, lineHeight: 1.5 }}>{importError}</p>
             </div>
           )}
           {importParsed && importParsed.length > 0 && (
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '10px 14px', borderRadius: 8, background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.25)' }}>
-              <CheckCircle2 size={14} style={{ color: '#34d399', flexShrink: 0 }} />
-              <p style={{ color: '#34d399', fontSize: 12, fontWeight: 700, margin: 0 }}>{importParsed.length} soru veritabanına eklenmeye hazır</p>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '10px 14px', borderRadius: 6, background: 'rgba(76,143,63,0.08)', border: '1px solid rgba(76,143,63,0.25)' }}>
+              <CheckCircle2 size={14} style={{ color: '#93C97A', flexShrink: 0 }} />
+              <p style={{ color: '#93C97A', fontSize: 12, fontWeight: 700, margin: 0 }}>{importParsed.length} soru veritabanına eklenmeye hazır</p>
             </div>
           )}
         </div>

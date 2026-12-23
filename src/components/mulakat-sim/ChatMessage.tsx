@@ -22,11 +22,11 @@ export function ChatMessage({ message, d }: Props) {
             width: '32px',
             height: '32px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+            background: '#1C8578',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '14px',
+            fontSize: '16px',
             flexShrink: 0,
             marginRight: '10px',
             marginTop: '2px',
@@ -44,19 +44,19 @@ export function ChatMessage({ message, d }: Props) {
             ? d
               ? 'rgba(255,255,255,0.07)'
               : 'rgba(0,0,0,0.05)'
-            : 'linear-gradient(135deg, #3b82f6, #6366f1)',
+            : '#1C8578',
           color: isInterviewer
             ? d
-              ? 'rgba(226,232,240,0.9)'
-              : '#1e293b'
+              ? 'rgba(220,229,227,0.9)'
+              : '#143B39'
             : '#ffffff',
-          fontSize: '14px',
+          fontSize: '16px',
           lineHeight: 1.65,
           boxShadow: isInterviewer
             ? d
               ? '0 2px 8px rgba(0,0,0,0.2)'
               : '0 2px 8px rgba(0,0,0,0.07)'
-            : '0 4px 12px rgba(99,102,241,0.35)',
+            : 'none',
         }}
       >
         {message.content}
@@ -67,11 +67,11 @@ export function ChatMessage({ message, d }: Props) {
             width: '32px',
             height: '32px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+            background: '#1C8578',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '13px',
+            fontSize: '15px',
             flexShrink: 0,
             marginLeft: '10px',
             marginTop: '2px',

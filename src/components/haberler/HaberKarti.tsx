@@ -13,10 +13,10 @@ const KATEGORI_LABEL: Record<string, string> = {
 }
 
 const KATEGORI_COLOR: Record<string, { bg: string; color: string }> = {
-  'mulakat-ipucu': { bg: 'rgba(99,102,241,0.15)', color: '#818cf8' },
-  'sektor-haberi': { bg: 'rgba(16,185,129,0.15)', color: '#34d399' },
-  'platform-guncelleme': { bg: 'rgba(245,158,11,0.15)', color: '#fbbf24' },
-  'basari-hikayesi': { bg: 'rgba(236,72,153,0.15)', color: '#f472b6' },
+  'mulakat-ipucu': { bg: 'rgba(28,133,120,0.15)', color: '#F2BE55' },
+  'sektor-haberi': { bg: 'rgba(76,143,63,0.15)', color: '#93C97A' },
+  'platform-guncelleme': { bg: 'rgba(208,138,14,0.15)', color: '#F5B32E' },
+  'basari-hikayesi': { bg: 'rgba(28,133,120,0.15)', color: '#F2BE55' },
 }
 
 function formatDate(ts: unknown): string {
@@ -51,12 +51,12 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
 
   const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.92)'
   const cardBorder = d ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
-  const cardBorderHover = d ? 'rgba(99,102,241,0.3)' : 'rgba(99,102,241,0.25)'
-  const textColor = d ? '#f1f5f9' : '#0f172a'
-  const mutedColor = d ? '#64748b' : '#94a3b8'
-  const subText = d ? '#94a3b8' : '#475569'
+  const cardBorderHover = d ? 'rgba(28,133,120,0.3)' : 'rgba(28,133,120,0.25)'
+  const textColor = d ? '#EDF2F1' : '#102B2A'
+  const mutedColor = d ? '#93AAA6' : '#5F7875'
+  const subText = d ? '#93AAA6' : '#3F5C59'
 
-  const kategoriColor = KATEGORI_COLOR[haber.kategori] ?? { bg: 'rgba(99,102,241,0.15)', color: '#818cf8' }
+  const kategoriColor = KATEGORI_COLOR[haber.kategori] ?? { bg: 'rgba(28,133,120,0.15)', color: '#F2BE55' }
   const kapakGorsel = haber.medya?.find(m => m.tip === 'gorsel' || m.tip === 'gif')
 
   const postText = haber.tip === 'post' ? stripHtml(haber.icerik) : ''
@@ -80,31 +80,31 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
       style={{
         background: cardBg,
         border: `1px solid ${hovered ? cardBorderHover : cardBorder}`,
-        borderRadius: 18,
+        borderRadius: 10,
         padding: 20,
         cursor: 'pointer',
         transition: 'all 0.2s',
         transform: hovered ? 'translateY(-2px)' : 'none',
-        boxShadow: hovered ? (d ? '0 8px 32px rgba(99,102,241,0.12)' : '0 8px 32px rgba(0,0,0,0.08)') : '0 2px 8px rgba(0,0,0,0.04)',
+        boxShadow: hovered ? (d ? 'none' : '0 8px 32px rgba(0,0,0,0.08)') : '0 2px 8px rgba(0,0,0,0.04)',
       }}
     >
       {/* Üst: yazar + tarih + kategori */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
         <img src="/logo.png" alt="Mülakat Soruları" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'contain', background: d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)', padding: 3, flexShrink: 0 }} />
         <div style={{ flex: 1 }}>
-          <span style={{ color: textColor, fontWeight: 600, fontSize: 13 }}>Mülakat Soruları</span>
+          <span style={{ color: textColor, fontWeight: 600, fontSize: 15 }}>Mülakat Soruları</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ color: mutedColor, fontSize: 11 }}>{formatDate(haber.olusturmaTarihi)}</span>
+            <span style={{ color: mutedColor, fontSize: 13 }}>{formatDate(haber.olusturmaTarihi)}</span>
             {haber.okumaSuresi > 0 && haber.tip === 'makale' && (
               <>
-                <span style={{ color: mutedColor, fontSize: 11 }}>·</span>
+                <span style={{ color: mutedColor, fontSize: 13 }}>·</span>
                 <Clock size={10} style={{ color: mutedColor }} />
-                <span style={{ color: mutedColor, fontSize: 11 }}>{haber.okumaSuresi} dk okuma</span>
+                <span style={{ color: mutedColor, fontSize: 13 }}>{haber.okumaSuresi} dk okuma</span>
               </>
             )}
           </div>
         </div>
-        <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, background: kategoriColor.bg, color: kategoriColor.color, flexShrink: 0 }}>
+        <span style={{ padding: '3px 10px', borderRadius: 10, fontSize: 13, fontWeight: 700, background: kategoriColor.bg, color: kategoriColor.color, flexShrink: 0 }}>
           {KATEGORI_LABEL[haber.kategori] ?? haber.kategori}
         </span>
       </div>
@@ -113,25 +113,25 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
       {haber.tip === 'makale' ? (
         <div>
           <h2 style={{ color: textColor, fontWeight: 700, fontSize: 17, margin: '0 0 8px', lineHeight: 1.4 }}>{haber.baslik}</h2>
-          {haber.ozet && <p style={{ color: subText, fontSize: 14, margin: '0 0 12px', lineHeight: 1.6 }}>{haber.ozet}</p>}
+          {haber.ozet && <p style={{ color: subText, fontSize: 16, margin: '0 0 12px', lineHeight: 1.6 }}>{haber.ozet}</p>}
           {kapakGorsel && (
             <img
               src={optimizeCloudinaryUrl(kapakGorsel.url, 400)}
               alt={haber.baslik}
-              style={{ width: '100%', maxHeight: 240, objectFit: 'cover', borderRadius: 12, marginBottom: 12 }}
+              style={{ width: '100%', maxHeight: 240, objectFit: 'cover', borderRadius: 8, marginBottom: 12 }}
               loading="lazy"
             />
           )}
         </div>
       ) : (
         <div>
-          <p style={{ color: subText, fontSize: 14, lineHeight: 1.7, margin: '0 0 8px', whiteSpace: 'pre-wrap' }}>
+          <p style={{ color: subText, fontSize: 16, lineHeight: 1.7, margin: '0 0 8px', whiteSpace: 'pre-wrap' }}>
             {!isLongPost || expanded ? postText : postText.slice(0, MAX_POST_CHARS) + '...'}
           </p>
           {isLongPost && (
             <button
               onClick={e => { e.stopPropagation(); setExpanded(v => !v) }}
-              style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', cursor: 'pointer', color: '#6366f1', fontSize: 13, fontWeight: 600, padding: '2px 0', marginBottom: 8 }}
+              style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', cursor: 'pointer', color: '#1C8578', fontSize: 15, fontWeight: 600, padding: '2px 0', marginBottom: 8 }}
             >
               {expanded ? <><ChevronUp size={14} /> Daha az göster</> : <><ChevronDown size={14} /> Devamını oku</>}
             </button>
@@ -140,7 +140,7 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
             <img
               src={optimizeCloudinaryUrl(kapakGorsel.url, 400)}
               alt=""
-              style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 12, marginBottom: 8 }}
+              style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 8, marginBottom: 8 }}
               loading="lazy"
             />
           )}
@@ -149,17 +149,17 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
 
       {/* Alt: istatistikler + paylaş */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, paddingTop: 10, borderTop: `1px solid ${d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)'}` }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 5, color: mutedColor, fontSize: 12 }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 5, color: mutedColor, fontSize: 14 }}>
           <Eye size={13} /> {haber.goruntulenme ?? 0}
         </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 5, color: mutedColor, fontSize: 12 }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 5, color: mutedColor, fontSize: 14 }}>
           <MessageSquare size={13} /> {yorumSayisi}
         </span>
         <div style={{ flex: 1 }} />
         <button
           onClick={handleShare}
-          style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 7, border: 'none', cursor: 'pointer', background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)', color: mutedColor, fontSize: 12, transition: 'all 0.15s' }}
-          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#6366f1'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(99,102,241,0.1)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 6, border: 'none', cursor: 'pointer', background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)', color: mutedColor, fontSize: 14, transition: 'all 0.15s' }}
+          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#1C8578'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(28,133,120,0.1)' }}
           onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = mutedColor; (e.currentTarget as HTMLButtonElement).style.background = d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)' }}
         >
           <Share2 size={13} /> Paylaş

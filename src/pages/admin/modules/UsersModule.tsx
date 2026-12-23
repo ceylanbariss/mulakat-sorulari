@@ -17,15 +17,15 @@ type UserDoc = UserProfile & { _id: string }
 
 // ─── Shared design tokens ──────────────────────────────────────────────────────
 const C = {
-  bg: '#0a0f1e', card: '#111827', sidebar: '#0d1117',
-  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(16,185,129,0.3)',
-  cyan: '#10b981', purple: '#34d399', // Emerald theme for Users
-  t1: '#ffffff', t2: '#94a3b8', t3: '#64748b',
-  gradient: 'linear-gradient(135deg, #10b981, #059669)',
+  bg: '#0A2928', card: '#0A2928', sidebar: '#0A2928',
+  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(76,143,63,0.3)',
+  cyan: '#4C8F3F', purple: '#93C97A', // Emerald theme for Users
+  t1: '#ffffff', t2: '#93AAA6', t3: '#5F7875',
+  gradient: '#4C8F3F',
 }
 
 const INPUT_STYLE: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 8,
+  width: '100%', padding: '10px 14px', borderRadius: 6,
   background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
   color: C.t1, fontSize: 13, outline: 'none', boxSizing: 'border-box',
   transition: 'border-color 0.15s',
@@ -111,7 +111,7 @@ export function UsersModule() {
       </div>
 
       {/* Table */}
-      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden' }}>
+      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, overflow: 'hidden' }}>
         {filtered.length === 0 ? (
           <div style={{ padding: '64px 0', textAlign: 'center', color: C.t3, fontSize: 14 }}>
             {users.length === 0
@@ -123,7 +123,7 @@ export function UsersModule() {
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                 {['Kullanıcı', 'E-posta', 'Kayıt', 'Son Giriş', ''].map((h, i) => (
-                  <th key={i} style={{ textAlign: 'left', padding: '12px 16px', color: C.t3, fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', width: i >= 2 && i <= 3 ? 120 : (i === 4 ? 80 : undefined) }}>
+                  <th key={i} style={{ textAlign: 'left', padding: '12px 16px', color: C.t3, fontSize: 10, fontWeight: 700, textTransform: 'none', letterSpacing: 'normal', width: i >= 2 && i <= 3 ? 120 : (i === 4 ? 80 : undefined) }}>
                     {h}
                   </th>
                 ))}
@@ -155,7 +155,7 @@ export function UsersModule() {
                     </td>
                     <td style={{ padding: '12px 16px' }}>
                       {admin && (
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 6, background: 'rgba(56,189,248,0.1)', color: '#38bdf8', fontSize: 10, fontWeight: 700, letterSpacing: '0.05em' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 6, background: 'rgba(28,133,120,0.1)', color: '#38bdf8', fontSize: 10, fontWeight: 700, letterSpacing: 'normal' }}>
                           <ShieldCheck size={12} /> ADMIN
                         </div>
                       )}

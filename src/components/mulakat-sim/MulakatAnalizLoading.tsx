@@ -48,8 +48,8 @@ export function MulakatAnalizLoading() {
     <div style={{
       position: 'fixed', inset: 0,
       background: 'rgba(0,0,0,0.85)',
-      backdropFilter: 'blur(12px)',
-      WebkitBackdropFilter: 'blur(12px)',
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       zIndex: 9999,
     }}>
@@ -59,19 +59,19 @@ export function MulakatAnalizLoading() {
       }}>
         <div style={{
           width: 88, height: 88, borderRadius: '50%',
-          background: 'linear-gradient(135deg, rgba(99,102,241,0.25), rgba(139,92,246,0.25))',
-          border: '2px solid rgba(99,102,241,0.45)',
+          background: 'rgba(28,133,120,0.25)',
+          border: '2px solid rgba(28,133,120,0.45)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           animation: 'analizPulse 2s ease-in-out infinite',
         }}>
-          <Sparkles size={38} style={{ color: '#818cf8', animation: 'analizSpin 3s linear infinite' }} />
+          <Sparkles size={38} style={{ color: '#F2BE55', animation: 'analizSpin 3s linear infinite' }} />
         </div>
 
         <div style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#e2e8f0', margin: 0, marginBottom: 10 }}>
+          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#DCE5E3', margin: 0, marginBottom: 10 }}>
             Analiz Hazırlanıyor...
           </h2>
-          <p style={{ fontSize: 14, color: 'rgba(148,163,184,0.8)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 16, color: 'rgba(160,184,179,0.92)', margin: 0, lineHeight: 1.6 }}>
             Verileriniz işleniyor, kişisel raporun oluşturuluyor...
           </p>
         </div>
@@ -85,18 +85,18 @@ export function MulakatAnalizLoading() {
             <div style={{
               height: '100%',
               width: `${progress}%`,
-              background: 'linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa)',
+              background: '#1C8578',
               borderRadius: 4,
               transition: 'width 0.12s linear',
             }} />
           </div>
-          <div style={{ textAlign: 'right', marginTop: 6, fontSize: 12, color: 'rgba(148,163,184,0.4)' }}>
+          <div style={{ textAlign: 'right', marginTop: 6, fontSize: 14, color: 'rgba(160,184,179,0.92)' }}>
             {Math.round(progress)}%
           </div>
         </div>
 
         <p style={{
-          fontSize: 13, color: 'rgba(148,163,184,0.65)',
+          fontSize: 15, color: 'rgba(160,184,179,0.92)',
           fontStyle: 'italic', textAlign: 'center', margin: 0,
           minHeight: 20, transition: 'opacity 0.4s',
         }}>

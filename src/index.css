@@ -1,294 +1,256 @@
-@import url('https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap');
-
+@import "@fontsource-variable/mona-sans/wdth.css";
 @import "tailwindcss";
+@import "./styles/home.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@keyframes spotlight {
-  0% { opacity: 0; transform: translate(-72%, -62%) scale(0.5); }
-  100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
-}
-.animate-spotlight {
-  animation: spotlight 2s ease 0.75s forwards;
+/*
+  Tasarım dili: mülakat odası.
+  Petrol duvar, sıva açık gri, sarı sandalye, karton dosya renkleri.
+  Tailwind renkleri burada yeniden tanımlanır; bileşenler sınıf adlarını korur.
+*/
+@theme {
+  --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  --font-weight-bold: 620;
+  --font-weight-extrabold: 660;
+  --font-weight-black: 680;
+
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 10px;
+
+  --color-slate-50: #F5F8F7;
+  --color-slate-100: #EDF2F1;
+  --color-slate-200: #DCE5E3;
+  --color-slate-300: #C3D1CE;
+  --color-slate-400: #93AAA6;
+  --color-slate-500: #5F7875;
+  --color-slate-600: #3F5C59;
+  --color-slate-700: #24504D;
+  --color-slate-800: #143B39;
+  --color-slate-900: #102B2A;
+  --color-slate-950: #0A2928;
+
+  --color-blue-50: #E4F1EF;
+  --color-blue-100: #CDE6E2;
+  --color-blue-200: #A5D1CA;
+  --color-blue-300: #F7CF80;
+  --color-blue-400: #F2BE55;
+  --color-blue-500: #1C8578;
+  --color-blue-600: #176E64;
+  --color-blue-700: #115850;
+  --color-blue-900: #0E4640;
+  --color-indigo-400: #F2BE55;
+  --color-indigo-500: #1C8578;
+  --color-indigo-600: #176E64;
+  --color-violet-100: #FBE3E8;
+  --color-violet-300: #F2AFC0;
+  --color-violet-400: #F2BE55;
+  --color-violet-500: #1C8578;
+  --color-violet-600: #176E64;
+  --color-violet-700: #7C3547;
+  --color-violet-900: #5A2433;
+
+  --color-emerald-50: #EFF6EA;
+  --color-emerald-100: #DCEBD3;
+  --color-emerald-200: #BFDAB1;
+  --color-emerald-300: #B0D99B;
+  --color-emerald-400: #93C97A;
+  --color-emerald-500: #4C8F3F;
+  --color-emerald-600: #3E7833;
+  --color-emerald-700: #315F28;
+  --color-green-400: #6FAA5C;
+  --color-green-500: #4C8F3F;
+
+  --color-amber-50: #FEF6E4;
+  --color-amber-100: #FCE9BF;
+  --color-amber-400: #D08A0E;
+  --color-amber-500: #D08A0E;
+  --color-amber-600: #9C6606;
+  --color-amber-700: #7A5005;
+
+  --color-red-50: #FBEEEA;
+  --color-red-100: #F6D9D1;
+  --color-red-400: #E0694E;
+  --color-red-500: #C8452F;
+  --color-red-600: #AE3823;
 }
 
-
-/* ── Login-1 component tokens ── */
 :root {
-  --color-bg: #101214;
-  --color-surface: #161A1D;
-  --color-muted-surface: #1D2125;
-  --color-border: #2C333A;
-  --color-text-secondary: #596773;
-  --color-text-primary: #C7D1DB;
-  --color-heading: #DEE4EA;
-  --color-bg-2: #C7D1DB;
-}
+  --petrol: #0B3534;
+  --petrol-derin: #072524;
+  --petrol-acik: #134A47;
+  --siva: #E7EDEB;
+  --kagit: #FBFCFB;
+  --murekkep: #102B2A;
+  --sari: #F5B32E;
+  --kiremit: #C8452F;
 
-/* ── Theme tokens ── */
-:root {
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --border: #E2E8F0;
-  --text: #0F172A;
-  --muted: #64748B;
-  --primary: #3B82F6;
-  --radius: 0.75rem;
+  --bg: var(--siva);
+  --surface: var(--kagit);
+  --border: #CBD8D5;
+  --text: var(--murekkep);
+  --muted: #4C6764;
+  --primary: #1C8578;
+  --vurgu: #14695F;
+  --radius: 8px;
+
+  --egri: cubic-bezier(.2, .8, .2, 1);
 }
 .dark {
-  --bg: #0F172A;
-  --surface: #1E293B;
-  --border: #334155;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
-  --primary: #60A5FA;
+  --bg: #0A2928;
+  --surface: #103836;
+  --border: #24504D;
+  --text: #EDF2F1;
+  --muted: #A3BAB6;
+  --primary: #F2BE55;
+  --vurgu: #F2BE55;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100vw; }
+/* Katman içinde: yoksa Tailwind boşluk sınıflarının hepsini ezer */
+@layer base { * { box-sizing: border-box; margin: 0; padding: 0; } }
+html { max-width: 100vw; overflow-x: clip; }
 body {
-  font-family: 'Onest', system-ui, sans-serif;
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
-  overflow-x: hidden;
-  /* Spline runtime'ın body.style.backgroundColor = 'white' yazmasını engelle */
-  background-color: var(--bg) !important;
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--text);
 }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
-/* ── Touch improvements ── */
 @media (hover: none) {
-  button, a, [role="button"] {
-    -webkit-tap-highlight-color: transparent;
-  }
+  button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
 }
-
-/* ── Safe area for mobile ── */
 @supports (padding: env(safe-area-inset-bottom)) {
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 }
 
-/* ── Animations ── */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes slide-down {
-  from { opacity: 0; transform: translateY(-10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
-  to   { opacity: 1; transform: scale(1); }
-}
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-10px); }
-}
-@keyframes gradient-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes border-spin {
-  to { --angle: 360deg; }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes shimmer { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+.animate-fade-up, .animate-fade-in, .animate-slide-down, .animate-scale-in { animation: fade-in .3s ease-out both; }
+
+/* ── Başlık yazısı ── */
+.baslik {
+  font-weight: 640;
+  font-stretch: 112%;
+  letter-spacing: -.035em;
+  line-height: .98;
 }
 
-.animate-fade-up    { animation: fade-up 0.6s cubic-bezier(.16,1,.3,1) both; }
-.animate-fade-in    { animation: fade-in 0.4s ease-out both; }
-.animate-slide-down { animation: slide-down 0.3s ease-out both; }
-.animate-scale-in   { animation: scale-in 0.2s ease-out both; }
-.animate-float      { animation: float 4s ease-in-out infinite; }
-.animate-spin-slow  { animation: spin-slow 10s linear infinite; }
+/* ── Düğmeler ── */
+.btn-ana, .btn-ikincil {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border-radius: 8px;
+  font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; border: 0;
+  transition: background-color .2s, color .2s, box-shadow .2s, transform .15s var(--egri);
+}
+.btn-ana { background: var(--sari); color: #102B2A !important; }
+.btn-ana:hover { background: #FFC54D; }
+.btn-ikincil { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn-ikincil:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.btn-ana:active, .btn-ikincil:active { transform: translateY(1px); }
 
-.delay-50  { animation-delay: 50ms; }
-.delay-100 { animation-delay: 100ms; }
-.delay-150 { animation-delay: 150ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
+.vurgu { color: var(--vurgu); }
+.glass { background: var(--bg); border-bottom: 1px solid var(--border); }
+.card-hover { transition: border-color .2s; }
+.card-hover:hover { border-color: var(--vurgu); }
 
-/* ── Glassmorphism ── */
-.glass {
-  background: rgba(255,255,255,0.55);
-  backdrop-filter: blur(20px) saturate(200%);
-  -webkit-backdrop-filter: blur(20px) saturate(200%);
-  border: 1px solid rgba(255,255,255,0.5);
-}
-.dark .glass {
-  background: rgba(0,0,0,0.28);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-
-/* ── Shimmer button ── */
-.btn-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-.btn-shimmer::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -75%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
-  animation: shimmer-slide 2.8s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes shimmer-slide {
-  0%   { left: -75%; }
-  100% { left: 125%; }
-}
-
-/* ── Nav active glow ── */
-.nav-glow {
-  box-shadow: 0 0 10px rgba(59,130,246,0.65);
-}
-
-/* ── Gradient background button ── */
-.btn-gradient-bg {
-  background: linear-gradient(135deg, #3B82F6, #8B5CF6, #06B6D4, #3B82F6);
-  background-size: 300% auto;
-  animation: gradient-shift 4s ease infinite;
-  color: white;
-}
-.btn-gradient-bg:hover {
-  background-size: 300% auto;
-  filter: brightness(1.1);
-}
-
-/* ── Gradient outline button ── */
-.btn-gradient-outline {
-  position: relative;
-  border: none;
-}
-.btn-gradient-outline::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(135deg, #3B82F6, #8B5CF6, #06B6D4, #3B82F6);
-  background-size: 300% auto;
-  animation: gradient-shift 4s ease infinite;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* ── Gradient text ── */
-.gradient-text {
-  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #06B6D4 100%);
-  background-size: 200% auto;
-  animation: gradient-shift 5s ease infinite;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Card hover lift ── */
-.card-hover {
-  transition: transform 0.3s cubic-bezier(.4,0,.2,1),
-              box-shadow 0.3s cubic-bezier(.4,0,.2,1),
-              border-color 0.2s;
-}
-.card-hover:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -12px rgba(0,0,0,0.13);
-}
-.dark .card-hover:hover {
-  box-shadow: 0 24px 48px -12px rgba(0,0,0,0.55);
-}
-
-/* ── Glow effect ── */
-.glow-blue { box-shadow: 0 0 0 1px rgba(59,130,246,0.3), 0 4px 16px rgba(59,130,246,0.2); }
-.glow-violet { box-shadow: 0 0 0 1px rgba(139,92,246,0.3), 0 4px 16px rgba(139,92,246,0.2); }
-.glow-emerald { box-shadow: 0 0 0 1px rgba(16,185,129,0.3), 0 4px 16px rgba(16,185,129,0.2); }
-
-/* ── Skeleton loader ── */
 .skeleton {
-  background: linear-gradient(90deg, #E2E8F0 25%, #F8FAFC 50%, #E2E8F0 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s infinite;
-  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #DCE5E3 25%, #EDF2F1 50%, #DCE5E3 75%);
+  background-size: 200% 100%; animation: shimmer 1.6s infinite; border-radius: 6px;
 }
-.dark .skeleton {
-  background: linear-gradient(90deg, #1E293B 25%, #334155 50%, #1E293B 75%);
-  background-size: 200% 100%;
+.dark .skeleton { background: linear-gradient(90deg, #143B39 25%, #24504D 50%, #143B39 75%); background-size: 200% 100%; }
+
+:focus-visible { outline: 3px solid var(--sari); outline-offset: 3px; }
+.auth-input::placeholder { color: var(--muted); }
+::selection { background: var(--sari); color: #102B2A; }
+
+/* ── Sayfa iskeleti ── */
+.kap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+.sayfa { padding-top: clamp(120px, 16vh, 168px); padding-bottom: 120px; }
+
+/* ── Menü ── */
+.menu { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--text); transition: transform .45s var(--egri), background-color .3s, color .3s; }
+.menu--dolu { background: var(--bg); }
+.menu--koyu { color: #F3F7F6; background: transparent; }
+.menu--gizli { transform: translateY(-100%); }
+.menu__ic { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+.menu__logo { display: inline-flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 640; font-stretch: 108%; letter-spacing: -.02em; white-space: nowrap; }
+.menu__liste { display: none; align-items: center; gap: clamp(16px, 1.8vw, 28px); }
+.menu__liste a { position: relative; font-size: 15px; font-weight: 500; padding: 8px 0; white-space: nowrap; }
+.menu__liste a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--egri); }
+.menu__liste a:hover::after, .menu__liste a[aria-current]::after { transform: scaleX(1); }
+.menu__sag { display: flex; align-items: center; gap: 6px; }
+.menu__dugme { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 8px; background: none; border: 0; color: inherit; font-size: 15px; font-weight: 560; cursor: pointer; white-space: nowrap; }
+.menu__dugme:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.menu__hesap { display: none; }
+@media (min-width: 1120px) { .menu__liste { display: flex } .menu__hesap { display: inline-flex } .menu__ac { display: none } }
+.menu__perde { position: fixed; inset: 0; z-index: 60; background: var(--petrol); color: #F3F7F6; display: flex; flex-direction: column; overflow-y: auto; }
+.menu__perde nav { display: flex; flex-direction: column; padding-block: 12px 28px; }
+.menu__perde nav a { font-size: clamp(30px, 9vw, 44px); font-weight: 620; font-stretch: 108%; letter-spacing: -.03em; line-height: 1.3; }
+.menu__perde nav a[aria-current] { color: var(--sari); }
+
+/* ── Alt bilgi ── */
+.alt { background: var(--petrol-derin); color: #DCE5E3; }
+.alt__ust { display: grid; gap: 48px; padding-block: 72px 56px; }
+@media (min-width: 860px) { .alt__ust { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+.alt h2 { font-size: 15px; font-weight: 600; color: #93AAA6; margin-bottom: 14px; }
+.alt li { list-style: none; }
+.alt ul a, .alt__son a { display: inline-block; padding: 6px 0; font-size: 16px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.alt ul a:hover, .alt__son a:hover { text-decoration-color: currentColor; }
+.alt__son { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; padding-block: 24px 32px; border-top: 1px solid #1B4A48; font-size: 14px; color: #A3BAB6; }
+.alt__son div { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; }
+.alt__son a { font-size: 14px; }
+
+/* ── Dosya satırları (Sorular) ── */
+.dosyalar { display: grid; gap: 14px; }
+.dosya { position: relative; display: grid; gap: 14px; align-items: end; padding: 28px clamp(20px, 3vw, 40px); margin-top: 30px; border-radius: 0 10px 10px 10px; background: var(--dosya); color: #102B2A; text-decoration: none; transition: transform .4s var(--egri); }
+.dosya::before { content: attr(data-sekme); position: absolute; left: 0; bottom: calc(100% - 1px); height: 30px; padding: 7px 26px 0 clamp(20px, 3vw, 40px); border-radius: 10px 10px 0 0; background: var(--dosya); font-size: 15px; font-weight: 560; font-variant-numeric: tabular-nums; }
+.dosya strong { font-size: clamp(34px, 5.4vw, 68px); }
+.dosya p { font-size: 17px; line-height: 1.5; max-width: 46ch; }
+@media (min-width: 860px) { .dosya { grid-template-columns: 1.1fr 1fr; } }
+@media (hover: hover) { .dosya:hover { transform: translateX(14px); } }
+
+/* ── Kategori sayfası ── */
+.secenekler { display: flex; flex-wrap: wrap; gap: 8px; }
+.secenek { min-height: 42px; padding: 0 16px; border-radius: 8px; border: 1.5px solid var(--border); background: transparent; color: var(--text); font-size: 15px; font-weight: 520; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.secenek:hover { border-color: var(--text); }
+.secenek[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.modlar { display: grid; gap: 14px; }
+@media (min-width: 760px) { .modlar { grid-template-columns: repeat(3, 1fr); } }
+.mod { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 10px; min-height: 220px; padding: 26px; border-radius: 10px; background: var(--surface); color: var(--text); border: 0; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--border); transition: background-color .25s, color .25s, box-shadow .25s; }
+.mod svg { margin-bottom: auto; }
+.mod b { font-size: 24px; font-weight: 620; font-stretch: 108%; letter-spacing: -.02em; }
+.mod span { font-size: 16px; line-height: 1.5; color: var(--muted); transition: color .25s; }
+.mod:hover { background: var(--sari); color: #102B2A; box-shadow: none; }
+.mod:hover span { color: #102B2A; }
+.soru-satiri { display: flex; gap: 24px; justify-content: space-between; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--border); font-size: 18px; line-height: 1.45; }
+.soru-satiri span { flex-shrink: 0; font-size: 15px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
-.dark ::-webkit-scrollbar-thumb { background: #334155; }
+.kategori-ust { color: #102B2A; padding: clamp(120px, 17vh, 170px) 0 clamp(36px, 5vw, 64px); }
+.kategori-ust nav a { font-size: 16px; font-weight: 560; text-decoration: underline; text-underline-offset: 5px; }
+.kategori-ust h1 { margin-top: 22px; max-width: 10em; font-size: clamp(42px, 7.2vw, 108px); }
+.kategori-ust p { margin-top: 22px; max-width: 36em; font-size: 18px; line-height: 1.5; }
+.kategori-bolum { margin-top: 64px; }
+.kategori-bolum h2 { margin-bottom: 22px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 620; font-stretch: 108%; letter-spacing: -.025em; }
+.kategori-bolum .secenekler + .secenekler { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
 
-/* ── Focus ring ── */
-:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }
+.iki-yan { display: grid; gap: 40px clamp(32px, 6vw, 96px); align-items: center; }
+.iki-yan__oda { display: none; position: relative; border-radius: 10px; overflow: hidden; background: var(--petrol); }
+.iki-yan__form { border-radius: 10px; background: var(--surface); }
+@media (min-width: 940px) { .iki-yan { grid-template-columns: 1.1fr 1fr; } .iki-yan__oda { display: block; height: min(72vh, 680px); } }
 
-/* ── Auth form input placeholders ── */
-.auth-input::placeholder { color: rgba(100,116,139,0.7); }
-
-/* ── Selection ── */
-::selection { background: rgba(59,130,246,0.15); }
-
-/* ── Noise texture overlay ── */
-.noise-overlay {
-  position: relative;
-}
-.noise-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
-}
-
-/* ── Bento card ── */
-.bento-card {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
-}
-.bento-card:hover {
-  border-color: rgba(255,255,255,0.14);
-}
-.bento-top-line {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.bento-card:hover .bento-top-line {
-  opacity: 1;
-}
-.bento-arrow {
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.2s, transform 0.2s;
-}
-.bento-card:hover .bento-arrow {
-  opacity: 1;
-  transform: translateY(0);
-}
+.hakkinda__metin { display: grid; gap: 20px 56px; margin-top: 44px; font-size: 20px; line-height: 1.55; color: var(--muted); }
+@media (min-width: 860px) { .hakkinda__metin { grid-template-columns: 1fr 1fr; } }

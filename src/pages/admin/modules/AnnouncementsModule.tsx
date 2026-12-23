@@ -23,15 +23,15 @@ function emptyForm(): Omit<Announcement, 'createdAt'> {
 
 // ─── Shared design tokens ──────────────────────────────────────────────────────
 const C = {
-  bg: '#0a0f1e', card: '#111827', sidebar: '#0d1117',
-  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(245,158,11,0.3)',
-  cyan: '#f59e0b', purple: '#fcd34d', // Amber theme for Announcements
-  t1: '#ffffff', t2: '#94a3b8', t3: '#64748b',
-  gradient: 'linear-gradient(135deg, #f59e0b, #fbbf24)',
+  bg: '#0A2928', card: '#0A2928', sidebar: '#0A2928',
+  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(208,138,14,0.3)',
+  cyan: '#D08A0E', purple: '#F5B32E', // Amber theme for Announcements
+  t1: '#ffffff', t2: '#93AAA6', t3: '#5F7875',
+  gradient: '#D08A0E',
 }
 
 const INPUT_STYLE: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 8,
+  width: '100%', padding: '10px 14px', borderRadius: 6,
   background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
   color: C.t1, fontSize: 13, outline: 'none', boxSizing: 'border-box',
   transition: 'border-color 0.15s',
@@ -39,7 +39,7 @@ const INPUT_STYLE: React.CSSProperties = {
 
 const LABEL_STYLE: React.CSSProperties = {
   display: 'block', color: C.t3, fontSize: 11, fontWeight: 700,
-  textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 6,
+  textTransform: 'none', letterSpacing: 'normal', marginBottom: 6,
 }
 
 function Spinner() {
@@ -52,13 +52,13 @@ function Modal({ open, onClose, title, children, footer }: { open: boolean; onCl
       {open && (
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(6px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.8)', backdropFilter: 'none' }}
           onClick={e => e.target === e.currentTarget && onClose()}
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.18 }}
-            style={{ background: '#0d1117', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, width: '100%', maxWidth: 500, maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
+            style={{ background: '#0A2928', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, width: '100%', maxWidth: 500, maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
               <h2 style={{ color: C.t1, fontWeight: 700, fontSize: 16, margin: 0 }}>{title}</h2>
@@ -82,17 +82,17 @@ function DeleteConfirm({ open, message, onCancel, onConfirm }: { open: boolean; 
       {open && (
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.85)', backdropFilter: 'none' }}
         >
           <motion.div
             initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }}
-            style={{ background: '#0d1117', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 14, width: '100%', maxWidth: 400, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
+            style={{ background: '#0A2928', border: '1px solid rgba(200,69,47,0.2)', borderRadius: 8, width: '100%', maxWidth: 400, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
           >
             <h3 style={{ color: C.t1, fontWeight: 700, fontSize: 15, margin: '0 0 10px' }}>Silmek istediğinden emin misin?</h3>
             <p style={{ color: C.t2, fontSize: 13, margin: '0 0 24px', lineHeight: 1.6 }}>{message}</p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
               <CancelBtn onClick={onCancel} />
-              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', background: '#ef4444', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
+              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#C8452F', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
             </div>
           </motion.div>
         </motion.div>
@@ -103,7 +103,7 @@ function DeleteConfirm({ open, message, onCancel, onConfirm }: { open: boolean; 
 
 function PrimaryBtn({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} disabled={disabled} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', background: C.gradient, color: '#0d1117', fontSize: 13, fontWeight: 700, opacity: disabled ? 0.6 : 1, transition: 'opacity 0.15s' }}>
+    <button onClick={onClick} disabled={disabled} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', background: C.gradient, color: '#0A2928', fontSize: 13, fontWeight: 700, opacity: disabled ? 0.6 : 1, transition: 'opacity 0.15s' }}>
       {children}
     </button>
   )
@@ -112,7 +112,7 @@ function PrimaryBtn({ onClick, disabled, children }: { onClick: () => void; disa
 function CancelBtn({ onClick }: { onClick: () => void }) {
   const [hov, setHov] = useState(false)
   return (
-    <button onClick={onClick} style={{ padding: '9px 20px', borderRadius: 8, border: `1px solid rgba(255,255,255,0.1)`, cursor: 'pointer', background: hov ? 'rgba(255,255,255,0.06)' : 'transparent', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+    <button onClick={onClick} style={{ padding: '9px 20px', borderRadius: 6, border: `1px solid rgba(255,255,255,0.1)`, cursor: 'pointer', background: hov ? 'rgba(255,255,255,0.06)' : 'transparent', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
       İptal
     </button>
   )
@@ -121,7 +121,7 @@ function CancelBtn({ onClick }: { onClick: () => void }) {
 function IconBtn({ onClick, hoverColor, children }: { onClick: () => void; hoverColor: string; children: React.ReactNode }) {
   const [hov, setHov] = useState(false)
   return (
-    <button onClick={onClick} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#64748b', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
+    <button onClick={onClick} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#5F7875', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
       {children}
     </button>
@@ -201,7 +201,7 @@ export function AnnouncementsModule() {
         </div>
         <button
           onClick={openAdd}
-          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', background: C.gradient, color: '#0d1117', fontSize: 13, fontWeight: 700, boxShadow: '0 4px 14px rgba(245,158,11,0.2)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: C.gradient, color: '#0A2928', fontSize: 13, fontWeight: 700, boxShadow: '0 4px 14px rgba(208,138,14,0.2)' }}
         >
           <Plus size={15} /> Duyuru Ekle
         </button>
@@ -210,7 +210,7 @@ export function AnnouncementsModule() {
       {/* List */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {announcements.length === 0 ? (
-          <div style={{ padding: '64px 0', textAlign: 'center', color: C.t3, fontSize: 14, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12 }}>
+          <div style={{ padding: '64px 0', textAlign: 'center', color: C.t3, fontSize: 14, background: C.card, border: `1px solid ${C.border}`, borderRadius: 8 }}>
             Henüz duyuru yok. İlk duyuruyu ekle!
           </div>
         ) : (
@@ -218,7 +218,7 @@ export function AnnouncementsModule() {
             <div
               key={ann._id}
               style={{
-                background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, display: 'flex', alignItems: 'flex-start', gap: 16,
+                background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20, display: 'flex', alignItems: 'flex-start', gap: 16,
                 transition: 'all 0.15s'
               }}
               onMouseEnter={e => {
@@ -236,13 +236,13 @@ export function AnnouncementsModule() {
                 if (actions) actions.style.opacity = '0'
               }}
             >
-              <div style={{ width: 42, height: 42, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, background: ann.active ? `${C.cyan}15` : 'rgba(255,255,255,0.03)' }}>
+              <div style={{ width: 42, height: 42, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, background: ann.active ? `${C.cyan}15` : 'rgba(255,255,255,0.03)' }}>
                 <Megaphone size={16} style={{ color: ann.active ? C.cyan : C.t3 }} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 4 }}>
                   <h3 style={{ color: C.t1, fontWeight: 600, fontSize: 14, margin: 0 }}>{ann.title}</h3>
-                  <span style={{ padding: '3px 8px', borderRadius: 6, fontSize: 10, fontWeight: 700, letterSpacing: '0.05em', color: ann.active ? '#10b981' : C.t3, background: ann.active ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.04)' }}>
+                  <span style={{ padding: '3px 8px', borderRadius: 6, fontSize: 10, fontWeight: 700, letterSpacing: 'normal', color: ann.active ? '#4C8F3F' : C.t3, background: ann.active ? 'rgba(76,143,63,0.1)' : 'rgba(255,255,255,0.04)' }}>
                     {ann.active ? 'YAYINDA' : 'TASLAK'}
                   </span>
                 </div>
@@ -256,8 +256,8 @@ export function AnnouncementsModule() {
                 <IconBtn onClick={() => toggleActive(ann)} hoverColor={C.cyan}>
                   {ann.active ? <EyeOff size={15} /> : <Eye size={15} />}
                 </IconBtn>
-                <IconBtn onClick={() => openEdit(ann)} hoverColor="#3b82f6"><Pencil size={15} /></IconBtn>
-                <IconBtn onClick={() => setDeleteTarget(ann)} hoverColor="#ef4444"><Trash2 size={15} /></IconBtn>
+                <IconBtn onClick={() => openEdit(ann)} hoverColor="#1C8578"><Pencil size={15} /></IconBtn>
+                <IconBtn onClick={() => setDeleteTarget(ann)} hoverColor="#C8452F"><Trash2 size={15} /></IconBtn>
               </div>
             </div>
           ))
@@ -286,7 +286,7 @@ export function AnnouncementsModule() {
         <label style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer', userSelect: 'none', marginTop: 8 }}>
           <div
             onClick={() => setForm(f => ({ ...f, active: !f.active }))}
-            style={{ width: 44, height: 24, borderRadius: 12, position: 'relative', transition: 'background 0.2s', background: form.active ? C.cyan : 'rgba(255,255,255,0.1)' }}
+            style={{ width: 44, height: 24, borderRadius: 8, position: 'relative', transition: 'background 0.2s', background: form.active ? C.cyan : 'rgba(255,255,255,0.1)' }}
           >
             <div style={{ position: 'absolute', top: 2, left: form.active ? 22 : 2, width: 20, height: 20, borderRadius: '50%', background: '#fff', transition: 'left 0.2s', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }} />
           </div>

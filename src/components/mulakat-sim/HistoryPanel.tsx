@@ -25,9 +25,9 @@ function formatDate(ts: unknown): string {
 }
 
 const TYPE_COLORS: Record<string, string> = {
-  ik: '#8b5cf6',
-  teknik: '#3b82f6',
-  'her-ikisi': '#10b981',
+  ik: '#1C8578',
+  teknik: '#1C8578',
+  'her-ikisi': '#4C8F3F',
 }
 
 function EditableName({ session, d, onSaved }: { session: Session; d: boolean; onSaved: (name: string) => void }) {
@@ -60,8 +60,8 @@ function EditableName({ session, d, onSaved }: { session: Session; d: boolean; o
     if (e.key === 'Escape') setEditing(false)
   }
 
-  const textColor = d ? 'rgba(226,232,240,0.88)' : '#0f172a'
-  const mutedColor = d ? 'rgba(148,163,184,0.55)' : 'rgba(100,116,139,0.6)'
+  const textColor = d ? 'rgba(220,229,227,0.88)' : '#102B2A'
+  const mutedColor = d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)'
 
   if (editing) {
     return (
@@ -73,13 +73,13 @@ function EditableName({ session, d, onSaved }: { session: Session; d: boolean; o
           onKeyDown={handleKeyDown}
           disabled={saving}
           style={{
-            flex: 1, fontSize: 13, fontWeight: 600, color: textColor,
+            flex: 1, fontSize: 15, fontWeight: 600, color: textColor,
             background: d ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.05)',
-            border: '1px solid rgba(99,102,241,0.4)', borderRadius: 8,
+            border: '1px solid rgba(28,133,120,0.4)', borderRadius: 6,
             padding: '4px 8px', outline: 'none', fontFamily: 'inherit',
           }}
         />
-        <button onClick={save} disabled={saving} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#4ade80', padding: 2 }}>
+        <button onClick={save} disabled={saving} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#93C97A', padding: 2 }}>
           <Check size={15} />
         </button>
         <button onClick={() => setEditing(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: mutedColor, padding: 2 }}>
@@ -91,7 +91,7 @@ function EditableName({ session, d, onSaved }: { session: Session; d: boolean; o
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 1, minWidth: 0 }}>
-      <p style={{ fontSize: 13, fontWeight: 600, color: textColor, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', margin: 0 }}>
+      <p style={{ fontSize: 15, fontWeight: 600, color: textColor, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', margin: 0 }}>
         {value}
       </p>
       <button
@@ -113,7 +113,7 @@ export function HistoryPanel({ userId, d, refreshKey = 0, autoExpand = false }: 
 
   const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)'
   const cardBorder = d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)'
-  const muted = d ? 'rgba(100,116,139,0.6)' : 'rgba(100,116,139,0.7)'
+  const muted = d ? 'rgba(95,120,117,0.92)' : 'rgba(95,120,117,0.92)'
 
   useEffect(() => {
     setLoading(true)
@@ -139,17 +139,17 @@ export function HistoryPanel({ userId, d, refreshKey = 0, autoExpand = false }: 
           style={{
             display: 'flex', alignItems: 'center', gap: '8px',
             fontSize: '16px', fontWeight: 700,
-            color: d ? 'rgba(226,232,240,0.85)' : '#0f172a',
+            color: d ? 'rgba(220,229,227,0.85)' : '#102B2A',
             background: 'transparent', border: 'none', cursor: 'pointer',
             padding: '0 0 16px', width: '100%', textAlign: 'left',
           }}
         >
-          <Clock size={18} style={{ color: '#6366f1' }} />
+          <Clock size={18} style={{ color: '#1C8578' }} />
           Önceki Mülakatlarım
           {sessions.length > 0 && (
             <span style={{
-              padding: '2px 8px', borderRadius: '20px', fontSize: '12px', fontWeight: 700,
-              background: 'rgba(99,102,241,0.15)', color: '#818cf8',
+              padding: '2px 8px', borderRadius: '10px', fontSize: '14px', fontWeight: 700,
+              background: 'rgba(28,133,120,0.15)', color: '#F2BE55',
             }}>
               {sessions.length}
             </span>
@@ -160,21 +160,21 @@ export function HistoryPanel({ userId, d, refreshKey = 0, autoExpand = false }: 
         </button>
 
         {expanded && (
-          <div style={{ background: cardBg, border: cardBorder, borderRadius: '20px', overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.07)' }}>
+          <div style={{ background: cardBg, border: cardBorder, borderRadius: '10px', overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.07)' }}>
             {loading ? (
               <div style={{ padding: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="skeleton" style={{ height: '56px', borderRadius: '12px' }} />
+                  <div key={i} className="skeleton" style={{ height: '56px', borderRadius: '8px' }} />
                 ))}
               </div>
             ) : sessions.length === 0 ? (
-              <div style={{ padding: '48px', textAlign: 'center', color: muted, fontSize: '14px' }}>
+              <div style={{ padding: '48px', textAlign: 'center', color: muted, fontSize: '16px' }}>
                 Henüz mülakat geçmişi yok.
               </div>
             ) : (
               <div style={{ padding: '8px' }}>
                 {sessions.map((session, i) => {
-                  const color = TYPE_COLORS[session.interviewType] ?? '#6366f1'
+                  const color = TYPE_COLORS[session.interviewType] ?? '#1C8578'
                   const hasAnalysis = !!session.analysis
                   return (
                     <div
@@ -182,7 +182,7 @@ export function HistoryPanel({ userId, d, refreshKey = 0, autoExpand = false }: 
                       onClick={() => hasAnalysis && setViewSession(session)}
                       style={{
                         display: 'flex', alignItems: 'center', gap: '12px',
-                        padding: '12px 16px', borderRadius: '14px',
+                        padding: '12px 16px', borderRadius: '8px',
                         transition: 'background 0.15s',
                         cursor: hasAnalysis ? 'pointer' : 'default',
                         borderBottom: i < sessions.length - 1
@@ -200,7 +200,7 @@ export function HistoryPanel({ userId, d, refreshKey = 0, autoExpand = false }: 
                           d={d}
                           onSaved={(name) => handleNameSaved(session._id, name)}
                         />
-                        <p style={{ fontSize: '12px', color: muted, margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <p style={{ fontSize: '14px', color: muted, margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {session.cvFileName} · {formatDate(session.createdAt)}
                         </p>
                       </div>
@@ -208,14 +208,14 @@ export function HistoryPanel({ userId, d, refreshKey = 0, autoExpand = false }: 
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
                         {hasAnalysis && (
                           <div style={{ display: 'flex', alignItems: 'center', gap: 4 }} title="Analiz mevcut">
-                            <BarChart2 size={13} color="#818cf8" />
-                            <span style={{ fontSize: 12, color: '#818cf8', fontWeight: 600 }}>
+                            <BarChart2 size={13} color="#F2BE55" />
+                            <span style={{ fontSize: 14, color: '#F2BE55', fontWeight: 600 }}>
                               {(session.analysis as { genelPuan?: number })?.genelPuan ?? '—'}
                             </span>
                           </div>
                         )}
                         <div style={{ textAlign: 'right' }}>
-                          <p style={{ fontSize: '13px', fontWeight: 700, color, margin: 0 }}>
+                          <p style={{ fontSize: '15px', fontWeight: 700, color, margin: 0 }}>
                             {session.questionCount} soru
                           </p>
                         </div>

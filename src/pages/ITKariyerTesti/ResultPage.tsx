@@ -43,7 +43,7 @@ function Confetti() {
     Array.from({ length: 58 }, (_, i) => ({
       id: i,
       left: `${Math.random() * 100}%`,
-      color: ['#6366f1', '#06b6d4', '#ef4444', '#f59e0b', '#8b5cf6', '#ec4899', '#10b981'][i % 7],
+      color: ['#1C8578', '#1C8578', '#C8452F', '#D08A0E', '#1C8578', '#1C8578', '#4C8F3F'][i % 7],
       delay: `${(Math.random() * 2.2).toFixed(2)}s`,
       duration: `${(2.6 + Math.random() * 1.8).toFixed(2)}s`,
       size: `${Math.floor(7 + Math.random() * 7)}px`,
@@ -126,29 +126,29 @@ export default function ResultPage() {
         <div style={{ maxWidth: 720, width: '100%' }}>
 
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <p style={{ color: d ? '#94a3b8' : '#475569', fontSize: '0.9rem', marginBottom: '0.5rem', fontWeight: 500 }}>
+            <p style={{ color: d ? '#93AAA6' : '#3F5C59', fontSize: '0.9rem', marginBottom: '0.5rem', fontWeight: 500 }}>
               Senin IT Profilin
             </p>
             <h1 style={{
               fontSize: 'clamp(1.5rem, 4vw, 2.2rem)',
-              fontWeight: 800, color: d ? '#f8fafc' : '#0f172a', lineHeight: 1.2,
+              fontWeight: 680, color: d ? '#F5F8F7' : '#102B2A', lineHeight: 1.2,
             }}>
-              Sonuçların Hazır! 🎉
+              Sonuçların Hazır
             </h1>
           </div>
 
           {/* Primary Result */}
           <div style={{
             border: `2px solid ${top.alan.renk}40`,
-            borderRadius: '20px', padding: '28px',
+            borderRadius: '10px', padding: '28px',
             background: d
-              ? `linear-gradient(135deg, rgba(15,23,42,0.8), ${top.alan.renk}12)`
-              : `linear-gradient(135deg, rgba(248,250,252,0.9), ${top.alan.renk}08)`,
-            backdropFilter: 'blur(16px)', marginBottom: '1rem',
+              ? `linear-gradient(135deg, rgba(16,43,42,0.8), ${top.alan.renk}12)`
+              : `linear-gradient(135deg, rgba(245,248,247,0.9), ${top.alan.renk}08)`,
+            backdropFilter: 'none', marginBottom: '1rem',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '1.25rem' }}>
               <div style={{
-                width: 52, height: 52, borderRadius: '14px',
+                width: 52, height: 52, borderRadius: '8px',
                 background: `${top.alan.renk}22`,
                 border: `1.5px solid ${top.alan.renk}40`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
@@ -158,7 +158,7 @@ export default function ResultPage() {
               <div>
                 <div style={{
                   display: 'inline-block',
-                  fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em',
+                  fontSize: '13px', fontWeight: 700, letterSpacing: 'normal',
                   color: top.alan.renk,
                   background: `${top.alan.renk}18`,
                   border: `1px solid ${top.alan.renk}35`,
@@ -166,15 +166,15 @@ export default function ResultPage() {
                 }}>
                   BİRİNCİL EĞİLİM
                 </div>
-                <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: d ? '#f1f5f9' : '#0f172a', margin: 0 }}>
+                <h2 style={{ fontSize: '1.3rem', fontWeight: 680, color: d ? '#EDF2F1' : '#102B2A', margin: 0 }}>
                   {top.alan.ad}
                 </h2>
               </div>
               <div style={{ marginLeft: 'auto', textAlign: 'right', lineHeight: 1 }}>
-                <div style={{ fontSize: '11px', color: d ? '#64748b' : '#94a3b8', marginBottom: '4px', fontWeight: 600 }}>
+                <div style={{ fontSize: '13px', color: d ? '#93AAA6' : '#5F7875', marginBottom: '4px', fontWeight: 600 }}>
                   Yakınlık oranı
                 </div>
-                <div style={{ fontSize: '2rem', fontWeight: 800, color: top.alan.renk }}>
+                <div style={{ fontSize: '2rem', fontWeight: 680, color: top.alan.renk }}>
                   %{top.yuzde}
                 </div>
               </div>
@@ -185,43 +185,43 @@ export default function ResultPage() {
                 className="kt-bar-fill"
                 style={{
                   width: barVisible ? `${top.yuzde}%` : '0%',
-                  background: `linear-gradient(90deg, ${top.alan.renk}, ${top.alan.renk}bb)`,
+                  background: top.alan.renk,
                 }}
               />
             </div>
 
             {/* Description from AREA_DESCRIPTIONS */}
-            <p style={{ color: d ? '#94a3b8' : '#475569', fontSize: '0.9rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+            <p style={{ color: d ? '#93AAA6' : '#3F5C59', fontSize: '0.9rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
               {topDesc}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
               <div>
-                <p style={{ color: d ? '#64748b' : '#475569', fontSize: '11px', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <p style={{ color: d ? '#93AAA6' : '#3F5C59', fontSize: '13px', fontWeight: 700, marginBottom: '8px', textTransform: 'none', letterSpacing: 'normal' }}>
                   Güçlü Yönlerin
                 </p>
                 {top.alan.gucluYonler.map((g, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '5px' }}>
                     <div style={{ width: 6, height: 6, borderRadius: '50%', background: top.alan.renk, flexShrink: 0 }} />
-                    <span style={{ color: d ? '#cbd5e1' : '#334155', fontSize: '13px' }}>{g}</span>
+                    <span style={{ color: d ? '#C3D1CE' : '#24504D', fontSize: '15px' }}>{g}</span>
                   </div>
                 ))}
               </div>
               <div>
-                <p style={{ color: d ? '#64748b' : '#475569', fontSize: '11px', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <p style={{ color: d ? '#93AAA6' : '#3F5C59', fontSize: '13px', fontWeight: 700, marginBottom: '8px', textTransform: 'none', letterSpacing: 'normal' }}>
                   Dikkat Et
                 </p>
                 {top.alan.dikkatEt.map((dk, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '7px', marginBottom: '5px' }}>
-                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#f59e0b', flexShrink: 0, marginTop: '5px' }} />
-                    <span style={{ color: d ? '#cbd5e1' : '#334155', fontSize: '13px', lineHeight: 1.4 }}>{dk}</span>
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#D08A0E', flexShrink: 0, marginTop: '5px' }} />
+                    <span style={{ color: d ? '#C3D1CE' : '#24504D', fontSize: '15px', lineHeight: 1.4 }}>{dk}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <p style={{ color: d ? '#64748b' : '#475569', fontSize: '11px', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <p style={{ color: d ? '#93AAA6' : '#3F5C59', fontSize: '13px', fontWeight: 700, marginBottom: '10px', textTransform: 'none', letterSpacing: 'normal' }}>
                 Kariyer Yolu
               </p>
               <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 6px' }}>
@@ -229,13 +229,13 @@ export default function ResultPage() {
                   <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span style={{
                       background: `${top.alan.renk}18`, border: `1px solid ${top.alan.renk}33`,
-                      color: top.alan.renk, borderRadius: '8px', padding: '4px 10px',
-                      fontSize: '12px', fontWeight: 600,
+                      color: top.alan.renk, borderRadius: '6px', padding: '4px 10px',
+                      fontSize: '14px', fontWeight: 600,
                     }}>
                       {step}
                     </span>
                     {i < top.alan.kariyerYolu.length - 1 && (
-                      <ChevronRight size={12} color={d ? '#475569' : '#94a3b8'} />
+                      <ChevronRight size={12} color={d ? '#93AAA6' : '#5F7875'} />
                     )}
                   </span>
                 ))}
@@ -251,21 +251,21 @@ export default function ResultPage() {
               return (
                 <div key={id} style={{
                   border: `1px solid ${alan.renk}28`,
-                  borderRadius: '16px', padding: '18px',
-                  background: d ? 'rgba(15,23,42,0.55)' : 'rgba(248,250,252,0.85)',
-                  backdropFilter: 'blur(12px)',
+                  borderRadius: '10px', padding: '18px',
+                  background: d ? 'rgba(16,43,42,0.55)' : 'rgba(245,248,247,0.85)',
+                  backdropFilter: 'none',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
                     <div style={{
-                      width: 38, height: 38, borderRadius: '10px',
+                      width: 38, height: 38, borderRadius: '6px',
                       background: `${alan.renk}18`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                     }}>
                       {Icon && <Icon size={20} color={alan.renk} strokeWidth={1.8} />}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '13px', fontWeight: 700, color: d ? '#e2e8f0' : '#0f172a', lineHeight: 1.3 }}>{alan.ad}</div>
-                      <div style={{ fontSize: '11px', color: d ? '#64748b' : '#94a3b8', fontWeight: 600 }}>
+                      <div style={{ fontSize: '15px', fontWeight: 700, color: d ? '#DCE5E3' : '#102B2A', lineHeight: 1.3 }}>{alan.ad}</div>
+                      <div style={{ fontSize: '13px', color: d ? '#93AAA6' : '#5F7875', fontWeight: 600 }}>
                         Yakınlık oranı: <span style={{ color: alan.renk }}>%{yuzde}</span>
                       </div>
                     </div>
@@ -275,12 +275,12 @@ export default function ResultPage() {
                       className="kt-bar-fill"
                       style={{
                         width: barVisible ? `${yuzde}%` : '0%',
-                        background: `linear-gradient(90deg, ${alan.renk}, ${alan.renk}bb)`,
+                        background: alan.renk,
                       }}
                     />
                   </div>
                   {desc && (
-                    <p style={{ fontSize: '12px', color: d ? '#64748b' : '#64748b', lineHeight: 1.5, margin: 0 }}>
+                    <p style={{ fontSize: '14px', color: d ? '#93AAA6' : '#5F7875', lineHeight: 1.5, margin: 0 }}>
                       {desc}
                     </p>
                   )}
@@ -293,13 +293,13 @@ export default function ResultPage() {
           <div style={{
             marginBottom: '2rem',
             border: d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.07)',
-            borderRadius: '16px',
+            borderRadius: '10px',
             overflow: 'hidden',
-            background: d ? 'rgba(15,23,42,0.45)' : 'rgba(248,250,252,0.7)',
-            backdropFilter: 'blur(12px)',
+            background: d ? 'rgba(16,43,42,0.45)' : 'rgba(245,248,247,0.7)',
+            backdropFilter: 'none',
           }}>
             <div style={{ padding: '14px 18px 10px', borderBottom: d ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)' }}>
-              <h3 style={{ margin: 0, fontSize: '13px', fontWeight: 700, color: d ? '#64748b' : '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: d ? '#93AAA6' : '#5F7875', textTransform: 'none', letterSpacing: 'normal' }}>
                 Tüm Alan Yakınlık Oranları
               </h3>
             </div>
@@ -315,28 +315,28 @@ export default function ResultPage() {
                     borderBottom: isLast ? 'none' : (d ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.05)'),
                   }}
                 >
-                  <span style={{ width: '18px', fontSize: '12px', fontWeight: 700, color: d ? '#475569' : '#94a3b8', flexShrink: 0, textAlign: 'right' }}>
+                  <span style={{ width: '18px', fontSize: '14px', fontWeight: 700, color: d ? '#93AAA6' : '#5F7875', flexShrink: 0, textAlign: 'right' }}>
                     {idx + 1}
                   </span>
                   <div style={{
-                    width: 28, height: 28, borderRadius: '8px',
+                    width: 28, height: 28, borderRadius: '6px',
                     background: `${alan.renk}18`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                   }}>
                     {Icon && <Icon size={14} color={alan.renk} strokeWidth={1.8} />}
                   </div>
-                  <span style={{ flex: 1, fontSize: '13px', fontWeight: 600, color: d ? '#cbd5e1' : '#334155' }}>
+                  <span style={{ flex: 1, fontSize: '15px', fontWeight: 600, color: d ? '#C3D1CE' : '#24504D' }}>
                     {alan.ad}
                   </span>
                   <div style={{ width: 100, height: 6, background: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)', borderRadius: '99px', overflow: 'hidden', flexShrink: 0 }}>
                     <div style={{
                       height: '100%', borderRadius: '99px',
-                      background: `linear-gradient(90deg, ${alan.renk}, ${alan.renk}bb)`,
+                      background: alan.renk,
                       width: barVisible ? `${yuzde}%` : '0%',
                       transition: `width 0.8s cubic-bezier(0.16,1,0.3,1) ${0.1 + idx * 0.06}s`,
                     }} />
                   </div>
-                  <span style={{ width: '36px', textAlign: 'right', fontSize: '13px', fontWeight: 700, color: alan.renk, flexShrink: 0 }}>
+                  <span style={{ width: '36px', textAlign: 'right', fontSize: '15px', fontWeight: 700, color: alan.renk, flexShrink: 0 }}>
                     %{yuzde}
                   </span>
                 </div>
@@ -347,10 +347,10 @@ export default function ResultPage() {
           {/* Şimdi Ne Yapmalısın? */}
           <div style={{ marginBottom: '1rem' }}>
             <div style={{ marginBottom: '1rem' }}>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: d ? '#f1f5f9' : '#0f172a', margin: '0 0 4px' }}>
-                🚀 Şimdi Ne Yapmalısın?
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: d ? '#EDF2F1' : '#102B2A', margin: '0 0 4px' }}>
+                Şimdi Ne Yapmalısın?
               </h3>
-              <p style={{ fontSize: '13px', color: d ? '#64748b' : '#94a3b8', margin: 0 }}>
+              <p style={{ fontSize: '15px', color: d ? '#93AAA6' : '#5F7875', margin: 0 }}>
                 Platforma bu alanda hemen başlamak için 3 adım:
               </p>
             </div>
@@ -359,26 +359,26 @@ export default function ResultPage() {
               {[
                 {
                   icon: BookOpen,
-                  color: '#6366f1',
+                  color: '#1C8578',
                   title: 'Mülakat Sorularını Çalış',
                   text: `${top.alan.ad} kategorisindeki sorularla kendini test et.`,
-                  btn: 'Sorulara Git →',
+                  btn: 'Sorulara Git',
                   to: '/sorular',
                 },
                 {
                   icon: Bot,
-                  color: '#06b6d4',
+                  color: '#1C8578',
                   title: 'AI Mülakat Yap',
                   text: `${top.alan.ad} pozisyonu için yapay zeka ile pratik mülakat yap.`,
-                  btn: 'Mülakata Başla →',
+                  btn: 'Mülakata Başla',
                   to: '/mulakat-sim',
                 },
                 {
                   icon: FileText,
-                  color: '#10b981',
+                  color: '#4C8F3F',
                   title: "CV'ni Güncelle",
                   text: `CV'nde ${top.alan.ad} yetkinliklerini öne çıkar.`,
-                  btn: 'CV Oluştur →',
+                  btn: 'CV Oluştur',
                   to: '/cv-olustur',
                 },
               ].map(({ icon: Icon, color, title, text, btn, to }) => (
@@ -386,29 +386,29 @@ export default function ResultPage() {
                   key={to}
                   style={{
                     border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
-                    borderRadius: '16px', padding: '18px',
-                    background: d ? 'rgba(15,23,42,0.6)' : 'rgba(248,250,252,0.85)',
-                    backdropFilter: 'blur(12px)',
+                    borderRadius: '10px', padding: '18px',
+                    background: d ? 'rgba(16,43,42,0.6)' : 'rgba(245,248,247,0.85)',
+                    backdropFilter: 'none',
                     display: 'flex', flexDirection: 'column', gap: '8px',
                   }}
                 >
                   <div style={{
-                    width: '38px', height: '38px', borderRadius: '10px',
+                    width: '38px', height: '38px', borderRadius: '6px',
                     background: `${color}18`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
                     <Icon size={18} color={color} strokeWidth={1.8} />
                   </div>
-                  <p style={{ fontSize: '13.5px', fontWeight: 700, color: d ? '#f1f5f9' : '#0f172a', margin: 0 }}>
+                  <p style={{ fontSize: '16px', fontWeight: 700, color: d ? '#EDF2F1' : '#102B2A', margin: 0 }}>
                     {title}
                   </p>
-                  <p style={{ fontSize: '12px', color: d ? '#94a3b8' : '#64748b', lineHeight: 1.55, margin: 0, flex: 1 }}>
+                  <p style={{ fontSize: '14px', color: d ? '#93AAA6' : '#5F7875', lineHeight: 1.55, margin: 0, flex: 1 }}>
                     {text}
                   </p>
                   <button
                     onClick={() => navigate(to)}
                     style={{
-                      padding: '8px 0', borderRadius: '10px', fontSize: '13px', fontWeight: 600,
+                      padding: '8px 0', borderRadius: '6px', fontSize: '15px', fontWeight: 600,
                       background: `${color}14`, border: `1px solid ${color}30`,
                       color, cursor: 'pointer', width: '100%', transition: 'background 0.15s',
                     }}
@@ -420,15 +420,15 @@ export default function ResultPage() {
             </div>
 
             <div style={{
-              borderTop: '1px solid rgba(245,158,11,0.25)',
-              borderRight: '1px solid rgba(245,158,11,0.25)',
-              borderBottom: '1px solid rgba(245,158,11,0.25)',
-              borderLeft: '3px solid #f59e0b',
-              borderRadius: '10px', padding: '12px 14px',
-              background: 'rgba(245,158,11,0.08)',
+              borderTop: '1px solid rgba(208,138,14,0.25)',
+              borderRight: '1px solid rgba(208,138,14,0.25)',
+              borderBottom: '1px solid rgba(208,138,14,0.25)',
+              borderLeft: '3px solid #D08A0E',
+              borderRadius: '6px', padding: '12px 14px',
+              background: 'rgba(208,138,14,0.08)',
             }}>
-              <p style={{ fontSize: '13.5px', color: d ? '#fcd34d' : '#92400e', margin: 0, lineHeight: 1.55 }}>
-                💡 <strong>İlk odaklanman gereken konu:</strong> {top.alan.dikkatEt[0]}
+              <p style={{ fontSize: '16px', color: d ? '#F5B32E' : '#92400e', margin: 0, lineHeight: 1.55 }}>
+                <strong>İlk odaklanman gereken konu:</strong> {top.alan.dikkatEt[0]}
               </p>
             </div>
           </div>
@@ -438,14 +438,14 @@ export default function ResultPage() {
             <button
               onClick={() => navigate(`/it-kariyer-testi/egitim?alan=${top.id}`)}
               style={{
-                background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                color: 'white', border: 'none', borderRadius: '14px',
+                background: '#1C8578',
+                color: 'white', border: 'none', borderRadius: '8px',
                 padding: '15px 24px', fontSize: '1rem', fontWeight: 700,
-                cursor: 'pointer', boxShadow: '0 4px 20px rgba(99,102,241,0.35)',
+                cursor: 'pointer', boxShadow: 'none',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
               }}
             >
-              <BookOpen size={18} /> Eğitim Önerilerine Bak →
+              <BookOpen size={18} /> Eğitim Önerilerine Bak
             </button>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -454,8 +454,8 @@ export default function ResultPage() {
                 style={{
                   background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
                   border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
-                  color: d ? '#94a3b8' : '#475569', borderRadius: '12px', padding: '13px',
-                  cursor: 'pointer', fontSize: '14px', fontWeight: 600,
+                  color: d ? '#93AAA6' : '#3F5C59', borderRadius: '8px', padding: '13px',
+                  cursor: 'pointer', fontSize: '16px', fontWeight: 600,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px',
                 }}
               >
@@ -467,8 +467,8 @@ export default function ResultPage() {
                 style={{
                   background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
                   border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
-                  color: d ? '#94a3b8' : '#475569', borderRadius: '12px', padding: '13px',
-                  cursor: 'pointer', fontSize: '14px', fontWeight: 600,
+                  color: d ? '#93AAA6' : '#3F5C59', borderRadius: '8px', padding: '13px',
+                  cursor: 'pointer', fontSize: '16px', fontWeight: 600,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px',
                 }}
               >

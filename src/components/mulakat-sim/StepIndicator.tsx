@@ -29,27 +29,27 @@ export function StepIndicator({ currentStep, d }: Props) {
                   fontWeight: 700,
                   transition: 'all 0.3s',
                   background: isCompleted
-                    ? '#10b981'
+                    ? '#4C8F3F'
                     : isActive
-                    ? 'linear-gradient(135deg, #3b82f6, #6366f1)'
+                    ? '#1C8578'
                     : d
                     ? 'rgba(255,255,255,0.08)'
                     : 'rgba(0,0,0,0.07)',
-                  color: isCompleted || isActive ? '#fff' : d ? 'rgba(148,163,184,0.6)' : 'rgba(100,116,139,0.7)',
-                  boxShadow: isActive ? '0 0 0 4px rgba(99,102,241,0.2)' : 'none',
+                  color: isCompleted || isActive ? '#fff' : d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)',
+                  boxShadow: isActive ? '0 0 0 4px rgba(28,133,120,0.2)' : 'none',
                 }}
               >
                 {isCompleted ? '✓' : step.num}
               </div>
               <span
                 style={{
-                  fontSize: '11px',
+                  fontSize: '13px',
                   fontWeight: isActive ? 700 : 500,
                   color: isActive
-                    ? d ? '#93c5fd' : '#3b82f6'
+                    ? d ? '#F2BE55' : '#1C8578'
                     : isCompleted
-                    ? '#10b981'
-                    : d ? 'rgba(100,116,139,0.6)' : 'rgba(100,116,139,0.7)',
+                    ? '#4C8F3F'
+                    : d ? 'rgba(95,120,117,0.92)' : 'rgba(95,120,117,0.92)',
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -66,7 +66,7 @@ export function StepIndicator({ currentStep, d }: Props) {
                   marginLeft: '6px',
                   marginRight: '6px',
                   background: isCompleted
-                    ? '#10b981'
+                    ? '#4C8F3F'
                     : d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
                   transition: 'background 0.3s',
                 }}

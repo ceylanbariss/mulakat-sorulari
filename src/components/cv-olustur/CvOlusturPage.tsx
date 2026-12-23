@@ -27,7 +27,7 @@ const PHOTO_SHAPES: { value: PhotoShapeClass; label: string }[] = [
 
 // ── Score color ────────────────────────────────────────────────────────────────
 function scoreColor(n: number) {
-  return n >= 70 ? '#10b981' : n >= 45 ? '#f59e0b' : '#ef4444'
+  return n >= 70 ? '#4C8F3F' : n >= 45 ? '#D08A0E' : '#C8452F'
 }
 
 // ── Sıfırdan ATS hesaplama ────────────────────────────────────────────────────
@@ -243,7 +243,6 @@ export function CvOlusturPage() {
   const photoInputRef = useRef<HTMLInputElement>(null)
 
   const [mod, setMod] = useState<null | 'sifirdan' | 'duzenle' | 'ilana-gore'>(null)
-  const [hoveredCard, setHoveredCard] = useState<null | 'sifirdan' | 'duzenle' | 'ilana-gore'>(null)
 
   const [pasteText, setPasteText] = useState('')
   const [pasteOpen, setPasteOpen] = useState(false)
@@ -595,11 +594,11 @@ KURALLAR:
   // ── Feature 3: Summary Optimization — UI'dan kaldırıldığı için devre dışı ─────
 
   // ── Style vars ───────────────────────────────────────────────────────────────
-  const bg       = d ? '#0d1117' : '#f8fafc'
+  const bg       = d ? '#0A2928' : '#F5F8F7'
   const surface  = d ? 'rgba(255,255,255,0.04)' : '#ffffff'
   const border   = d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
-  const text      = d ? '#f1f5f9' : '#0f172a'
-  const muted    = d ? '#64748b' : '#94a3b8'
+  const text      = d ? '#EDF2F1' : '#102B2A'
+  const muted    = d ? '#93AAA6' : '#5F7875'
   const inputBg  = d ? 'rgba(255,255,255,0.05)' : '#ffffff'
   const inputBdr = d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)'
 
@@ -783,7 +782,7 @@ KURALLAR:
         })
         const langNote = cvLanguage === 'tr' ? 'Tüm metin alanlarını TÜRKÇE yaz.' : 'Write ALL text fields in ENGLISH.'
         const adaptNote = jobDescription
-          ? '\n\n🎯 UYARLAMA: ADAYIN GERÇEK BİLGİLERİ + İLANIN TERMİNOLOJİSİ = YENİ CV. İkisinin KESİŞİMİNİ bul. Ne CV\'yi ne ilanı kopyala.'
+          ? '\n\nUYARLAMA: ADAYIN GERÇEK BİLGİLERİ + İLANIN TERMİNOLOJİSİ = YENİ CV. İkisinin KESİŞİMİNİ bul. Ne CV\'yi ne ilanı kopyala.'
           : ''
         const result = await model.generateContent({
           contents: [{ role: 'user', parts: [{ text: `${langNote}${adaptNote}\n\nCV: ${cvText.slice(0, 8000)}\n\nİlan: ${(jobDescription || '').slice(0, 3000)}` }] }],
@@ -971,7 +970,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
   // ── Auth guards ───────────────────────────────────────────────────────────────
   if (authLoading) return (
     <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', background: bg }}>
-      <div style={{ width: 32, height: 32, border: '3px solid rgba(99,102,241,0.2)', borderTopColor: '#6366f1', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <div style={{ width: 32, height: 32, border: '3px solid rgba(28,133,120,0.2)', borderTopColor: '#1C8578', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
       <style>{`@keyframes spin{to{transform:rotate(360deg)}} @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}`}</style>
     </div>
   )
@@ -984,12 +983,12 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
     <button
       onClick={() => { setMod(null); resetSession(); setPasteText('') }}
       style={{
-        position: 'fixed', top: 76, left: 16, zIndex: 300,
+        position: 'fixed', top: 84, left: 16, zIndex: 300,
         display: 'flex', alignItems: 'center', gap: 6,
-        padding: '7px 14px', borderRadius: 8,
-        border: `1px solid ${border}`, background: d ? 'rgba(15,23,42,0.85)' : 'rgba(255,255,255,0.9)',
+        padding: '7px 14px', borderRadius: 6,
+        border: `1px solid ${border}`, background: d ? 'rgba(16,43,42,0.85)' : 'rgba(255,255,255,0.9)',
         color: text, cursor: 'pointer', fontSize: 13, fontWeight: 600,
-        boxShadow: '0 2px 12px rgba(0,0,0,0.15)', backdropFilter: 'blur(10px)',
+        boxShadow: '0 2px 12px rgba(0,0,0,0.15)', backdropFilter: 'none',
         transition: 'all 0.15s',
       }}
     >
@@ -1002,33 +1001,33 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
     const cards = [
       {
         id: 'sifirdan' as const,
-        icon: <PenLine size={36} color='#6366f1' />,
+        icon: <PenLine size={36} color='#1C8578' />,
         title: 'Sıfırdan Oluştur',
         desc: 'Boş şablonla başlayın, adım adım kendi CV\'nizi oluşturun.',
-        accent: '#6366f1',
-        accentBg: d ? 'rgba(99,102,241,0.12)' : 'rgba(99,102,241,0.06)',
+        accent: '#1C8578',
+        accentBg: d ? 'rgba(28,133,120,0.12)' : 'rgba(28,133,120,0.06)',
         onClick: handleSifirdan,
         badge: null,
       },
       {
         id: 'duzenle' as const,
-        icon: <FileEdit size={36} color='#3b82f6' />,
+        icon: <FileEdit size={36} color='#1C8578' />,
         title: "CV'mi Düzenle",
         desc: "Mevcut CV'nizi yükleyin, şablon ve içeriği düzenleyin.",
-        accent: '#3b82f6',
-        accentBg: d ? 'rgba(59,130,246,0.12)' : 'rgba(59,130,246,0.06)',
+        accent: '#1C8578',
+        accentBg: d ? 'rgba(28,133,120,0.12)' : 'rgba(28,133,120,0.06)',
         onClick: () => { resetSession(); setPasteText(''); setUploadedFile(null); setOriginalPageImages([]); setOriginalDocHtml(''); setMod('duzenle') },
         badge: null,
       },
       {
         id: 'ilana-gore' as const,
-        icon: <Sparkles size={36} color='#10b981' />,
+        icon: <Sparkles size={36} color='#4C8F3F' />,
         title: 'İş İlanına Göre Hazırla',
         desc: "CV'nizi ve iş ilanını yükleyin, AI ile optimize edilmiş CV alın.",
-        accent: '#10b981',
-        accentBg: d ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.06)',
+        accent: '#4C8F3F',
+        accentBg: d ? 'rgba(76,143,63,0.12)' : 'rgba(76,143,63,0.06)',
         onClick: () => { resetSession(); setPasteText(''); setUploadedFile(null); setOriginalPageImages([]); setOriginalDocHtml(''); setMod('ilana-gore') },
-        badge: '✨ AI Destekli',
+        badge: 'AI Destekli',
       },
     ]
 
@@ -1036,66 +1035,27 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
       <motion.div
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}
         className="bg-transparent"
-        style={{ minHeight: 'calc(100vh - 64px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}
+        style={{ minHeight: 'calc(100vh - 64px)', display: 'flex', justifyContent: 'center', padding: 'clamp(120px, 16vh, 168px) clamp(20px, 4vw, 48px) 100px' }}
       >
-        <div style={{ maxWidth: 860, width: '100%' }}>
+        <div style={{ maxWidth: 1224, width: '100%' }}>
           {/* Başlık */}
-          <div style={{ textAlign: 'center', marginBottom: 44 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 56, height: 56, borderRadius: 18, background: d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.1)', marginBottom: 16 }}>
-              <span style={{ fontSize: 26 }}>📄</span>
-            </div>
-            <h1 style={{ fontSize: 26, fontWeight: 800, color: text, marginBottom: 8 }}>Nasıl devam etmek istersiniz?</h1>
-            <p style={{ fontSize: 14, color: muted }}>Size en uygun seçeneği belirleyin</p>
+          <div style={{ marginBottom: 48 }}>
+            <h1 className="baslik" style={{ fontSize: 'clamp(42px, 7vw, 104px)' }}>CV'ni hazırla</h1>
+            <p style={{ fontSize: 19, color: 'var(--muted)', marginTop: 18 }}>Elinde ne varsa oradan başla.</p>
           </div>
 
           {/* Kartlar */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
             {cards.map(card => {
-              const hovered = hoveredCard === card.id
               return (
                 <button
                   key={card.id}
                   onClick={card.onClick}
-                  onMouseEnter={() => setHoveredCard(card.id)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                  style={{
-                    position: 'relative', textAlign: 'left', cursor: 'pointer',
-                    padding: '32px 28px', borderRadius: 20,
-                    border: `1.5px solid ${hovered ? card.accent : (d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)')}`,
-                    background: hovered ? card.accentBg : (d ? 'rgba(255,255,255,0.03)' : '#ffffff'),
-                    boxShadow: hovered ? `0 8px 32px ${card.accent}28` : '0 2px 8px rgba(0,0,0,0.06)',
-                    transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
-                    transition: 'all 0.2s ease',
-                    outline: 'none',
-                  }}
+                  className="mod"
                 >
-                  {/* Badge */}
-                  {card.badge && (
-                    <div style={{
-                      position: 'absolute', top: 14, right: 14,
-                      padding: '3px 9px', borderRadius: 20, fontSize: 10, fontWeight: 700,
-                      background: d ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.1)',
-                      color: '#10b981', border: '1px solid rgba(16,185,129,0.25)',
-                    }}>
-                      {card.badge}
-                    </div>
-                  )}
-                  {/* İkon */}
-                  <div style={{
-                    width: 60, height: 60, borderRadius: 16, marginBottom: 20,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    background: card.accentBg, border: `1px solid ${card.accent}30`,
-                  }}>
-                    {card.icon}
-                  </div>
-                  {/* Başlık */}
-                  <div style={{ fontSize: 17, fontWeight: 700, color: hovered ? card.accent : text, marginBottom: 8, transition: 'color 0.15s' }}>
-                    {card.title}
-                  </div>
-                  {/* Açıklama */}
-                  <div style={{ fontSize: 13, color: muted, lineHeight: 1.6 }}>
-                    {card.desc}
-                  </div>
+                  {card.icon}
+                  <b>{card.title}</b>
+                  <span>{card.desc}</span>
                 </button>
               )
             })}
@@ -1113,9 +1073,9 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
     >
       <style>{`@keyframes spin{to{transform:rotate(360deg)}} @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}`}</style>
       <div style={{ position: 'relative', width: 72, height: 72 }}>
-        <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '3px solid rgba(99,102,241,0.12)' }} />
-        <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '3px solid transparent', borderTopColor: '#6366f1', borderRightColor: 'rgba(99,102,241,0.4)', animation: 'spin 0.9s linear infinite' }} />
-        <div style={{ position: 'absolute', inset: 10, borderRadius: '50%', border: '2px solid transparent', borderTopColor: '#8b5cf6', animation: 'spin 0.6s linear infinite reverse' }} />
+        <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '3px solid rgba(28,133,120,0.12)' }} />
+        <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '3px solid transparent', borderTopColor: '#1C8578', borderRightColor: 'rgba(28,133,120,0.4)', animation: 'spin 0.9s linear infinite' }} />
+        <div style={{ position: 'absolute', inset: 10, borderRadius: '50%', border: '2px solid transparent', borderTopColor: '#1C8578', animation: 'spin 0.6s linear infinite reverse' }} />
       </div>
       <div style={{ textAlign: 'center' }}>
         <p style={{ color: text, fontSize: 15, fontWeight: 700, marginBottom: 6 }}>{mod === 'duzenle' ? 'CV yükleniyor…' : 'CV optimize ediliyor…'}</p>
@@ -1123,7 +1083,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
       </div>
       <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
         {[0, 0.2, 0.4].map(delay => (
-          <div key={delay} style={{ width: 7, height: 7, borderRadius: '50%', background: '#6366f1', animation: `pulse 1.2s ease-in-out ${delay}s infinite` }} />
+          <div key={delay} style={{ width: 7, height: 7, borderRadius: '50%', background: '#1C8578', animation: `pulse 1.2s ease-in-out ${delay}s infinite` }} />
         ))}
       </div>
     </motion.div></>
@@ -1137,16 +1097,16 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
     return (
       <>{backBtn}<motion.div
         initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: 'easeOut' }}
-        style={{ minHeight: 'calc(100vh - 64px)', padding: '32px 16px' }}
+        style={{ minHeight: 'calc(100vh - 64px)', padding: '132px 16px 80px' }}
       >
         <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
         <div style={{ maxWidth: mod === 'duzenle' ? 480 : 640, margin: '0 auto' }}>
           {/* Title */}
           <div style={{ textAlign: 'center', marginBottom: 32 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 52, height: 52, borderRadius: 16, background: mod === 'duzenle' ? (d ? 'rgba(59,130,246,0.15)' : 'rgba(59,130,246,0.1)') : (d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.1)'), marginBottom: 14 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 52, height: 52, borderRadius: 10, background: mod === 'duzenle' ? (d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.1)') : (d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.1)'), marginBottom: 14 }}>
               <span style={{ fontSize: 24 }}>{mod === 'duzenle' ? '✏️' : '✨'}</span>
             </div>
-            <h1 style={{ fontSize: 28, fontWeight: 800, color: text, marginBottom: 8 }}>
+            <h1 style={{ fontSize: 28, fontWeight: 680, color: text, marginBottom: 8 }}>
               {mod === 'duzenle' ? "CV'mi Düzenle" : 'İş İlanına Göre Hazırla'}
             </h1>
             <p style={{ fontSize: 14, color: muted, lineHeight: 1.6 }}>
@@ -1158,7 +1118,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
 
           {/* CV Upload area */}
           <div style={{ marginBottom: 20 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: text, marginBottom: 8 }}>CV Dosyanız <span style={{ color: '#ef4444' }}>*</span></label>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: text, marginBottom: 8 }}>CV Dosyanız <span style={{ color: '#C8452F' }}>*</span></label>
             <div
               onClick={() => !extracting && fileInputRef.current?.click()}
               onDrop={e => { e.preventDefault(); setIsDragging(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f) }}
@@ -1167,21 +1127,21 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               onDragEnd={() => setIsDragging(false)}
               style={{
                 border: isDragging
-                  ? '2px dashed #6366f1'
+                  ? '2px dashed #1C8578'
                   : originalCV
-                  ? '2px solid #10b981'
+                  ? '2px solid #4C8F3F'
                   : fileError
-                  ? '2px dashed #ef4444'
+                  ? '2px dashed #C8452F'
                   : `2px dashed ${border}`,
-                borderRadius: 14,
+                borderRadius: 8,
                 padding: 24,
                 textAlign: 'center',
                 cursor: extracting ? 'wait' : 'pointer',
                 transition: 'all 0.2s',
                 background: isDragging
-                  ? d ? 'rgba(99,102,241,0.08)' : 'rgba(99,102,241,0.04)'
+                  ? d ? 'rgba(28,133,120,0.08)' : 'rgba(28,133,120,0.04)'
                   : originalCV
-                  ? d ? 'rgba(16,185,129,0.06)' : 'rgba(16,185,129,0.03)'
+                  ? d ? 'rgba(76,143,63,0.06)' : 'rgba(76,143,63,0.03)'
                   : surface,
                 transform: isDragging ? 'scale(1.01)' : 'scale(1)',
               }}
@@ -1189,23 +1149,23 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx,.txt" style={{ display: 'none' }} onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])} />
               {extracting ? (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-                  <div style={{ width: 28, height: 28, borderRadius: '50%', border: '3px solid rgba(99,102,241,0.2)', borderTopColor: '#6366f1', animation: 'spin 0.8s linear infinite' }} />
+                  <div style={{ width: 28, height: 28, borderRadius: '50%', border: '3px solid rgba(28,133,120,0.2)', borderTopColor: '#1C8578', animation: 'spin 0.8s linear infinite' }} />
                   <p style={{ fontSize: 13, color: muted }}>CV okunuyor…</p>
                 </div>
               ) : originalCV ? (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
                   <span style={{ fontSize: 28 }}>✅</span>
-                  <p style={{ fontSize: 13, fontWeight: 700, color: '#10b981' }}>{cvFileName || 'CV yüklendi'}</p>
+                  <p style={{ fontSize: 13, fontWeight: 700, color: '#4C8F3F' }}>{cvFileName || 'CV yüklendi'}</p>
                   <p style={{ fontSize: 12, color: muted }}>{originalCV.length.toLocaleString('tr-TR')} karakter</p>
                   <button onClick={e => { e.stopPropagation(); setOriginalCV('', ''); setFileError('') }}
-                    style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer' }}>
+                    style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#C8452F', background: 'transparent', border: 'none', cursor: 'pointer' }}>
                     <X size={14} /> Kaldır
                   </button>
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 40, height: 40, borderRadius: 12, background: d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Upload size={20} style={{ color: '#6366f1' }} />
+                  <div style={{ width: 40, height: 40, borderRadius: 8, background: d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Upload size={20} style={{ color: '#1C8578' }} />
                   </div>
                   <div>
                     <p style={{ fontSize: 13, fontWeight: 600, color: text, marginBottom: 2 }}>CV'nizi sürükleyin veya seçin</p>
@@ -1214,7 +1174,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                 </div>
               )}
             </div>
-            {fileError && <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: 13, color: '#ef4444' }}><AlertCircle size={14} />{fileError}</div>}
+            {fileError && <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: 13, color: '#C8452F' }}><AlertCircle size={14} />{fileError}</div>}
           </div>
 
           {/* Paste toggle — sadece ilana-gore modunda */}
@@ -1228,8 +1188,8 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                 <textarea value={pasteText} onChange={e => { setPasteText(e.target.value); if (originalCV) setOriginalCV('', '') }}
                   placeholder="CV içeriğinizi buraya yapıştırın…"
                   rows={6}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', borderRadius: 12, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 13, lineHeight: 1.65, fontFamily: 'inherit', outline: 'none', resize: 'vertical' }} />
-                {pasteText.length > 0 && <p style={{ fontSize: 12, color: '#10b981', marginTop: 4 }}>✓ {pasteText.length.toLocaleString('tr-TR')} karakter</p>}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', borderRadius: 8, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 13, lineHeight: 1.65, fontFamily: 'inherit', outline: 'none', resize: 'vertical' }} />
+                {pasteText.length > 0 && <p style={{ fontSize: 12, color: '#4C8F3F', marginTop: 4 }}>✓ {pasteText.length.toLocaleString('tr-TR')} karakter</p>}
               </div>
             )}
           </div>}
@@ -1242,15 +1202,15 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
             <textarea value={jobDescription} onChange={e => setJobDescription(e.target.value.slice(0, 3000))}
               placeholder="Başvurduğunuz pozisyona ait iş tanımını yapıştırın…"
               rows={4}
-              style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', borderRadius: 12, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 13, lineHeight: 1.65, fontFamily: 'inherit', outline: 'none', resize: 'vertical' }} />
+              style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', borderRadius: 8, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 13, lineHeight: 1.65, fontFamily: 'inherit', outline: 'none', resize: 'vertical' }} />
             <div style={{ display: 'flex', justifyContent: 'flex-end', fontSize: 12, color: muted, marginTop: 4 }}>{jobDescription.length} / 3000</div>
           </div>}
 
           {/* Optimize Button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <button onClick={mod === 'duzenle' ? handleParseAndEdit : handleOptimize} disabled={!canOptimize}
-              style={{ flex: 1, minWidth: 200, padding: '12px 28px', borderRadius: 12, fontSize: 14, fontWeight: 700, border: 'none', cursor: canOptimize ? 'pointer' : 'not-allowed', background: canOptimize ? (mod === 'duzenle' ? 'linear-gradient(135deg,#3b82f6,#2563eb)' : 'linear-gradient(135deg,#6366f1,#8b5cf6)') : (d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'), color: canOptimize ? '#fff' : muted, boxShadow: canOptimize ? (mod === 'duzenle' ? '0 8px 24px rgba(59,130,246,0.3)' : '0 8px 24px rgba(99,102,241,0.3)') : 'none', transition: 'all 0.2s' }}>
-              {mod === 'duzenle' ? '✏️ Düzenleyiciyi Aç' : '✨ CV Optimize Et'}
+              style={{ flex: 1, minWidth: 200, padding: '12px 28px', borderRadius: 8, fontSize: 14, fontWeight: 700, border: 'none', cursor: canOptimize ? 'pointer' : 'not-allowed', background: canOptimize ? (mod === 'duzenle' ? '#1C8578' : '#1C8578') : (d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'), color: canOptimize ? '#fff' : muted, boxShadow: canOptimize ? (mod === 'duzenle' ? 'none' : 'none') : 'none', transition: 'all 0.2s' }}>
+              {mod === 'duzenle' ? '✏️ Düzenleyiciyi Aç' : 'CV Optimize Et'}
             </button>
           </div>
 
@@ -1260,7 +1220,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               <motion.div
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
-                style={{ marginTop: 16, padding: '12px 16px', borderRadius: 12, background: d ? 'rgba(239,68,68,0.1)' : 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.2)', color: '#ef4444', fontSize: 13 }}
+                style={{ marginTop: 16, padding: '12px 16px', borderRadius: 8, background: d ? 'rgba(200,69,47,0.1)' : 'rgba(200,69,47,0.05)', border: '1px solid rgba(200,69,47,0.2)', color: '#C8452F', fontSize: 13 }}
               >
                 {error}
               </motion.div>
@@ -1277,36 +1237,36 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
   return (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}
-      style={{ height: '100vh', paddingTop: 64, background: bg, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+      style={{ height: '100vh', paddingTop: 72, background: bg, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
     >
       {backBtn}
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
-        @media(max-width:768px){.cv-right-sidebar{display:none!important}}
+        @media(max-width:900px){.cv-duzen{flex-direction:column;overflow-y:auto!important}.cv-duzen>div{width:100%!important;flex:none!important;overflow-y:visible!important}.cv-orta{overflow-x:auto!important;padding:16px!important}}
       `}</style>
 
       {/* Two panels */}
-      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+      <div className="cv-duzen" style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
 
         {/* ── Left panel ── */}
-        <div style={{ width: 320, flexShrink: 0, background: surface, borderRight: `1px solid ${border}`, overflowY: 'auto', padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div style={{ width: 320, flexShrink: 0, background: surface, borderRight: `1px solid ${border}`, overflowY: 'auto', padding: '64px 16px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
 
             {/* Fotoğraf */}
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, color: muted, textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 8 }}>Fotoğraf</p>
+              <p style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: 'none' as const,  marginBottom: 8 }}>Fotoğraf</p>
               <input ref={photoInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={e => e.target.files?.[0] && handlePhotoFile(e.target.files[0])} />
               {profileImage ? (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                   <img src={profileImage} alt="" style={{ width: 40, height: 40, borderRadius: photoShape === 'rounded-full' ? '50%' : photoShape === 'rounded-none' ? 4 : 8, objectFit: 'cover', border: `1px solid ${border}` }} />
                   <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 3 }}>
-                    <button onClick={() => photoInputRef.current?.click()} style={{ fontSize: 10, color: '#6366f1', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 600, textAlign: 'left' as const }}>Değiştir</button>
-                    <button onClick={() => setProfileImage(null)} style={{ fontSize: 10, color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' as const }}>Kaldır</button>
+                    <button onClick={() => photoInputRef.current?.click()} style={{ fontSize: 12, color: '#1C8578', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 600, textAlign: 'left' as const }}>Değiştir</button>
+                    <button onClick={() => setProfileImage(null)} style={{ fontSize: 12, color: '#C8452F', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' as const }}>Kaldır</button>
                   </div>
                 </div>
               ) : (
                 <button onClick={() => photoInputRef.current?.click()}
-                  style={{ width: '100%', padding: '9px', borderRadius: 9, border: `1.5px dashed ${border}`, background: 'transparent', color: muted, cursor: 'pointer', fontSize: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, marginBottom: 8 }}>
+                  style={{ width: '100%', padding: '9px', borderRadius: 6, border: `1.5px dashed ${border}`, background: 'transparent', color: muted, cursor: 'pointer', fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, marginBottom: 8 }}>
                   + Fotoğraf Ekle
                 </button>
               )}
@@ -1315,7 +1275,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                   <div style={{ display: 'flex', gap: 5, marginBottom: profileImage ? 10 : 0 }}>
                     {PHOTO_SHAPES.map(s => (
                       <button key={s.value} onClick={() => setPhotoShape(s.value)}
-                        style={{ flex: 1, padding: '5px 2px', fontSize: 10, fontWeight: 600, borderRadius: 6, border: `1.5px solid ${photoShape === s.value ? '#6366f1' : border}`, background: photoShape === s.value ? (d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.08)') : 'transparent', color: photoShape === s.value ? '#6366f1' : muted, cursor: 'pointer' }}>
+                        style={{ flex: 1, padding: '5px 2px', fontSize: 12, fontWeight: 600, borderRadius: 6, border: `1.5px solid ${photoShape === s.value ? '#1C8578' : border}`, background: photoShape === s.value ? (d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.08)') : 'transparent', color: photoShape === s.value ? '#1C8578' : muted, cursor: 'pointer' }}>
                         {s.label}
                       </button>
                     ))}
@@ -1323,12 +1283,12 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                   {profileImage && (
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                        <span style={{ fontSize: 10, fontWeight: 600, color: muted }}>Boyut</span>
-                        <span style={{ fontSize: 10, color: muted }}>{Math.round(photoSize)}px</span>
+                        <span style={{ fontSize: 12, fontWeight: 600, color: muted }}>Boyut</span>
+                        <span style={{ fontSize: 12, color: muted }}>{Math.round(photoSize)}px</span>
                       </div>
                       <input type="range" min={50} max={150} step={1} value={photoSize}
                         onChange={e => setPhotoTransform(Number(e.target.value), photoObjectX, photoObjectY, photoScale)}
-                        style={{ width: '100%', accentColor: '#6366f1', cursor: 'pointer' }} />
+                        style={{ width: '100%', accentColor: '#1C8578', cursor: 'pointer' }} />
                     </div>
                   )}
                 </>
@@ -1337,7 +1297,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
 
             {/* Şablon */}
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, color: muted, textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 10 }}>Şablon</p>
+              <p style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: 'none' as const,  marginBottom: 10 }}>Şablon</p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                 {([
                   ...(activeTemplate === 'mevcut' || mod === 'duzenle' ? [{ id: 'mevcut' as TemplateId, label: 'Mevcut CV', desc: 'Orijinal içerik' }] : []),
@@ -1350,31 +1310,31 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                   if (id === 'mevcut') {
                     return (
                       <button key={id} onClick={() => setActiveTemplate(id)} style={{
-                        padding: 0, borderRadius: 10,
-                        border: `2px solid ${active ? '#6366f1' : (d ? '#2d3748' : '#e2e8f0')}`,
+                        padding: 0, borderRadius: 6,
+                        border: `2px solid ${active ? '#1C8578' : (d ? '#24504D' : '#DCE5E3')}`,
                         background: 'transparent', cursor: 'pointer',
                         transition: 'all 0.15s', textAlign: 'left' as const,
-                        boxShadow: active ? '0 0 0 3px rgba(99,102,241,0.15)' : 'none',
+                        boxShadow: active ? '0 0 0 3px rgba(28,133,120,0.15)' : 'none',
                         position: 'relative' as const, overflow: 'hidden',
                       }}>
-                        <div style={{ height: 130, overflow: 'hidden', borderRadius: '8px 8px 0 0', background: d ? '#1e2433' : '#f9fafb', padding: '8px 9px' }}>
+                        <div style={{ height: 130, overflow: 'hidden', borderRadius: '8px 8px 0 0', background: d ? '#103836' : '#F5F8F7', padding: '8px 9px' }}>
                           {/* Simüle edilmiş düz metin CV */}
-                          <div style={{ height: 5, width: '62%', borderRadius: 1, background: d ? '#e2e8f0' : '#1e293b', marginBottom: 2 }} />
-                          <div style={{ height: 2, width: '40%', borderRadius: 1, background: d ? '#6b7280' : '#64748b', marginBottom: 5 }} />
+                          <div style={{ height: 5, width: '62%', borderRadius: 1, background: d ? '#DCE5E3' : '#143B39', marginBottom: 2 }} />
+                          <div style={{ height: 2, width: '40%', borderRadius: 1, background: d ? '#93AAA6' : '#5F7875', marginBottom: 5 }} />
                           {[['İŞ DENEYİMİ', 80, 70, 60], ['EĞİTİM', 72], ['BECERİLER', 85, 50, 65]].map((group, gi) => (
                             <div key={gi} style={{ marginBottom: 5 }}>
-                              <div style={{ height: 1.5, width: '38%', borderRadius: 1, background: d ? '#94a3b8' : '#475569', marginBottom: 2 }} />
-                              {(group.slice(1) as number[]).map((w, i) => <div key={i} style={{ height: 1.5, width: `${w}%`, borderRadius: 1, background: d ? '#374151' : '#d1d5db', marginBottom: 1.5 }} />)}
+                              <div style={{ height: 1.5, width: '38%', borderRadius: 1, background: d ? '#93AAA6' : '#3F5C59', marginBottom: 2 }} />
+                              {(group.slice(1) as number[]).map((w, i) => <div key={i} style={{ height: 1.5, width: `${w}%`, borderRadius: 1, background: d ? '#24504D' : '#C3D1CE', marginBottom: 1.5 }} />)}
                             </div>
                           ))}
                         </div>
                         {active && (
-                          <div style={{ position: 'absolute' as const, top: 6, right: 6, width: 18, height: 18, borderRadius: '50%', background: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <span style={{ color: '#fff', fontSize: 11, fontWeight: 800, lineHeight: 1 }}>✓</span>
+                          <div style={{ position: 'absolute' as const, top: 6, right: 6, width: 18, height: 18, borderRadius: '50%', background: '#1C8578', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <span style={{ color: '#fff', fontSize: 13, fontWeight: 680, lineHeight: 1 }}>✓</span>
                           </div>
                         )}
-                        <div style={{ padding: '6px 8px 7px', borderTop: `1px solid ${d ? '#2d3748' : '#f1f5f9'}` }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: active ? '#6366f1' : text, marginBottom: 1 }}>Mevcut CV</div>
+                        <div style={{ padding: '6px 8px 7px', borderTop: `1px solid ${d ? '#24504D' : '#EDF2F1'}` }}>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: active ? '#1C8578' : text, marginBottom: 1 }}>Mevcut CV</div>
                           <div style={{ fontSize: 9.5, color: muted }}>Orijinal içerik</div>
                         </div>
                       </button>
@@ -1384,7 +1344,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                   const miniSection = (_label: string, rows: number[], accent: string, center = false) => (
                     <div style={{ marginBottom: 4 }}>
                       <div style={{ height: 1.5, width: '33%', borderRadius: 1, background: accent, marginBottom: 2, marginLeft: center ? 'auto' : 0, marginRight: center ? 'auto' : 0 }} />
-                      {rows.map((w, i) => <div key={i} style={{ height: 1.5, width: `${w}%`, borderRadius: 1, background: d ? '#374151' : '#d1d5db', marginBottom: 1.5, marginLeft: center ? 'auto' : 0, marginRight: center ? 'auto' : 0 }} />)}
+                      {rows.map((w, i) => <div key={i} style={{ height: 1.5, width: `${w}%`, borderRadius: 1, background: d ? '#24504D' : '#C3D1CE', marginBottom: 1.5, marginLeft: center ? 'auto' : 0, marginRight: center ? 'auto' : 0 }} />)}
                     </div>
                   )
                   const miniChips = (accent: string) => (
@@ -1396,12 +1356,12 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                   )
                   const mockup = (() => {
                     if (id === 'modern') return (
-                      <div style={{ width: '100%', height: '100%', background: d ? '#1e2433' : '#f8f9fb', borderRadius: '4px 4px 0 0', overflow: 'hidden', position: 'relative' as const }}>
+                      <div style={{ width: '100%', height: '100%', background: d ? '#103836' : '#F5F8F7', borderRadius: '4px 4px 0 0', overflow: 'hidden', position: 'relative' as const }}>
                         <div style={{ position: 'absolute' as const, left: 0, top: 0, bottom: 0, width: 3, background: themeColor }} />
                         <div style={{ padding: '6px 6px 4px 10px' }}>
                           <div style={{ height: 5, width: '55%', borderRadius: 2, background: themeColor, marginBottom: 2 }} />
-                          <div style={{ height: 2.5, width: '38%', borderRadius: 1, background: d ? '#4b5563' : '#94a3b8', marginBottom: 1.5 }} />
-                          <div style={{ height: 1, background: d ? '#2d3748' : '#e2e8f0', marginBottom: 4 }} />
+                          <div style={{ height: 2.5, width: '38%', borderRadius: 1, background: d ? '#93AAA6' : '#5F7875', marginBottom: 1.5 }} />
+                          <div style={{ height: 1, background: d ? '#24504D' : '#DCE5E3', marginBottom: 4 }} />
                           {miniSection('ÖZET', [90, 75, 60], themeColor)}
                           {miniSection('DENEYİM', [80, 70, 65, 55], themeColor)}
                           {miniSection('EĞİTİM', [70], themeColor)}
@@ -1410,14 +1370,14 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                       </div>
                     )
                     if (id === 'classic') return (
-                      <div style={{ width: '100%', height: '100%', background: d ? '#1e2433' : '#fafafa', borderRadius: '4px 4px 0 0', overflow: 'hidden', padding: '6px 7px' }}>
-                        <div style={{ height: 5, width: '52%', borderRadius: 2, background: d ? '#e2e8f0' : '#1e293b', margin: '0 auto 1.5px' }} />
-                        <div style={{ height: 2.5, width: '36%', borderRadius: 1, background: d ? '#6b7280' : '#94a3b8', margin: '0 auto 3px' }} />
-                        <div style={{ height: 0.5, background: d ? '#374151' : '#cbd5e1', marginBottom: 4 }} />
-                        {miniSection('ÖZET', [90, 72], d ? '#94a3b8' : '#475569', true)}
-                        {miniSection('DENEYİM', [80, 68, 60], d ? '#94a3b8' : '#475569', false)}
-                        {miniSection('EĞİTİM', [65], d ? '#94a3b8' : '#475569', false)}
-                        {miniChips(d ? '#94a3b8' : '#475569')}
+                      <div style={{ width: '100%', height: '100%', background: d ? '#103836' : '#F5F8F7', borderRadius: '4px 4px 0 0', overflow: 'hidden', padding: '6px 7px' }}>
+                        <div style={{ height: 5, width: '52%', borderRadius: 2, background: d ? '#DCE5E3' : '#143B39', margin: '0 auto 1.5px' }} />
+                        <div style={{ height: 2.5, width: '36%', borderRadius: 1, background: d ? '#93AAA6' : '#5F7875', margin: '0 auto 3px' }} />
+                        <div style={{ height: 0.5, background: d ? '#24504D' : '#C3D1CE', marginBottom: 4 }} />
+                        {miniSection('ÖZET', [90, 72], d ? '#93AAA6' : '#3F5C59', true)}
+                        {miniSection('DENEYİM', [80, 68, 60], d ? '#93AAA6' : '#3F5C59', false)}
+                        {miniSection('EĞİTİM', [65], d ? '#93AAA6' : '#3F5C59', false)}
+                        {miniChips(d ? '#93AAA6' : '#3F5C59')}
                       </div>
                     )
                     if (id === 'professional') return (
@@ -1432,17 +1392,17 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                             </div>
                           ))}
                         </div>
-                        <div style={{ flex: 1, background: d ? '#1e2433' : '#ffffff', padding: '6px 5px' }}>
-                          {miniSection('ÖZET', [88, 70], d ? '#94a3b8' : '#475569')}
-                          {miniSection('DENEYİM', [78, 65, 58], d ? '#94a3b8' : '#475569')}
-                          {miniSection('EĞİTİM', [62], d ? '#94a3b8' : '#475569')}
+                        <div style={{ flex: 1, background: d ? '#103836' : '#ffffff', padding: '6px 5px' }}>
+                          {miniSection('ÖZET', [88, 70], d ? '#93AAA6' : '#3F5C59')}
+                          {miniSection('DENEYİM', [78, 65, 58], d ? '#93AAA6' : '#3F5C59')}
+                          {miniSection('EĞİTİM', [62], d ? '#93AAA6' : '#3F5C59')}
                         </div>
                       </div>
                     )
                     if (id === 'elegant') {
                       const gold = d ? '#c8a060' : '#92704d'
                       return (
-                        <div style={{ width: '100%', height: '100%', background: d ? '#1e2433' : '#fffdf7', borderRadius: '4px 4px 0 0', overflow: 'hidden', padding: '6px 7px' }}>
+                        <div style={{ width: '100%', height: '100%', background: d ? '#103836' : '#fffdf7', borderRadius: '4px 4px 0 0', overflow: 'hidden', padding: '6px 7px' }}>
                           <div style={{ height: 4.5, width: '48%', borderRadius: 1, background: gold, margin: '0 auto 1px', fontStyle: 'italic' }} />
                           <div style={{ height: 2, width: '32%', borderRadius: 1, background: d ? '#6b5c4a' : '#c8a882', margin: '0 auto 3px' }} />
                           <div style={{ height: 0.5, background: gold, marginBottom: 4 }} />
@@ -1461,7 +1421,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                           <div style={{ height: 2.5, width: '40%', borderRadius: 1, background: 'rgba(255,255,255,0.55)', marginBottom: 1 }} />
                           <div style={{ height: 1, background: 'rgba(255,255,255,0.3)', marginBottom: 0 }} />
                         </div>
-                        <div style={{ background: d ? '#1e2433' : '#ffffff', padding: '4px 7px' }}>
+                        <div style={{ background: d ? '#103836' : '#ffffff', padding: '4px 7px' }}>
                           {miniSection('ÖZET', [86, 70], themeColor)}
                           {miniSection('DENEYİM', [76, 62, 55], themeColor)}
                           {miniSection('EĞİTİM', [60], themeColor)}
@@ -1473,11 +1433,11 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
 
                   return (
                     <button key={id} onClick={() => setActiveTemplate(id)} style={{
-                      padding: 0, borderRadius: 10,
-                      border: `2px solid ${active ? '#6366f1' : (d ? '#2d3748' : '#e2e8f0')}`,
+                      padding: 0, borderRadius: 6,
+                      border: `2px solid ${active ? '#1C8578' : (d ? '#24504D' : '#DCE5E3')}`,
                       background: 'transparent', cursor: 'pointer',
                       transition: 'all 0.15s', textAlign: 'left' as const,
-                      boxShadow: active ? '0 0 0 3px rgba(99,102,241,0.15)' : 'none',
+                      boxShadow: active ? '0 0 0 3px rgba(28,133,120,0.15)' : 'none',
                       position: 'relative' as const, overflow: 'hidden',
                     }}>
                       {/* Thumbnail */}
@@ -1486,13 +1446,13 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                       </div>
                       {/* Tik işareti */}
                       {active && (
-                        <div style={{ position: 'absolute' as const, top: 6, right: 6, width: 18, height: 18, borderRadius: '50%', background: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <span style={{ color: '#fff', fontSize: 11, fontWeight: 800, lineHeight: 1 }}>✓</span>
+                        <div style={{ position: 'absolute' as const, top: 6, right: 6, width: 18, height: 18, borderRadius: '50%', background: '#1C8578', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <span style={{ color: '#fff', fontSize: 13, fontWeight: 680, lineHeight: 1 }}>✓</span>
                         </div>
                       )}
                       {/* Etiket */}
-                      <div style={{ padding: '6px 8px 7px', borderTop: `1px solid ${d ? '#2d3748' : '#f1f5f9'}` }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: active ? '#6366f1' : text, marginBottom: 1 }}>{label}</div>
+                      <div style={{ padding: '6px 8px 7px', borderTop: `1px solid ${d ? '#24504D' : '#EDF2F1'}` }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: active ? '#1C8578' : text, marginBottom: 1 }}>{label}</div>
                         <div style={{ fontSize: 9.5, color: muted, whiteSpace: 'nowrap' as const, overflow: 'hidden', textOverflow: 'ellipsis' }}>{desc}</div>
                       </div>
                     </button>
@@ -1503,7 +1463,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
 
             {/* Renk */}
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, color: muted, textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 8 }}>Renk</p>
+              <p style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: 'none' as const,  marginBottom: 8 }}>Renk</p>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' as const, marginBottom: 8 }}>
                 {PRESET_COLORS.map(c => (
                   <button key={c} onClick={() => setThemeColor(c)}
@@ -1511,16 +1471,16 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                 ))}
               </div>
               <input type="color" value={themeColor} onChange={e => setThemeColor(e.target.value)}
-                style={{ width: '100%', height: 30, borderRadius: 8, border: `1px solid ${border}`, cursor: 'pointer', background: 'transparent' }} />
+                style={{ width: '100%', height: 30, borderRadius: 6, border: `1px solid ${border}`, cursor: 'pointer', background: 'transparent' }} />
             </div>
 
             {/* Ses Tonu */}
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, color: muted, textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 8 }}>Ses Tonu</p>
+              <p style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: 'none' as const,  marginBottom: 8 }}>Ses Tonu</p>
               <div style={{ display: 'flex', gap: 6 }}>
                 {([['first', '1. Şahıs'], ['third', '3. Şahıs']] as const).map(([v, lbl]) => (
                   <button key={v} onClick={() => setNarrativeVoice(v)}
-                    style={{ flex: 1, padding: '7px 4px', borderRadius: 8, border: `2px solid ${narrativeVoice === v ? '#6366f1' : border}`, background: narrativeVoice === v ? (d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.08)') : 'transparent', color: narrativeVoice === v ? '#6366f1' : text, cursor: 'pointer', fontSize: 10, fontWeight: 600 }}>
+                    style={{ flex: 1, padding: '7px 4px', borderRadius: 6, border: `2px solid ${narrativeVoice === v ? '#1C8578' : border}`, background: narrativeVoice === v ? (d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.08)') : 'transparent', color: narrativeVoice === v ? '#1C8578' : text, cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
                     {lbl}
                   </button>
                 ))}
@@ -1529,7 +1489,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
 
             {/* Metin Hizalama */}
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, color: muted, textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 8 }}>Metin Hizalama</p>
+              <p style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: 'none' as const,  marginBottom: 8 }}>Metin Hizalama</p>
               <div style={{ display: 'flex', gap: 6 }}>
                 {([
                   ['text-left',    '⬅', 'Sol'],
@@ -1538,7 +1498,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                   ['text-justify', '☰', 'Yası'],
                 ] as const).map(([v, icon, lbl]) => (
                   <button key={v} onClick={() => setTextAlign(v)} title={lbl}
-                    style={{ flex: 1, padding: '7px 4px', borderRadius: 8, border: `2px solid ${textAlign === v ? '#6366f1' : border}`, background: textAlign === v ? (d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.08)') : 'transparent', color: textAlign === v ? '#6366f1' : text, cursor: 'pointer', fontSize: 13, fontWeight: 600 }}>
+                    style={{ flex: 1, padding: '7px 4px', borderRadius: 6, border: `2px solid ${textAlign === v ? '#1C8578' : border}`, background: textAlign === v ? (d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.08)') : 'transparent', color: textAlign === v ? '#1C8578' : text, cursor: 'pointer', fontSize: 13, fontWeight: 600 }}>
                     {icon}
                   </button>
                 ))}
@@ -1548,13 +1508,13 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
             {/* AI ile Madde Ekle */}
             {optimizedData && (
               <div>
-                <p style={{ fontSize: 10, fontWeight: 700, color: muted, textTransform: 'uppercase' as const, letterSpacing: 1, marginBottom: 10 }}>AI ile Madde Ekle</p>
+                <p style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: 'none' as const,  marginBottom: 10 }}>AI ile Madde Ekle</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {/* Section selector */}
                   <select
                     value={addItemSection}
                     onChange={e => setAddItemSection(e.target.value)}
-                    style={{ width: '100%', padding: '7px 10px', borderRadius: 8, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none', cursor: 'pointer' }}
+                    style={{ width: '100%', padding: '7px 10px', borderRadius: 6, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none', cursor: 'pointer' }}
                   >
                     <option value="experience">İş Deneyimi</option>
                     <option value="education">Eğitim</option>
@@ -1571,7 +1531,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                       value={customSectionTitle}
                       onChange={e => setCustomSectionTitle(e.target.value)}
                       placeholder="Bölüm başlığı (ör: Projelerim, Sertifikalar)"
-                      style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 8, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none' }}
+                      style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 6, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none' }}
                     />
                   )}
                   {/* Özel Link inputs */}
@@ -1582,14 +1542,14 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                         value={customLinkLabel}
                         onChange={e => setCustomLinkLabel(e.target.value)}
                         placeholder="Etiket (ör: GitHub, Portfolio)"
-                        style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 8, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none' }}
+                        style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 6, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none' }}
                       />
                       <input
                         type="url"
                         value={customLinkUrl}
                         onChange={e => setCustomLinkUrl(e.target.value)}
                         placeholder="URL (ör: https://github.com/kullanici)"
-                        style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 8, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none' }}
+                        style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 6, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, fontFamily: 'inherit', outline: 'none' }}
                       />
                     </>
                   ) : (
@@ -1606,7 +1566,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                         : 'Ör: B sınıfı sürücü belgesi, İngilizce C1'
                       }
                       rows={3}
-                      style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 8, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, lineHeight: 1.55, fontFamily: 'inherit', outline: 'none', resize: 'vertical' as const }}
+                      style={{ width: '100%', boxSizing: 'border-box' as const, padding: '8px 10px', borderRadius: 6, border: `1px solid ${inputBdr}`, background: inputBg, color: text, fontSize: 12, lineHeight: 1.55, fontFamily: 'inherit', outline: 'none', resize: 'vertical' as const }}
                     />
                   )}
                   {/* Add button */}
@@ -1615,12 +1575,12 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                       onClick={handleAddCustomLink}
                       disabled={!customLinkLabel.trim() || !customLinkUrl.trim()}
                       style={{
-                        width: '100%', padding: '8px 12px', borderRadius: 8,
+                        width: '100%', padding: '8px 12px', borderRadius: 6,
                         border: 'none',
                         cursor: !customLinkLabel.trim() || !customLinkUrl.trim() ? 'not-allowed' : 'pointer',
                         background: !customLinkLabel.trim() || !customLinkUrl.trim()
                           ? (d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)')
-                          : 'linear-gradient(135deg,#6366f1,#8b5cf6)',
+                          : '#1C8578',
                         color: !customLinkLabel.trim() || !customLinkUrl.trim() ? muted : '#fff',
                         fontSize: 12, fontWeight: 700,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
@@ -1634,12 +1594,12 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                       onClick={handleAddItem}
                       disabled={isAddingItem || !addItemInput.trim() || (addItemSection === 'customSection' && !customSectionTitle.trim())}
                       style={{
-                        width: '100%', padding: '8px 12px', borderRadius: 8,
+                        width: '100%', padding: '8px 12px', borderRadius: 6,
                         border: 'none',
                         cursor: isAddingItem || !addItemInput.trim() || (addItemSection === 'customSection' && !customSectionTitle.trim()) ? 'not-allowed' : 'pointer',
                         background: isAddingItem || !addItemInput.trim() || (addItemSection === 'customSection' && !customSectionTitle.trim())
                           ? (d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)')
-                          : 'linear-gradient(135deg,#6366f1,#8b5cf6)',
+                          : '#1C8578',
                         color: isAddingItem || !addItemInput.trim() || (addItemSection === 'customSection' && !customSectionTitle.trim()) ? muted : '#fff',
                         fontSize: 12, fontWeight: 700,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
@@ -1653,7 +1613,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                           Ekleniyor…
                         </>
                       ) : (
-                        '✨ AI ile Ekle'
+                        'AI ile Ekle'
                       )}
                     </button>
                   )}
@@ -1665,7 +1625,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
         </div>
 
         {/* ── Center — CV Preview ── */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '28px 24px', background: d ? '#0d1117' : '#eef0f4' }}>
+        <div className="cv-orta" style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: '28px 24px', background: d ? '#0A2928' : '#F5F8F7' }}>
           <div style={{ width: '100%' }}>
           {/* Mevcut template: orijinal dosyayı görsel olarak göster */}
           {activeTemplate === 'mevcut' && originalPageImages.length > 0 && (
@@ -1786,27 +1746,27 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
             {/* Aksiyon butonları */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 14, borderBottom: `1px solid ${border}` }}>
               <button onClick={handleDownload} disabled={downloading}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 14px', borderRadius: 9, border: 'none', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', color: '#fff', cursor: downloading ? 'wait' : 'pointer', fontSize: 13, fontWeight: 700, boxShadow: '0 4px 14px rgba(99,102,241,0.25)' }}>
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 14px', borderRadius: 6, border: 'none', background: '#1C8578', color: '#fff', cursor: downloading ? 'wait' : 'pointer', fontSize: 13, fontWeight: 700, boxShadow: 'none' }}>
                 <Download size={14} /> {downloading ? 'Hazırlanıyor…' : 'PDF İndir'}
               </button>
               <button onClick={() => { if (confirm('CV oturumunu sıfırlamak istediğinizden emin misiniz?')) { resetSession(); setPasteText('') } }}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px 14px', borderRadius: 9, border: `1px solid ${border}`, background: 'transparent', color: muted, cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px 14px', borderRadius: 6, border: `1px solid ${border}`, background: 'transparent', color: muted, cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
                 <RotateCcw size={13} /> Yeni CV
               </button>
 
               {/* Dil Seçimi */}
               <div style={{ marginTop: 4 }}>
-                <div style={{ display: 'flex', gap: 6, background: d ? 'rgba(255,255,255,0.03)' : '#f8f9fa', padding: 4, borderRadius: 10, border: `1px solid ${border}` }}>
+                <div style={{ display: 'flex', gap: 6, background: d ? 'rgba(255,255,255,0.03)' : '#F5F8F7', padding: 4, borderRadius: 6, border: `1px solid ${border}` }}>
                   {([['tr', 'Türkçe'], ['en', 'English']] as const).map(([v, lbl]) => (
                     <button key={v} onClick={() => handleTranslateCV(v as 'tr' | 'en')} disabled={isTranslating || cvLanguage === v}
-                      style={{ flex: 1, padding: '8px 4px', borderRadius: 8, border: 'none', background: cvLanguage === v ? '#6366f1' : 'transparent', color: cvLanguage === v ? '#fff' : text, cursor: (isTranslating || cvLanguage === v) ? 'default' : 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                      style={{ flex: 1, padding: '8px 4px', borderRadius: 6, border: 'none', background: cvLanguage === v ? '#1C8578' : 'transparent', color: cvLanguage === v ? '#fff' : text, cursor: (isTranslating || cvLanguage === v) ? 'default' : 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                       {lbl}
                     </button>
                   ))}
                 </div>
                 {isTranslating && (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 8, fontSize: 11, fontWeight: 600, color: '#6366f1' }}>
-                    <div style={{ width: 12, height: 12, borderRadius: '50%', border: '2px solid rgba(99,102,241,0.3)', borderTopColor: '#6366f1', animation: 'spin 0.8s linear infinite' }} />
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 8, fontSize: 13, fontWeight: 600, color: '#1C8578' }}>
+                    <div style={{ width: 12, height: 12, borderRadius: '50%', border: '2px solid rgba(28,133,120,0.3)', borderTopColor: '#1C8578', animation: 'spin 0.8s linear infinite' }} />
                     {cvLanguage === 'en' ? 'İngilizceye çevriliyor...' : 'Türkçeye çevriliyor...'}
                   </div>
                 )}
@@ -1815,24 +1775,24 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
 
             {/* Başlık */}
             <div style={{ paddingBottom: 12, borderBottom: `1px solid ${border}` }}>
-              <h1 style={{ fontSize: 15, fontWeight: 800, color: text, marginBottom: 2 }}>CV Düzenleyici</h1>
-              <p style={{ fontSize: 11, color: muted }}>Alanları tıklayarak düzenleyebilirsiniz.</p>
+              <h1 style={{ fontSize: 15, fontWeight: 680, color: text, marginBottom: 2 }}>CV Düzenleyici</h1>
+              <p style={{ fontSize: 13, color: muted }}>Alanları tıklayarak düzenleyebilirsiniz.</p>
             </div>
 
             {/* Item Management */}
             <div>
-              <p style={{ fontSize: 11, fontWeight: 700, color: muted, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>İçerik Yönetimi</p>
+              <p style={{ fontSize: 13, fontWeight: 700, color: muted, textTransform: 'none',  marginBottom: 10 }}>İçerik Yönetimi</p>
 
               {/* Experience */}
               <div style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: text }}>Deneyim ({optimizedData.experience?.length ?? 0})</span>
-                  <button onClick={addExperience} style={{ fontSize: 11, color: '#6366f1', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: text }}>Deneyim ({optimizedData.experience?.length ?? 0})</span>
+                  <button onClick={addExperience} style={{ fontSize: 13, color: '#1C8578', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
                 </div>
                 {optimizedData.experience?.map(exp => (
                   <div key={exp.id} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '3px 8px', borderRadius: 6, background: d ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)', marginBottom: 3 }}>
-                    <span style={{ flex: 1, fontSize: 10, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{exp.role || 'Pozisyon'} · {exp.company || 'Şirket'}</span>
-                    <button onClick={() => deleteExperience(exp.id)} title="Sil" style={{ fontSize: 14, color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0, opacity: 0.6 }}>×</button>
+                    <span style={{ flex: 1, fontSize: 12, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{exp.role || 'Pozisyon'} · {exp.company || 'Şirket'}</span>
+                    <button onClick={() => deleteExperience(exp.id)} title="Sil" style={{ fontSize: 14, color: '#C8452F', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0, opacity: 0.6 }}>×</button>
                   </div>
                 ))}
               </div>
@@ -1840,13 +1800,13 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               {/* Education */}
               <div style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: text }}>Eğitim ({optimizedData.education?.length ?? 0})</span>
-                  <button onClick={addEducation} style={{ fontSize: 11, color: '#6366f1', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: text }}>Eğitim ({optimizedData.education?.length ?? 0})</span>
+                  <button onClick={addEducation} style={{ fontSize: 13, color: '#1C8578', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
                 </div>
                 {optimizedData.education?.map(edu => (
                   <div key={edu.id} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '3px 8px', borderRadius: 6, background: d ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)', marginBottom: 3 }}>
-                    <span style={{ flex: 1, fontSize: 10, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{edu.degree || 'Bölüm'}</span>
-                    <button onClick={() => deleteEducation(edu.id)} title="Sil" style={{ fontSize: 14, color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0, opacity: 0.6 }}>×</button>
+                    <span style={{ flex: 1, fontSize: 12, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{edu.degree || 'Bölüm'}</span>
+                    <button onClick={() => deleteEducation(edu.id)} title="Sil" style={{ fontSize: 14, color: '#C8452F', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0, opacity: 0.6 }}>×</button>
                   </div>
                 ))}
               </div>
@@ -1854,14 +1814,14 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               {/* Skills */}
               <div style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: text }}>Beceriler ({optimizedData.skills?.length ?? 0})</span>
-                  <button onClick={addSkill} style={{ fontSize: 11, color: '#6366f1', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: text }}>Beceriler ({optimizedData.skills?.length ?? 0})</span>
+                  <button onClick={addSkill} style={{ fontSize: 13, color: '#1C8578', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                   {optimizedData.skills?.map((skill, si) => (
-                    <div key={si} style={{ display: 'flex', alignItems: 'center', gap: 2, padding: '2px 6px', borderRadius: 20, background: d ? 'rgba(99,102,241,0.1)' : 'rgba(99,102,241,0.07)', border: '1px solid rgba(99,102,241,0.2)' }}>
-                      <span style={{ fontSize: 10, color: '#6366f1' }}>{skill}</span>
-                      <button onClick={() => deleteSkill(si)} style={{ fontSize: 12, color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer', padding: 0, lineHeight: 1, opacity: 0.6 }}>×</button>
+                    <div key={si} style={{ display: 'flex', alignItems: 'center', gap: 2, padding: '2px 6px', borderRadius: 10, background: d ? 'rgba(28,133,120,0.1)' : 'rgba(28,133,120,0.07)', border: '1px solid rgba(28,133,120,0.2)' }}>
+                      <span style={{ fontSize: 12, color: '#1C8578' }}>{skill}</span>
+                      <button onClick={() => deleteSkill(si)} style={{ fontSize: 12, color: '#C8452F', background: 'transparent', border: 'none', cursor: 'pointer', padding: 0, lineHeight: 1, opacity: 0.6 }}>×</button>
                     </div>
                   ))}
                 </div>
@@ -1870,14 +1830,14 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               {/* Additional */}
               <div style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: text }}>Ek Bilgiler ({optimizedData.additional?.length ?? 0})</span>
-                  <button onClick={addAdditional} style={{ fontSize: 11, color: '#6366f1', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: text }}>Ek Bilgiler ({optimizedData.additional?.length ?? 0})</span>
+                  <button onClick={addAdditional} style={{ fontSize: 13, color: '#1C8578', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700, padding: 0 }}>+ Ekle</button>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                   {optimizedData.additional?.map((item, ai) => (
-                    <div key={ai} style={{ display: 'flex', alignItems: 'center', gap: 2, padding: '2px 6px', borderRadius: 20, background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)', border: `1px solid ${border}` }}>
-                      <span style={{ fontSize: 10, color: muted }}>{item}</span>
-                      <button onClick={() => deleteAdditional(ai)} style={{ fontSize: 12, color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer', padding: 0, lineHeight: 1, opacity: 0.6 }}>×</button>
+                    <div key={ai} style={{ display: 'flex', alignItems: 'center', gap: 2, padding: '2px 6px', borderRadius: 10, background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)', border: `1px solid ${border}` }}>
+                      <span style={{ fontSize: 12, color: muted }}>{item}</span>
+                      <button onClick={() => deleteAdditional(ai)} style={{ fontSize: 12, color: '#C8452F', background: 'transparent', border: 'none', cursor: 'pointer', padding: 0, lineHeight: 1, opacity: 0.6 }}>×</button>
                     </div>
                   ))}
                 </div>
@@ -1886,15 +1846,15 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               {/* Özel Linkler */}
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: text }}>Özel Linkler ({optimizedData.customLinks?.filter(cl => !cl.url?.toLowerCase().includes('linkedin.com')).length ?? 0})</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: text }}>Özel Linkler ({optimizedData.customLinks?.filter(cl => !cl.url?.toLowerCase().includes('linkedin.com')).length ?? 0})</span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                   {(optimizedData.customLinks ?? []).filter(cl => !cl.url?.toLowerCase().includes('linkedin.com')).map((cl, ci) => {
                     const realIdx = (optimizedData.customLinks ?? []).findIndex(x => x === cl)
                     return (
                       <div key={ci} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '3px 8px', borderRadius: 6, background: d ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }}>
-                        <span style={{ flex: 1, fontSize: 10, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cl.label} · {cl.url}</span>
-                        <button onClick={() => deleteCustomLink(realIdx)} title="Sil" style={{ fontSize: 14, color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0, opacity: 0.6 }}>×</button>
+                        <span style={{ flex: 1, fontSize: 12, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cl.label} · {cl.url}</span>
+                        <button onClick={() => deleteCustomLink(realIdx)} title="Sil" style={{ fontSize: 14, color: '#C8452F', background: 'transparent', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0, opacity: 0.6 }}>×</button>
                       </div>
                     )
                   })}
@@ -1905,12 +1865,12 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
             {/* ATS Panel — sifirdan modunda hesaplanmış skor, diğer modlarda AI analizi */}
             {mod === 'sifirdan' ? (() => {
               const { score, checks } = computeSifirdanAts(optimizedData)
-              const sc = score >= 91 ? '#10b981' : score >= 71 ? '#3b82f6' : score >= 41 ? '#f59e0b' : '#ef4444'
+              const sc = score >= 91 ? '#4C8F3F' : score >= 71 ? '#1C8578' : score >= 41 ? '#D08A0E' : '#C8452F'
               return (
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                    <p style={{ fontSize: 11, fontWeight: 700, color: muted, textTransform: 'uppercase' as const, letterSpacing: 1, margin: 0 }}>ATS Uyumluluğu</p>
-                    <span style={{ fontSize: 22, fontWeight: 900, color: sc }}>{score}</span>
+                    <p style={{ fontSize: 13, fontWeight: 700, color: muted, textTransform: 'none' as const,  margin: 0 }}>ATS Uyumluluğu</p>
+                    <span style={{ fontSize: 22, fontWeight: 680, color: sc }}>{score}</span>
                   </div>
                   {/* Progress bar */}
                   <div style={{ height: 8, borderRadius: 4, background: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)', overflow: 'hidden', marginBottom: 12 }}>
@@ -1919,7 +1879,7 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                   {/* Checks */}
                   <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 4 }}>
                     {checks.map((c, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 10.5, color: c.passed ? (d ? '#86efac' : '#16a34a') : (d ? '#fca5a5' : '#dc2626') }}>
+                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 10.5, color: c.passed ? (d ? '#86efac' : '#16a34a') : (d ? '#EE8A6E' : '#C8452F') }}>
                         <span style={{ flexShrink: 0, lineHeight: 1.4 }}>{c.passed ? '✓' : '✗'}</span>
                         <span style={{ lineHeight: 1.4 }}>{c.label}</span>
                       </div>
@@ -1929,28 +1889,28 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
               )
             })() : analysis && (
               <div>
-                <p style={{ fontSize: 11, fontWeight: 700, color: muted, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>ATS Raporu</p>
+                <p style={{ fontSize: 13, fontWeight: 700, color: muted, textTransform: 'none',  marginBottom: 10 }}>ATS Raporu</p>
                 {/* Scores */}
-                <div style={{ marginBottom: 10, padding: '10px 12px', borderRadius: 10, border: `1px solid ${border}`, background: d ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)', textAlign: 'center' }}>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: scoreColor(analysis.scores.overall) }}>{analysis.scores.overall}</div>
-                  <div style={{ fontSize: 10, color: muted, marginBottom: 8 }}>Genel Uyum Skoru</div>
+                <div style={{ marginBottom: 10, padding: '10px 12px', borderRadius: 6, border: `1px solid ${border}`, background: d ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)', textAlign: 'center' }}>
+                  <div style={{ fontSize: 28, fontWeight: 680, color: scoreColor(analysis.scores.overall) }}>{analysis.scores.overall}</div>
+                  <div style={{ fontSize: 12, color: muted, marginBottom: 8 }}>Genel Uyum Skoru</div>
                   {Object.entries({ skills: 'Beceri', experience: 'Deneyim', education: 'Eğitim' } as const).map(([k, lbl]) => (
                     <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                      <span style={{ fontSize: 10, color: muted, width: 52, textAlign: 'left', flexShrink: 0 }}>{lbl}</span>
+                      <span style={{ fontSize: 12, color: muted, width: 52, textAlign: 'left', flexShrink: 0 }}>{lbl}</span>
                       <div style={{ flex: 1, height: 4, borderRadius: 4, background: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)', overflow: 'hidden' }}>
                         <div style={{ height: '100%', width: `${analysis.scores[k as keyof typeof analysis.scores]}%`, background: scoreColor(analysis.scores[k as keyof typeof analysis.scores]), borderRadius: 4, transition: 'width 0.6s ease' }} />
                       </div>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: scoreColor(analysis.scores[k as keyof typeof analysis.scores]), width: 24, textAlign: 'right', flexShrink: 0 }}>{analysis.scores[k as keyof typeof analysis.scores]}</span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: scoreColor(analysis.scores[k as keyof typeof analysis.scores]), width: 24, textAlign: 'right', flexShrink: 0 }}>{analysis.scores[k as keyof typeof analysis.scores]}</span>
                     </div>
                   ))}
                 </div>
                 {/* Hard Skills */}
                 {analysis.matches.hard_skills?.length > 0 && (
                   <div style={{ marginBottom: 8 }}>
-                    <p style={{ fontSize: 10, fontWeight: 700, color: '#3b82f6', marginBottom: 5 }}>🔧 Teknik Beceri Eşleşmeleri</p>
+                    <p style={{ fontSize: 12, fontWeight: 700, color: '#1C8578', marginBottom: 5 }}>🔧 Teknik Beceri Eşleşmeleri</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
                       {analysis.matches.hard_skills.map((s, i) => (
-                        <span key={i} style={{ fontSize: 10, padding: '2px 7px', borderRadius: 20, background: d ? 'rgba(59,130,246,0.15)' : 'rgba(59,130,246,0.1)', color: '#3b82f6', border: '1px solid rgba(59,130,246,0.2)' }}>✓ {s}</span>
+                        <span key={i} style={{ fontSize: 12, padding: '2px 7px', borderRadius: 10, background: d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.1)', color: '#1C8578', border: '1px solid rgba(28,133,120,0.2)' }}>✓ {s}</span>
                       ))}
                     </div>
                   </div>
@@ -1958,10 +1918,10 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                 {/* Soft Skills */}
                 {analysis.matches.soft_skills?.length > 0 && (
                   <div style={{ marginBottom: 8 }}>
-                    <p style={{ fontSize: 10, fontWeight: 700, color: '#8b5cf6', marginBottom: 5 }}>💬 Yumuşak Beceri Eşleşmeleri</p>
+                    <p style={{ fontSize: 12, fontWeight: 700, color: '#1C8578', marginBottom: 5 }}>💬 Yumuşak Beceri Eşleşmeleri</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
                       {analysis.matches.soft_skills.map((s, i) => (
-                        <span key={i} style={{ fontSize: 10, padding: '2px 7px', borderRadius: 20, background: d ? 'rgba(139,92,246,0.15)' : 'rgba(139,92,246,0.1)', color: '#8b5cf6', border: '1px solid rgba(139,92,246,0.2)' }}>✓ {s}</span>
+                        <span key={i} style={{ fontSize: 12, padding: '2px 7px', borderRadius: 10, background: d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.1)', color: '#1C8578', border: '1px solid rgba(28,133,120,0.2)' }}>✓ {s}</span>
                       ))}
                     </div>
                   </div>
@@ -1969,10 +1929,10 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                 {/* Stratejik Olarak Beklenen Kelimeler */}
                 {analysis.additions?.length > 0 && (
                   <div style={{ marginBottom: 8 }}>
-                    <p style={{ fontSize: 10, fontWeight: 700, color: '#10b981', marginBottom: 5 }}>💡 Stratejik Olarak Beklenen Kelimeler</p>
+                    <p style={{ fontSize: 12, fontWeight: 700, color: '#4C8F3F', marginBottom: 5 }}>Stratejik Olarak Beklenen Kelimeler</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
                       {analysis.additions.map((a, i) => (
-                        <span key={i} style={{ fontSize: 10, padding: '2px 7px', borderRadius: 20, background: d ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.1)', color: '#10b981', border: '1px solid rgba(16,185,129,0.2)' }}>+ {a}</span>
+                        <span key={i} style={{ fontSize: 12, padding: '2px 7px', borderRadius: 10, background: d ? 'rgba(76,143,63,0.15)' : 'rgba(76,143,63,0.1)', color: '#4C8F3F', border: '1px solid rgba(76,143,63,0.2)' }}>+ {a}</span>
                       ))}
                     </div>
                   </div>
@@ -1980,25 +1940,25 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                 {/* Gaps — Checkbox'lu seçim + Toplu Yedirme butonu */}
                 {analysis.gaps?.length > 0 && (
                   <div>
-                    <p style={{ fontSize: 10, fontWeight: 700, color: '#f59e0b', marginBottom: 5 }}>⚠ Eksik Alanlar</p>
+                    <p style={{ fontSize: 12, fontWeight: 700, color: '#D08A0E', marginBottom: 5 }}>⚠ Eksik Alanlar</p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                       {analysis.gaps.map((g, i) => (
                         <label key={i} style={{
-                          display: 'flex', alignItems: 'center', gap: 6, fontSize: 10,
-                          padding: '4px 8px', borderRadius: 8, cursor: 'pointer',
+                          display: 'flex', alignItems: 'center', gap: 6, fontSize: 12,
+                          padding: '4px 8px', borderRadius: 6, cursor: 'pointer',
                           background: selectedGaps.includes(g)
-                            ? (d ? 'rgba(245,158,11,0.15)' : 'rgba(245,158,11,0.1)')
+                            ? (d ? 'rgba(208,138,14,0.15)' : 'rgba(208,138,14,0.1)')
                             : (d ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'),
-                          border: `1px solid ${selectedGaps.includes(g) ? 'rgba(245,158,11,0.4)' : 'transparent'}`,
+                          border: `1px solid ${selectedGaps.includes(g) ? 'rgba(208,138,14,0.4)' : 'transparent'}`,
                           transition: 'all 0.15s',
                         }}>
                           <input
                             type="checkbox"
                             checked={selectedGaps.includes(g)}
                             onChange={() => toggleGapSelection(g)}
-                            style={{ accentColor: '#f59e0b', cursor: 'pointer' }}
+                            style={{ accentColor: '#D08A0E', cursor: 'pointer' }}
                           />
-                          <span style={{ color: d ? '#fbbf24' : '#d97706', flex: 1 }}>{g}</span>
+                          <span style={{ color: d ? '#F5B32E' : '#D08A0E', flex: 1 }}>{g}</span>
                         </label>
                       ))}
                     </div>
@@ -2007,10 +1967,10 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
                         onClick={handleIntegrateBatchGaps}
                         disabled={isIntegratingGaps}
                         style={{
-                          width: '100%', marginTop: 8, padding: '8px 12px', borderRadius: 8,
+                          width: '100%', marginTop: 8, padding: '8px 12px', borderRadius: 6,
                           border: 'none', cursor: isIntegratingGaps ? 'wait' : 'pointer',
-                          background: 'linear-gradient(135deg, #f59e0b, #d97706)',
-                          color: '#fff', fontSize: 11, fontWeight: 700,
+                          background: '#D08A0E',
+                          color: '#fff', fontSize: 13, fontWeight: 700,
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                           opacity: isIntegratingGaps ? 0.7 : 1,
                           transition: 'all 0.15s',
@@ -2034,19 +1994,19 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
             {/* Warnings Panel */}
             {mod !== 'sifirdan' && optimizedData.warnings && optimizedData.warnings.length > 0 && (
               <div>
-                <p style={{ fontSize: 11, fontWeight: 700, color: muted, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>Öneriler</p>
+                <p style={{ fontSize: 13, fontWeight: 700, color: muted, textTransform: 'none',  marginBottom: 8 }}>Öneriler</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   {optimizedData.warnings.map((w, i) => {
                     const isHigh = w.severity === 'high'
                     const isMed  = w.severity === 'medium'
-                    const accent = isHigh ? '#ef4444' : isMed ? '#f59e0b' : '#6366f1'
+                    const accent = isHigh ? '#C8452F' : isMed ? '#D08A0E' : '#1C8578'
                     const bg     = isHigh
-                      ? (d ? 'rgba(239,68,68,0.08)' : 'rgba(239,68,68,0.06)')
+                      ? (d ? 'rgba(200,69,47,0.08)' : 'rgba(200,69,47,0.06)')
                       : isMed
-                      ? (d ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.06)')
-                      : (d ? 'rgba(99,102,241,0.08)' : 'rgba(99,102,241,0.06)')
+                      ? (d ? 'rgba(208,138,14,0.08)' : 'rgba(208,138,14,0.06)')
+                      : (d ? 'rgba(28,133,120,0.08)' : 'rgba(28,133,120,0.06)')
                     return (
-                      <div key={i} style={{ padding: '8px 10px', borderRadius: 8, border: `1px solid ${accent}30`, background: bg, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                      <div key={i} style={{ padding: '8px 10px', borderRadius: 6, border: `1px solid ${accent}30`, background: bg, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
                         <span style={{ fontSize: 13, flexShrink: 0, lineHeight: 1 }}>
                           {isHigh ? '🔴' : isMed ? '🟡' : '🔵'}
                         </span>
@@ -2067,32 +2027,32 @@ ID'leri, URL'leri veya email adreslerini çevirme. İsim ve iletişim bilgilerin
         <div style={{
           position: 'fixed', bottom: 28, left: '50%', transform: 'translateX(-50%)',
           zIndex: 9999, display: 'flex', alignItems: 'center', gap: 12,
-          padding: '12px 18px', borderRadius: 12,
-          background: d ? '#1e293b' : '#1e293b',
+          padding: '12px 18px', borderRadius: 8,
+          background: d ? '#143B39' : '#143B39',
           boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
           border: '1px solid rgba(255,255,255,0.1)',
           animation: 'fadeUp 0.2s ease',
           minWidth: 260,
         }}>
           <span style={{ fontSize: 16 }}>🗑</span>
-          <span style={{ flex: 1, fontSize: 13, color: '#f1f5f9', fontWeight: 500 }}>
+          <span style={{ flex: 1, fontSize: 13, color: '#EDF2F1', fontWeight: 500 }}>
             {undoSnapshot.label}
           </span>
           <button
             onClick={handleUndo}
             style={{
-              padding: '5px 12px', borderRadius: 7, border: 'none',
-              background: '#6366f1', color: '#fff', fontSize: 12, fontWeight: 700,
+              padding: '5px 12px', borderRadius: 6, border: 'none',
+              background: '#1C8578', color: '#fff', fontSize: 12, fontWeight: 700,
               cursor: 'pointer', flexShrink: 0, transition: 'background 0.15s',
             }}
-            onMouseEnter={e => (e.currentTarget.style.background = '#4f46e5')}
-            onMouseLeave={e => (e.currentTarget.style.background = '#6366f1')}
+            onMouseEnter={e => (e.currentTarget.style.background = '#1C8578')}
+            onMouseLeave={e => (e.currentTarget.style.background = '#1C8578')}
           >
             Geri Al
           </button>
           <button
             onClick={() => setUndoSnapshot(null)}
-            style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 16, lineHeight: 1, padding: '0 2px' }}
+            style={{ background: 'transparent', border: 'none', color: '#5F7875', cursor: 'pointer', fontSize: 16, lineHeight: 1, padding: '0 2px' }}
           >
             ×
           </button>

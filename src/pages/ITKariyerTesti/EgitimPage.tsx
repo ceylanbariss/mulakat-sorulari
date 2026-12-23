@@ -62,7 +62,7 @@ export default function EgitimPage() {
           style={{
             display: 'inline-flex', alignItems: 'center', gap: '6px',
             background: 'none', border: 'none', cursor: 'pointer',
-            color: '#64748b', fontSize: '14px', fontWeight: 500,
+            color: '#5F7875', fontSize: '16px', fontWeight: 500,
             marginBottom: '1.5rem', padding: 0,
           }}
         >
@@ -74,7 +74,7 @@ export default function EgitimPage() {
           display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '0.75rem',
         }}>
           <div style={{
-            width: 52, height: 52, borderRadius: '14px',
+            width: 52, height: 52, borderRadius: '8px',
             background: `${alan.renk}20`, border: `1.5px solid ${alan.renk}35`,
             display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
           }}>
@@ -82,12 +82,12 @@ export default function EgitimPage() {
           </div>
           <div>
             <h1 style={{
-              fontSize: 'clamp(1.25rem, 3vw, 1.75rem)', fontWeight: 800,
-              color: d ? '#f1f5f9' : '#0f172a', margin: 0, lineHeight: 1.2,
+              fontSize: 'clamp(1.25rem, 3vw, 1.75rem)', fontWeight: 680,
+              color: d ? '#EDF2F1' : '#102B2A', margin: 0, lineHeight: 1.2,
             }}>
               {alan.ad}
             </h1>
-            <p style={{ color: d ? '#64748b' : '#475569', fontSize: '14px', marginTop: '4px' }}>
+            <p style={{ color: d ? '#93AAA6' : '#3F5C59', fontSize: '16px', marginTop: '4px' }}>
               Bu alanda uzmanlaşmak için önerilen kaynaklar
             </p>
           </div>
@@ -100,8 +100,8 @@ export default function EgitimPage() {
             <div style={{
               position: 'absolute', left: 0, top: 0, bottom: 4, width: 56, zIndex: 2,
               background: d
-                ? 'linear-gradient(90deg, rgba(10,15,28,1) 30%, transparent)'
-                : 'linear-gradient(90deg, rgba(248,250,252,1) 30%, transparent)',
+                ? 'linear-gradient(90deg, rgba(10,41,40,1) 30%, transparent)'
+                : 'linear-gradient(90deg, rgba(245,248,247,1) 30%, transparent)',
               display: 'flex', alignItems: 'center', pointerEvents: 'none',
             }}>
               <button
@@ -110,10 +110,10 @@ export default function EgitimPage() {
                   pointerEvents: 'all',
                   background: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
                   border: d ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.1)',
-                  borderRadius: '8px',
+                  borderRadius: '6px',
                   width: 28, height: 28, display: 'flex', alignItems: 'center',
                   justifyContent: 'center', cursor: 'pointer',
-                  color: d ? '#94a3b8' : '#475569',
+                  color: d ? '#93AAA6' : '#3F5C59',
                   marginLeft: 2, flexShrink: 0,
                 }}
               >
@@ -127,8 +127,8 @@ export default function EgitimPage() {
             <div style={{
               position: 'absolute', right: 0, top: 0, bottom: 4, width: 56, zIndex: 2,
               background: d
-                ? 'linear-gradient(270deg, rgba(10,15,28,1) 30%, transparent)'
-                : 'linear-gradient(270deg, rgba(248,250,252,1) 30%, transparent)',
+                ? 'linear-gradient(270deg, rgba(10,41,40,1) 30%, transparent)'
+                : 'linear-gradient(270deg, rgba(245,248,247,1) 30%, transparent)',
               display: 'flex', alignItems: 'center', justifyContent: 'flex-end', pointerEvents: 'none',
             }}>
               <button
@@ -137,10 +137,10 @@ export default function EgitimPage() {
                   pointerEvents: 'all',
                   background: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
                   border: d ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.1)',
-                  borderRadius: '8px',
+                  borderRadius: '6px',
                   width: 28, height: 28, display: 'flex', alignItems: 'center',
                   justifyContent: 'center', cursor: 'pointer',
-                  color: d ? '#94a3b8' : '#475569',
+                  color: d ? '#93AAA6' : '#3F5C59',
                   marginRight: 2, flexShrink: 0,
                 }}
               >
@@ -179,14 +179,14 @@ export default function EgitimPage() {
         {free.length > 0 && (
           <section style={{ marginBottom: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <h2 style={{ fontSize: '1rem', fontWeight: 700, color: d ? '#34d399' : '#059669', margin: 0 }}>
+              <h2 style={{ fontSize: '1rem', fontWeight: 700, color: d ? '#93C97A' : '#4C8F3F', margin: 0 }}>
                 Ücretsiz Kaynaklar
               </h2>
               <div style={{
                 height: '1px', flex: 1,
                 background: d
-                  ? 'linear-gradient(90deg, rgba(52,211,153,0.3), transparent)'
-                  : 'linear-gradient(90deg, rgba(5,150,105,0.25), transparent)',
+                  ? 'none'
+                  : 'none',
               }} />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -201,14 +201,14 @@ export default function EgitimPage() {
         {paid.length > 0 && (
           <section>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <h2 style={{ fontSize: '1rem', fontWeight: 700, color: d ? '#94a3b8' : '#475569', margin: 0 }}>
+              <h2 style={{ fontSize: '1rem', fontWeight: 700, color: d ? '#93AAA6' : '#3F5C59', margin: 0 }}>
                 Ücretli Kurslar
               </h2>
               <div style={{
                 height: '1px', flex: 1,
                 background: d
-                  ? 'linear-gradient(90deg, rgba(148,163,184,0.2), transparent)'
-                  : 'linear-gradient(90deg, rgba(71,85,105,0.2), transparent)',
+                  ? 'none'
+                  : 'none',
               }} />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -228,10 +228,10 @@ function EgitimKarti({ egitim, alanRenk, dark: d }: { egitim: { platform: string
   return (
     <div className="kt-edu-card">
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: '11px', fontWeight: 700, color: alanRenk, marginBottom: '3px', letterSpacing: '0.03em' }}>
+        <div style={{ fontSize: '13px', fontWeight: 700, color: alanRenk, marginBottom: '3px', letterSpacing: 'normal' }}>
           {egitim.platform}
         </div>
-        <div style={{ fontSize: '14px', fontWeight: 600, color: d ? '#e2e8f0' : '#0f172a', lineHeight: 1.4 }}>
+        <div style={{ fontSize: '16px', fontWeight: 600, color: d ? '#DCE5E3' : '#102B2A', lineHeight: 1.4 }}>
           {egitim.baslik}
         </div>
       </div>
@@ -243,20 +243,20 @@ function EgitimKarti({ egitim, alanRenk, dark: d }: { egitim: { platform: string
           rel="noopener noreferrer"
           style={{
             display: 'inline-flex', alignItems: 'center', gap: '5px',
-            padding: '8px 14px', borderRadius: '9px',
-            background: d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.1)',
-            border: d ? '1px solid rgba(99,102,241,0.25)' : '1px solid rgba(99,102,241,0.3)',
-            color: d ? '#a5b4fc' : '#4f46e5', fontSize: '13px', fontWeight: 600,
+            padding: '8px 14px', borderRadius: '6px',
+            background: d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.1)',
+            border: d ? '1px solid rgba(28,133,120,0.25)' : '1px solid rgba(28,133,120,0.3)',
+            color: d ? '#F2BE55' : '#1C8578', fontSize: '15px', fontWeight: 600,
             textDecoration: 'none', whiteSpace: 'nowrap',
             transition: 'background 0.2s, border-color 0.2s',
           }}
           onMouseEnter={e => {
-            e.currentTarget.style.background = d ? 'rgba(99,102,241,0.25)' : 'rgba(99,102,241,0.18)'
-            e.currentTarget.style.borderColor = d ? 'rgba(99,102,241,0.45)' : 'rgba(99,102,241,0.5)'
+            e.currentTarget.style.background = d ? 'rgba(28,133,120,0.25)' : 'rgba(28,133,120,0.18)'
+            e.currentTarget.style.borderColor = d ? 'rgba(28,133,120,0.45)' : 'rgba(28,133,120,0.5)'
           }}
           onMouseLeave={e => {
-            e.currentTarget.style.background = d ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.1)'
-            e.currentTarget.style.borderColor = d ? 'rgba(99,102,241,0.25)' : 'rgba(99,102,241,0.3)'
+            e.currentTarget.style.background = d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.1)'
+            e.currentTarget.style.borderColor = d ? 'rgba(28,133,120,0.25)' : 'rgba(28,133,120,0.3)'
           }}
         >
           Kursa Git <ExternalLink size={12} />

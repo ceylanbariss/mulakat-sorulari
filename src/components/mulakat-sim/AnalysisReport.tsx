@@ -60,9 +60,9 @@ function CircularScore({ score, d }: { score: number; d: boolean }) {
   const offset = circumference - (score / 100) * circumference
 
   const color =
-    score >= 75 ? '#22c55e' :
-    score >= 50 ? '#f59e0b' :
-    '#ef4444'
+    score >= 75 ? '#4C8F3F' :
+    score >= 50 ? '#D08A0E' :
+    '#C8452F'
 
   return (
     <div style={{ position: 'relative', width: 140, height: 140, flexShrink: 0 }}>
@@ -81,33 +81,33 @@ function CircularScore({ score, d }: { score: number; d: boolean }) {
         position: 'absolute', inset: 0,
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       }}>
-        <span style={{ fontSize: 34, fontWeight: 800, color, lineHeight: 1 }}>{score}</span>
-        <span style={{ fontSize: 12, color: d ? 'rgba(148,163,184,0.7)' : 'rgba(100,116,139,0.7)', marginTop: 2 }}>/ 100</span>
+        <span style={{ fontSize: 34, fontWeight: 680, color, lineHeight: 1 }}>{score}</span>
+        <span style={{ fontSize: 14, color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)', marginTop: 2 }}>/ 100</span>
       </div>
     </div>
   )
 }
 
 function MiniBar({ label, score, yorum, d }: { label: string; score: number; yorum: string; d: boolean }) {
-  const color = score >= 7.5 ? '#22c55e' : score >= 5 ? '#f59e0b' : '#ef4444'
+  const color = score >= 7.5 ? '#4C8F3F' : score >= 5 ? '#D08A0E' : '#C8452F'
   return (
     <div style={{ marginBottom: 12 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-        <span style={{ fontSize: 13, fontWeight: 600, color: d ? 'rgba(226,232,240,0.85)' : '#334155' }}>{label}</span>
-        <span style={{ fontSize: 13, fontWeight: 700, color }}>{score} <span style={{ fontSize: 11, fontWeight: 400, color: d ? 'rgba(148,163,184,0.5)' : 'rgba(100,116,139,0.5)' }}>/ 10</span></span>
+        <span style={{ fontSize: 15, fontWeight: 600, color: d ? 'rgba(220,229,227,0.85)' : '#24504D' }}>{label}</span>
+        <span style={{ fontSize: 15, fontWeight: 700, color }}>{score} <span style={{ fontSize: 13, fontWeight: 400, color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)' }}>/ 10</span></span>
       </div>
       <div style={{ height: 6, borderRadius: 99, background: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)', overflow: 'hidden' }}>
         <div style={{ height: '100%', width: `${score * 10}%`, background: color, borderRadius: 99, transition: 'width 1s ease' }} />
       </div>
-      <p style={{ fontSize: 12, color: d ? 'rgba(148,163,184,0.65)' : 'rgba(100,116,139,0.7)', marginTop: 4, lineHeight: 1.5 }}>{yorum}</p>
+      <p style={{ fontSize: 14, color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)', marginTop: 4, lineHeight: 1.5 }}>{yorum}</p>
     </div>
   )
 }
 
 const PRIORITY_STYLES: Record<string, { bg: string; border: string; label: string; color: string }> = {
-  'yüksek': { bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.25)', label: 'Yüksek', color: '#f87171' },
-  'orta': { bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.25)', label: 'Orta', color: '#fbbf24' },
-  'düşük': { bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)', label: 'Düşük', color: '#4ade80' },
+  'yüksek': { bg: 'rgba(200,69,47,0.08)', border: 'rgba(200,69,47,0.25)', label: 'Yüksek', color: '#EE8A6E' },
+  'orta': { bg: 'rgba(208,138,14,0.08)', border: 'rgba(208,138,14,0.25)', label: 'Orta', color: '#F5B32E' },
+  'düşük': { bg: 'rgba(76,143,63,0.08)', border: 'rgba(76,143,63,0.2)', label: 'Düşük', color: '#93C97A' },
 }
 
 function AtsScorePanel({ cvAnaliz, d, text, muted }: {
@@ -121,8 +121,8 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
   const rafRef = useRef<number | null>(null)
 
   const score = cvAnaliz.pozisyonUyumPuani
-  const color = score >= 75 ? '#22c55e' : score >= 50 ? '#f59e0b' : '#ef4444'
-  const glowColor = score >= 75 ? 'rgba(34,197,94,0.4)' : score >= 50 ? 'rgba(245,158,11,0.4)' : 'rgba(239,68,68,0.4)'
+  const color = score >= 75 ? '#4C8F3F' : score >= 50 ? '#D08A0E' : '#C8452F'
+  const glowColor = score >= 75 ? 'rgba(76,143,63,0.4)' : score >= 50 ? 'rgba(208,138,14,0.4)' : 'rgba(200,69,47,0.4)'
 
   const r = 62
   const circ = 2 * Math.PI * r
@@ -159,11 +159,11 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
 
   return (
     <div style={{
-      borderRadius: 20,
-      background: d ? 'rgba(8,16,36,0.7)' : 'rgba(255,255,255,0.95)',
+      borderRadius: 10,
+      background: d ? 'rgba(10,41,40,0.7)' : 'rgba(255,255,255,0.95)',
       border: borderStyle,
       overflow: 'hidden',
-      backdropFilter: 'blur(12px)',
+      backdropFilter: 'none',
     }}>
       {/* Panel header */}
       <div style={{
@@ -178,8 +178,8 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
           boxShadow: `0 0 10px ${glowColor}, 0 0 20px ${glowColor}`,
         }} />
         <span style={{
-          fontSize: 10, fontWeight: 800, letterSpacing: '0.15em',
-          color: muted, textTransform: 'uppercase',
+          fontSize: 12, fontWeight: 680, letterSpacing: 'normal',
+          color: muted, textTransform: 'none',
         }}>
           ATS Raporu
         </span>
@@ -187,10 +187,10 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
           <div style={{
             padding: '3px 10px', borderRadius: 99,
             background: score >= 75
-              ? 'rgba(34,197,94,0.12)'
-              : score >= 50 ? 'rgba(245,158,11,0.12)' : 'rgba(239,68,68,0.12)',
+              ? 'rgba(76,143,63,0.12)'
+              : score >= 50 ? 'rgba(208,138,14,0.12)' : 'rgba(200,69,47,0.12)',
             border: `1px solid ${color}40`,
-            fontSize: 10, fontWeight: 700, color,
+            fontSize: 12, fontWeight: 700, color,
           }}>
             {score >= 75 ? 'Yüksek Uyum' : score >= 50 ? 'Orta Uyum' : 'Düşük Uyum'}
           </div>
@@ -234,12 +234,12 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           }}>
             <span style={{
-              fontSize: 44, fontWeight: 900, color, lineHeight: 1,
+              fontSize: 44, fontWeight: 680, color, lineHeight: 1,
               fontVariantNumeric: 'tabular-nums',
               filter: animate ? `drop-shadow(0 0 12px ${glowColor})` : 'none',
               transition: 'filter 0.5s ease',
             }}>{count}</span>
-            <span style={{ fontSize: 11, color: muted, marginTop: 4, fontWeight: 600, textAlign: 'center', lineHeight: 1.4 }}>
+            <span style={{ fontSize: 13, color: muted, marginTop: 4, fontWeight: 600, textAlign: 'center', lineHeight: 1.4 }}>
               Genel Uyum<br />Skoru
             </span>
           </div>
@@ -248,13 +248,13 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
         {/* Sub-score bars */}
         <div style={{ flex: 1, minWidth: 160 }}>
           {subBars.map((bar, i) => {
-            const bc = bar.value >= 75 ? '#22c55e' : bar.value >= 50 ? '#f59e0b' : '#ef4444'
+            const bc = bar.value >= 75 ? '#4C8F3F' : bar.value >= 50 ? '#D08A0E' : '#C8452F'
             return (
               <div key={bar.label} style={{ marginBottom: i < 2 ? 16 : 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: text }}>{bar.label}</span>
+                  <span style={{ fontSize: 15, fontWeight: 600, color: text }}>{bar.label}</span>
                   <span style={{
-                    fontSize: 13, fontWeight: 800, color: bc,
+                    fontSize: 15, fontWeight: 680, color: bc,
                     fontVariantNumeric: 'tabular-nums',
                   }}>{bar.value}</span>
                 </div>
@@ -266,7 +266,7 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
                   <div style={{
                     height: '100%',
                     width: animate ? `${bar.value}%` : '0%',
-                    background: `linear-gradient(90deg, ${bc}99, ${bc})`,
+                    background: bc,
                     borderRadius: 99,
                     boxShadow: animate ? `0 0 8px ${bc}66` : 'none',
                     transition: `width 1.3s cubic-bezier(0.22,1,0.36,1) ${0.25 + i * 0.12}s, box-shadow 0.5s ease ${0.5 + i * 0.12}s`,
@@ -286,8 +286,8 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
           {ats.eslesenTeknikBeceriler.length > 0 && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                <Cpu size={13} color="#818cf8" />
-                <span style={{ fontSize: 12, fontWeight: 700, color: '#818cf8', letterSpacing: '0.03em' }}>
+                <Cpu size={13} color="#F2BE55" />
+                <span style={{ fontSize: 14, fontWeight: 700, color: '#F2BE55', letterSpacing: 'normal' }}>
                   Teknik Beceri Eşleşmeleri
                 </span>
               </div>
@@ -298,15 +298,15 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 5,
                       padding: '5px 11px', borderRadius: 99,
-                      background: 'rgba(34,197,94,0.08)',
-                      border: '1px solid rgba(34,197,94,0.22)',
-                      color: '#4ade80', fontSize: 12, fontWeight: 600,
+                      background: 'rgba(76,143,63,0.08)',
+                      border: '1px solid rgba(76,143,63,0.22)',
+                      color: '#93C97A', fontSize: 14, fontWeight: 600,
                       opacity: animate ? 1 : 0,
                       transform: animate ? 'translateY(0)' : 'translateY(6px)',
                       transition: `opacity 0.35s ease ${0.6 + i * 0.05}s, transform 0.35s ease ${0.6 + i * 0.05}s`,
                     }}
                   >
-                    <CheckCircle2 size={11} color="#4ade80" />
+                    <CheckCircle2 size={11} color="#93C97A" />
                     {kw}
                   </span>
                 ))}
@@ -318,8 +318,8 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
           {ats.eslesenYumusakBeceriler.length > 0 && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                <Users size={13} color="#60a5fa" />
-                <span style={{ fontSize: 12, fontWeight: 700, color: '#60a5fa', letterSpacing: '0.03em' }}>
+                <Users size={13} color="#F2BE55" />
+                <span style={{ fontSize: 14, fontWeight: 700, color: '#F2BE55', letterSpacing: 'normal' }}>
                   Yumuşak Beceri Eşleşmeleri
                 </span>
               </div>
@@ -330,15 +330,15 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 5,
                       padding: '5px 11px', borderRadius: 99,
-                      background: 'rgba(96,165,250,0.08)',
-                      border: '1px solid rgba(96,165,250,0.22)',
-                      color: '#93c5fd', fontSize: 12, fontWeight: 600,
+                      background: 'rgba(242,190,85,0.08)',
+                      border: '1px solid rgba(242,190,85,0.22)',
+                      color: '#F2BE55', fontSize: 14, fontWeight: 600,
                       opacity: animate ? 1 : 0,
                       transform: animate ? 'translateY(0)' : 'translateY(6px)',
                       transition: `opacity 0.35s ease ${0.8 + i * 0.05}s, transform 0.35s ease ${0.8 + i * 0.05}s`,
                     }}
                   >
-                    <CheckCircle2 size={11} color="#93c5fd" />
+                    <CheckCircle2 size={11} color="#F2BE55" />
                     {kw}
                   </span>
                 ))}
@@ -350,8 +350,8 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
           {ats.stratejikBeklenenKelimeler.length > 0 && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                <Zap size={13} color="#fb923c" />
-                <span style={{ fontSize: 12, fontWeight: 700, color: '#fb923c', letterSpacing: '0.03em' }}>
+                <Zap size={13} color="#EE9A5B" />
+                <span style={{ fontSize: 14, fontWeight: 700, color: '#EE9A5B', letterSpacing: 'normal' }}>
                   Stratejik Olarak Beklenen Kelimeler
                 </span>
               </div>
@@ -362,15 +362,15 @@ function AtsScorePanel({ cvAnaliz, d, text, muted }: {
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 5,
                       padding: '5px 11px', borderRadius: 99,
-                      background: 'rgba(251,146,60,0.08)',
-                      border: '1px solid rgba(251,146,60,0.25)',
-                      color: '#fdba74', fontSize: 12, fontWeight: 600,
+                      background: 'rgba(217,112,43,0.08)',
+                      border: '1px solid rgba(217,112,43,0.25)',
+                      color: '#EE9A5B', fontSize: 14, fontWeight: 600,
                       opacity: animate ? 1 : 0,
                       transform: animate ? 'translateY(0)' : 'translateY(6px)',
                       transition: `opacity 0.35s ease ${1.0 + i * 0.06}s, transform 0.35s ease ${1.0 + i * 0.06}s`,
                     }}
                   >
-                    <span style={{ fontSize: 13, lineHeight: 1, fontWeight: 800 }}>+</span>
+                    <span style={{ fontSize: 15, lineHeight: 1, fontWeight: 680 }}>+</span>
                     {kw}
                   </span>
                 ))}
@@ -389,11 +389,11 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
   const { cvText, cvFileName, jobDescription } = useMulakatStore()
   const { setOriginalCV, setJobDescription } = useCvStore()
 
-  const bg = d ? 'rgba(15,23,42,0.98)' : 'rgba(248,250,252,0.98)'
+  const bg = d ? 'rgba(16,43,42,0.98)' : 'rgba(245,248,247,0.98)'
   const card = d ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.9)'
   const border = d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)'
-  const text = d ? 'rgba(226,232,240,0.9)' : '#0f172a'
-  const muted = d ? 'rgba(148,163,184,0.7)' : 'rgba(100,116,139,0.75)'
+  const text = d ? 'rgba(220,229,227,0.9)' : '#102B2A'
+  const muted = d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)'
 
   return (
     <div style={{
@@ -407,8 +407,8 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
           <div>
-            <h2 style={{ fontSize: 22, fontWeight: 800, color: text, margin: 0 }}>Mülakat Analizi</h2>
-            <p style={{ fontSize: 13, color: muted, marginTop: 4 }}>AI destekli performans değerlendirmesi</p>
+            <h2 style={{ fontSize: 22, fontWeight: 680, color: text, margin: 0 }}>Mülakat Analizi</h2>
+            <p style={{ fontSize: 15, color: muted, marginTop: 4 }}>AI destekli performans değerlendirmesi</p>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
             {onSave && (
@@ -417,9 +417,9 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
                 disabled={saving}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
-                  padding: '9px 18px', borderRadius: 12, border: 'none',
-                  background: 'linear-gradient(135deg, #3b82f6, #6366f1)',
-                  color: '#fff', fontSize: 13, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer',
+                  padding: '9px 18px', borderRadius: 8, border: 'none',
+                  background: '#1C8578',
+                  color: '#fff', fontSize: 15, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer',
                   opacity: saving ? 0.7 : 1,
                 }}
               >
@@ -432,9 +432,9 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
                 onClick={onExit}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
-                  padding: '9px 16px', borderRadius: 12,
+                  padding: '9px 16px', borderRadius: 8,
                   border: d ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.1)',
-                  background: 'transparent', color: muted, fontSize: 13, fontWeight: 600, cursor: 'pointer',
+                  background: 'transparent', color: muted, fontSize: 15, fontWeight: 600, cursor: 'pointer',
                 }}
               >
                 <RotateCcw size={14} /> Yeni Mülakat
@@ -444,7 +444,7 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
               onClick={onExit}
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                width: 38, height: 38, borderRadius: 10,
+                width: 38, height: 38, borderRadius: 6,
                 border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.09)',
                 background: 'transparent', color: muted, cursor: 'pointer',
               }}
@@ -456,14 +456,14 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
 
         {/* Score + Summary */}
         <div style={{
-          background: card, border, borderRadius: 20,
+          background: card, border, borderRadius: 10,
           padding: '24px', marginBottom: 16,
           display: 'flex', gap: 24, alignItems: 'center',
           flexWrap: 'wrap',
         }}>
           <CircularScore score={analysis.genelPuan} d={d} />
           <div style={{ flex: 1, minWidth: 200 }}>
-            <p style={{ fontSize: 14, color: text, lineHeight: 1.7, margin: 0 }}>{analysis.ozet}</p>
+            <p style={{ fontSize: 16, color: text, lineHeight: 1.7, margin: 0 }}>{analysis.ozet}</p>
           </div>
         </div>
 
@@ -474,12 +474,12 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
               key={tab}
               onClick={() => setActiveTab(tab)}
               style={{
-                padding: '7px 18px', borderRadius: 10, fontSize: 13, fontWeight: 600,
+                padding: '7px 18px', borderRadius: 6, fontSize: 15, fontWeight: 600,
                 border: activeTab === tab ? 'none' : border,
                 background: activeTab === tab
                   ? tab === 'cv'
-                    ? 'linear-gradient(135deg, #0ea5e9, #6366f1)'
-                    : 'linear-gradient(135deg, #6366f1, #8b5cf6)'
+                    ? '#1C8578'
+                    : '#1C8578'
                   : 'transparent',
                 color: activeTab === tab ? '#fff' : muted,
                 cursor: 'pointer',
@@ -496,49 +496,49 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 
             {/* Güçlü Yönler */}
-            <div style={{ background: card, border, borderRadius: 20, padding: 20 }}>
+            <div style={{ background: card, border, borderRadius: 10, padding: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-                <TrendingUp size={16} color="#4ade80" />
-                <span style={{ fontSize: 14, fontWeight: 700, color: '#4ade80' }}>Güçlü Yönler</span>
+                <TrendingUp size={16} color="#93C97A" />
+                <span style={{ fontSize: 16, fontWeight: 700, color: '#93C97A' }}>Güçlü Yönler</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {analysis.gucluYonler.map((item, i) => (
                   <div key={i} style={{
-                    padding: '12px 14px', borderRadius: 12,
-                    background: 'rgba(34,197,94,0.07)', border: '1px solid rgba(34,197,94,0.18)',
+                    padding: '12px 14px', borderRadius: 8,
+                    background: 'rgba(76,143,63,0.07)', border: '1px solid rgba(76,143,63,0.18)',
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                      <CheckCircle2 size={13} color="#4ade80" />
-                      <span style={{ fontSize: 13, fontWeight: 700, color: '#4ade80' }}>{item.baslik}</span>
+                      <CheckCircle2 size={13} color="#93C97A" />
+                      <span style={{ fontSize: 15, fontWeight: 700, color: '#93C97A' }}>{item.baslik}</span>
                     </div>
-                    <p style={{ fontSize: 13, color: muted, margin: 0, lineHeight: 1.6 }}>{item.aciklama}</p>
+                    <p style={{ fontSize: 15, color: muted, margin: 0, lineHeight: 1.6 }}>{item.aciklama}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Gelişim Alanları */}
-            <div style={{ background: card, border, borderRadius: 20, padding: 20 }}>
+            <div style={{ background: card, border, borderRadius: 10, padding: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-                <TrendingDown size={16} color="#fb923c" />
-                <span style={{ fontSize: 14, fontWeight: 700, color: '#fb923c' }}>Gelişim Alanları</span>
+                <TrendingDown size={16} color="#EE9A5B" />
+                <span style={{ fontSize: 16, fontWeight: 700, color: '#EE9A5B' }}>Gelişim Alanları</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {analysis.gelisimAlanlari.map((item, i) => {
                   const style = PRIORITY_STYLES[item.oncelik] ?? PRIORITY_STYLES['orta']
                   return (
                     <div key={i} style={{
-                      padding: '12px 14px', borderRadius: 12,
+                      padding: '12px 14px', borderRadius: 8,
                       background: style.bg, border: `1px solid ${style.border}`,
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <span style={{ fontSize: 13, fontWeight: 700, color: style.color }}>{item.baslik}</span>
+                        <span style={{ fontSize: 15, fontWeight: 700, color: style.color }}>{item.baslik}</span>
                         <span style={{
-                          fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 99,
+                          fontSize: 12, fontWeight: 700, padding: '2px 8px', borderRadius: 99,
                           background: style.bg, border: `1px solid ${style.border}`, color: style.color,
                         }}>{style.label}</span>
                       </div>
-                      <p style={{ fontSize: 13, color: muted, margin: 0, lineHeight: 1.6 }}>{item.aciklama}</p>
+                      <p style={{ fontSize: 15, color: muted, margin: 0, lineHeight: 1.6 }}>{item.aciklama}</p>
                     </div>
                   )
                 })}
@@ -547,14 +547,14 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
 
             {/* Tavsiye */}
             <div style={{
-              padding: '16px 18px', borderRadius: 16,
-              background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.25)',
+              padding: '16px 18px', borderRadius: 10,
+              background: 'rgba(28,133,120,0.08)', border: '1px solid rgba(28,133,120,0.25)',
               display: 'flex', gap: 12, alignItems: 'flex-start',
             }}>
-              <Lightbulb size={18} color="#818cf8" style={{ flexShrink: 0, marginTop: 1 }} />
+              <Lightbulb size={18} color="#F2BE55" style={{ flexShrink: 0, marginTop: 1 }} />
               <div>
-                <p style={{ fontSize: 12, fontWeight: 700, color: '#818cf8', margin: '0 0 4px' }}>En Kritik Tavsiye</p>
-                <p style={{ fontSize: 14, color: text, margin: 0, lineHeight: 1.65 }}>{analysis.tavsiye}</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: '#F2BE55', margin: '0 0 4px' }}>En Kritik Tavsiye</p>
+                <p style={{ fontSize: 16, color: text, margin: 0, lineHeight: 1.65 }}>{analysis.tavsiye}</p>
               </div>
             </div>
 
@@ -566,9 +566,9 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
 
             {!analysis.cvAnaliz ? (
               <div style={{
-                padding: '32px', borderRadius: 20, textAlign: 'center',
+                padding: '32px', borderRadius: 10, textAlign: 'center',
                 background: card, border,
-                color: muted, fontSize: 14,
+                color: muted, fontSize: 16,
               }}>
                 CV analizi bu oturumda mevcut değil.
               </div>
@@ -585,20 +585,20 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
 
                 {/* Eksik Anahtar Kelimeler */}
                 {analysis.cvAnaliz.eksikAnahtarKelimeler.length > 0 && (
-                  <div style={{ background: card, border, borderRadius: 20, padding: 20 }}>
+                  <div style={{ background: card, border, borderRadius: 10, padding: 20 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-                      <Tag size={15} color="#f87171" />
-                      <span style={{ fontSize: 14, fontWeight: 700, color: '#f87171' }}>Eksik Anahtar Kelimeler</span>
+                      <Tag size={15} color="#EE8A6E" />
+                      <span style={{ fontSize: 16, fontWeight: 700, color: '#EE8A6E' }}>Eksik Anahtar Kelimeler</span>
                     </div>
-                    <p style={{ fontSize: 12, color: muted, marginBottom: 12, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: 14, color: muted, marginBottom: 12, lineHeight: 1.5 }}>
                       İş ilanında geçen ancak CV'nde bulunmayan kelimeler. Bunları uygun bölümlere eklemen ATS puanını artırır.
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                       {analysis.cvAnaliz.eksikAnahtarKelimeler.map((kw, i) => (
                         <span key={i} style={{
                           padding: '5px 12px', borderRadius: 99,
-                          background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)',
-                          color: '#fca5a5', fontSize: 12, fontWeight: 600,
+                          background: 'rgba(200,69,47,0.1)', border: '1px solid rgba(200,69,47,0.3)',
+                          color: '#EE8A6E', fontSize: 14, fontWeight: 600,
                         }}>
                           {kw}
                         </span>
@@ -609,22 +609,22 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
 
                 {/* Geliştirme Önerileri */}
                 {analysis.cvAnaliz.gelistirilmesiGerekenBolumler.length > 0 && (
-                  <div style={{ background: card, border, borderRadius: 20, padding: 20 }}>
+                  <div style={{ background: card, border, borderRadius: 10, padding: 20 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-                      <TrendingUp size={15} color="#fb923c" />
-                      <span style={{ fontSize: 14, fontWeight: 700, color: '#fb923c' }}>Somut Düzenleme Önerileri</span>
+                      <TrendingUp size={15} color="#EE9A5B" />
+                      <span style={{ fontSize: 16, fontWeight: 700, color: '#EE9A5B' }}>Somut Düzenleme Önerileri</span>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                       {analysis.cvAnaliz.gelistirilmesiGerekenBolumler.map((item, i) => (
                         <div key={i} style={{
-                          padding: '12px 14px', borderRadius: 12,
-                          background: 'rgba(245,158,11,0.07)', border: '1px solid rgba(245,158,11,0.25)',
+                          padding: '12px 14px', borderRadius: 8,
+                          background: 'rgba(208,138,14,0.07)', border: '1px solid rgba(208,138,14,0.25)',
                           display: 'flex', gap: 10, alignItems: 'flex-start',
                         }}>
-                          <ChevronRight size={14} color="#fbbf24" style={{ flexShrink: 0, marginTop: 2 }} />
+                          <ChevronRight size={14} color="#F5B32E" style={{ flexShrink: 0, marginTop: 2 }} />
                           <div>
-                            <p style={{ fontSize: 13, fontWeight: 700, color: '#fbbf24', margin: '0 0 3px' }}>{item.bolum}</p>
-                            <p style={{ fontSize: 13, color: muted, margin: 0, lineHeight: 1.6 }}>{item.oneri}</p>
+                            <p style={{ fontSize: 15, fontWeight: 700, color: '#F5B32E', margin: '0 0 3px' }}>{item.bolum}</p>
+                            <p style={{ fontSize: 15, color: muted, margin: 0, lineHeight: 1.6 }}>{item.oneri}</p>
                           </div>
                         </div>
                       ))}
@@ -635,13 +635,13 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
                 {/* Güçlü Uyumlar */}
                 {analysis.cvAnaliz.gucluUyumlar.length > 0 && (
                   <div style={{
-                    background: 'rgba(34,197,94,0.06)', border: '1px solid rgba(34,197,94,0.18)',
-                    borderRadius: 16, padding: 18,
+                    background: 'rgba(76,143,63,0.06)', border: '1px solid rgba(76,143,63,0.18)',
+                    borderRadius: 10, padding: 18,
                   }}>
-                    <p style={{ fontSize: 13, fontWeight: 700, color: '#4ade80', margin: '0 0 10px' }}>Güçlü Uyumlar</p>
+                    <p style={{ fontSize: 15, fontWeight: 700, color: '#93C97A', margin: '0 0 10px' }}>Güçlü Uyumlar</p>
                     <ul style={{ margin: 0, padding: '0 0 0 16px' }}>
                       {analysis.cvAnaliz.gucluUyumlar.map((item, i) => (
-                        <li key={i} style={{ fontSize: 13, color: muted, lineHeight: 1.7 }}>{item}</li>
+                        <li key={i} style={{ fontSize: 15, color: muted, lineHeight: 1.7 }}>{item}</li>
                       ))}
                     </ul>
                   </div>
@@ -649,21 +649,21 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
 
                 {/* CTA */}
                 <div style={{
-                  padding: '20px', borderRadius: 20,
-                  background: 'linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.12))',
-                  border: '1px solid rgba(99,102,241,0.3)',
+                  padding: '20px', borderRadius: 10,
+                  background: 'rgba(28,133,120,0.12)',
+                  border: '1px solid rgba(28,133,120,0.3)',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 16 }}>
                     <div style={{
-                      width: 40, height: 40, borderRadius: 12, flexShrink: 0,
-                      background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
+                      width: 40, height: 40, borderRadius: 8, flexShrink: 0,
+                      background: '#1C8578',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
                       <FileEdit size={18} color="#fff" />
                     </div>
                     <div>
-                      <p style={{ fontSize: 15, fontWeight: 700, color: text, margin: '0 0 4px' }}>CV'ni İlana Göre Hemen Düzenle</p>
-                      <p style={{ fontSize: 13, color: muted, margin: 0, lineHeight: 1.55 }}>
+                      <p style={{ fontSize: 17, fontWeight: 700, color: text, margin: '0 0 4px' }}>CV'ni İlana Göre Hemen Düzenle</p>
+                      <p style={{ fontSize: 15, color: muted, margin: 0, lineHeight: 1.55 }}>
                         Yukarıdaki öneriler ışığında CV'ni optimize et. CV'n ve ilan metni otomatik olarak aktarılacak.
                       </p>
                     </div>
@@ -675,10 +675,10 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
                       navigate('/cv-olustur')
                     }}
                     style={{
-                      width: '100%', padding: '13px', borderRadius: 14, border: 'none',
-                      background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
-                      color: '#fff', fontSize: 14, fontWeight: 700, cursor: 'pointer',
-                      boxShadow: '0 6px 20px rgba(99,102,241,0.35)',
+                      width: '100%', padding: '13px', borderRadius: 8, border: 'none',
+                      background: '#1C8578',
+                      color: '#fff', fontSize: 16, fontWeight: 700, cursor: 'pointer',
+                      boxShadow: 'none',
                       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                     }}
                   >
@@ -694,32 +694,32 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 
             {/* Yetkinlik Puanları */}
-            <div style={{ background: card, border, borderRadius: 20, padding: 20 }}>
-              <p style={{ fontSize: 14, fontWeight: 700, color: text, margin: '0 0 16px' }}>Yetkinlik Puanları</p>
+            <div style={{ background: card, border, borderRadius: 10, padding: 20 }}>
+              <p style={{ fontSize: 16, fontWeight: 700, color: text, margin: '0 0 16px' }}>Yetkinlik Puanları</p>
               <MiniBar label="Kendini İfade Etme" score={analysis.kendiniIfadeEtme.puan} yorum={analysis.kendiniIfadeEtme.yorum} d={d} />
               <MiniBar label="Teknik Yetkinlik" score={analysis.teknikYetkinlik.puan} yorum={analysis.teknikYetkinlik.yorum} d={d} />
             </div>
 
             {/* İngilizce Yetkinlik */}
             {analysis.ingilizceYetkinligi && (
-              <div style={{ background: card, border: '1px solid rgba(59,130,246,0.25)', borderRadius: 20, padding: 20 }}>
+              <div style={{ background: card, border: '1px solid rgba(28,133,120,0.25)', borderRadius: 10, padding: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
                   <span style={{ fontSize: 20 }}>🇬🇧</span>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: '#60a5fa', margin: 0 }}>İngilizce Yetkinlik</p>
+                  <p style={{ fontSize: 16, fontWeight: 700, color: '#F2BE55', margin: 0 }}>İngilizce Yetkinlik</p>
                   <span style={{
                     marginLeft: 'auto',
-                    fontSize: 22, fontWeight: 800,
-                    color: analysis.ingilizceYetkinligi.puan >= 7.5 ? '#22c55e' : analysis.ingilizceYetkinligi.puan >= 5 ? '#f59e0b' : '#ef4444',
+                    fontSize: 22, fontWeight: 680,
+                    color: analysis.ingilizceYetkinligi.puan >= 7.5 ? '#4C8F3F' : analysis.ingilizceYetkinligi.puan >= 5 ? '#D08A0E' : '#C8452F',
                   }}>
                     {analysis.ingilizceYetkinligi.puan}
-                    <span style={{ fontSize: 12, fontWeight: 400, color: muted }}> / 10</span>
+                    <span style={{ fontSize: 14, fontWeight: 400, color: muted }}> / 10</span>
                   </span>
                 </div>
                 <MiniBar label="Dilbilgisi & Sözdizimi" score={analysis.ingilizceYetkinligi.dilbilgisi} yorum="" d={d} />
                 <MiniBar label="Kelime Bilgisi" score={analysis.ingilizceYetkinligi.kelimeBilgisi} yorum="" d={d} />
                 <MiniBar label="Akıcılık" score={analysis.ingilizceYetkinligi.akicilik} yorum="" d={d} />
                 {analysis.ingilizceYetkinligi.yorum && (
-                  <p style={{ fontSize: 13, color: muted, marginTop: 10, lineHeight: 1.6, margin: '10px 0 0' }}>
+                  <p style={{ fontSize: 15, color: muted, marginTop: 10, lineHeight: 1.6, margin: '10px 0 0' }}>
                     {analysis.ingilizceYetkinligi.yorum}
                   </p>
                 )}
@@ -729,13 +729,13 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
             {/* Avantajlı Noktalar */}
             {analysis.avantajliNoktalar.length > 0 && (
               <div style={{
-                background: 'rgba(34,197,94,0.06)', border: '1px solid rgba(34,197,94,0.18)',
-                borderRadius: 16, padding: 18,
+                background: 'rgba(76,143,63,0.06)', border: '1px solid rgba(76,143,63,0.18)',
+                borderRadius: 10, padding: 18,
               }}>
-                <p style={{ fontSize: 13, fontWeight: 700, color: '#4ade80', margin: '0 0 10px' }}>Avantajlı Noktalar</p>
+                <p style={{ fontSize: 15, fontWeight: 700, color: '#93C97A', margin: '0 0 10px' }}>Avantajlı Noktalar</p>
                 <ul style={{ margin: 0, padding: '0 0 0 16px' }}>
                   {analysis.avantajliNoktalar.map((item, i) => (
-                    <li key={i} style={{ fontSize: 13, color: muted, lineHeight: 1.7 }}>{item}</li>
+                    <li key={i} style={{ fontSize: 15, color: muted, lineHeight: 1.7 }}>{item}</li>
                   ))}
                 </ul>
               </div>
@@ -744,16 +744,16 @@ export function AnalysisReport({ analysis, d, saving = false, onSave, onExit }: 
             {/* Eleyebilecek Noktalar */}
             {analysis.eleyebilecekNoktalar.length > 0 && (
               <div style={{
-                background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.22)',
-                borderRadius: 16, padding: 18,
+                background: 'rgba(200,69,47,0.07)', border: '1px solid rgba(200,69,47,0.22)',
+                borderRadius: 10, padding: 18,
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                  <AlertTriangle size={14} color="#f87171" />
-                  <p style={{ fontSize: 13, fontWeight: 700, color: '#f87171', margin: 0 }}>Dikkat Edilmesi Gereken Noktalar</p>
+                  <AlertTriangle size={14} color="#EE8A6E" />
+                  <p style={{ fontSize: 15, fontWeight: 700, color: '#EE8A6E', margin: 0 }}>Dikkat Edilmesi Gereken Noktalar</p>
                 </div>
                 <ul style={{ margin: 0, padding: '0 0 0 16px' }}>
                   {analysis.eleyebilecekNoktalar.map((item, i) => (
-                    <li key={i} style={{ fontSize: 13, color: muted, lineHeight: 1.7 }}>{item}</li>
+                    <li key={i} style={{ fontSize: 15, color: muted, lineHeight: 1.7 }}>{item}</li>
                   ))}
                 </ul>
               </div>

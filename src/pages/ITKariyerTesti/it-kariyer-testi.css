@@ -2,7 +2,7 @@
 
 .kt-page {
   min-height: 100vh;
-  padding: 5.5rem 1.5rem 3rem;
+  padding: clamp(120px, 16vh, 168px) clamp(20px, 4vw, 48px) 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,16 +10,14 @@
 
 /* Glass card – light default */
 .kt-card {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 20px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255,255,255, 0.85);
+  border: 1px solid rgba(28,133,120, 0.2);
+  border-radius: 10px;
 }
 
 .dark .kt-card {
-  background: rgba(15, 23, 42, 0.65);
-  border-color: rgba(99, 102, 241, 0.15);
+  background: rgba(16,43,42, 0.65);
+  border-color: rgba(28,133,120, 0.15);
 }
 
 /* Quiz option buttons – light default */
@@ -27,11 +25,11 @@
   display: block;
   width: 100%;
   cursor: pointer;
-  border: 2px solid rgba(0, 0, 0, 0.1);
-  border-radius: 14px;
+  border: 2px solid rgba(0,0,0, 0.1);
+  border-radius: 8px;
   padding: 15px 20px;
-  background: rgba(0, 0, 0, 0.025);
-  color: #334155;
+  background: rgba(0,0,0, 0.025);
+  color: #24504D;
   font-size: 15px;
   line-height: 1.55;
   text-align: left;
@@ -39,20 +37,20 @@
 }
 
 .dark .kt-option {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(255,255,255, 0.08);
+  background: rgba(255,255,255, 0.04);
+  color: rgba(255,255,255, 0.82);
 }
 
 .kt-option:hover:not(:disabled) {
-  border-color: rgba(99, 102, 241, 0.5);
-  background: rgba(99, 102, 241, 0.07);
+  border-color: rgba(28,133,120, 0.5);
+  background: rgba(28,133,120, 0.07);
   transform: translateX(4px);
 }
 
 .dark .kt-option:hover:not(:disabled) {
-  border-color: rgba(99, 102, 241, 0.45);
-  background: rgba(99, 102, 241, 0.09);
+  border-color: rgba(28,133,120, 0.45);
+  background: rgba(28,133,120, 0.09);
 }
 
 .kt-option:disabled {
@@ -60,44 +58,42 @@
 }
 
 .kt-option.kt-selected {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.1);
-  color: #4f46e5;
+  border-color: #1C8578;
+  background: rgba(28,133,120, 0.1);
+  color: #1C8578;
 }
 
 .dark .kt-option.kt-selected {
-  background: rgba(99, 102, 241, 0.18);
-  color: #a5b4fc;
+  background: rgba(28,133,120, 0.18);
+  color: #F2BE55;
 }
 
 /* Progress bar */
 .kt-progress-track {
   width: 100%;
   height: 6px;
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(0,0,0, 0.08);
   border-radius: 99px;
   overflow: hidden;
 }
 
 .dark .kt-progress-track {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255,255,255, 0.07);
 }
 
 .kt-progress-fill {
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: #1C8578;
   transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Area cards (landing) – light default */
 .kt-area-card {
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 16px;
+  border: 1px solid rgba(0,0,0, 0.08);
+  border-radius: 10px;
   padding: 18px 18px 36px;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255,255,255, 0.75);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -108,18 +104,18 @@
 
 .kt-area-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(99, 102, 241, 0.25);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+  border-color: rgba(28,133,120, 0.25);
+  box-shadow: 0 6px 24px rgba(0,0,0, 0.07);
 }
 
 .dark .kt-area-card {
-  border-color: rgba(255, 255, 255, 0.07);
-  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(255,255,255, 0.07);
+  background: rgba(16,43,42, 0.55);
 }
 
 .dark .kt-area-card:hover {
-  border-color: rgba(99, 102, 241, 0.22);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  border-color: rgba(28,133,120, 0.22);
+  box-shadow: 0 6px 24px rgba(0,0,0, 0.25);
 }
 
 .kt-area-card .kt-info-btn {
@@ -129,35 +125,35 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0,0,0, 0.12);
+  background: rgba(0,0,0, 0.04);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #93AAA6;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
   font-style: italic;
 }
 
 .kt-area-card .kt-info-btn:hover {
-  background: rgba(99, 102, 241, 0.1);
-  border-color: rgba(99, 102, 241, 0.35);
-  color: #6366f1;
+  background: rgba(28,133,120, 0.1);
+  border-color: rgba(28,133,120, 0.35);
+  color: #1C8578;
 }
 
 .dark .kt-area-card .kt-info-btn {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #64748b;
+  border-color: rgba(255,255,255, 0.14);
+  background: rgba(255,255,255, 0.06);
+  color: #5F7875;
 }
 
 .dark .kt-area-card .kt-info-btn:hover {
-  background: rgba(99, 102, 241, 0.18);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: #a5b4fc;
+  background: rgba(28,133,120, 0.18);
+  border-color: rgba(28,133,120, 0.4);
+  color: #F2BE55;
 }
 
 /* Area grid helpers */
@@ -191,13 +187,13 @@
 .kt-bar-track {
   width: 100%;
   height: 8px;
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(0,0,0, 0.08);
   border-radius: 99px;
   overflow: hidden;
 }
 
 .dark .kt-bar-track {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255,255,255, 0.08);
 }
 
 .kt-bar-fill {
@@ -217,11 +213,11 @@
   display: block;
   width: 100%;
   cursor: pointer;
-  border: 2px solid rgba(0, 0, 0, 0.1);
-  border-radius: 16px;
+  border: 2px solid rgba(0,0,0, 0.1);
+  border-radius: 10px;
   padding: 16px 18px;
-  background: rgba(0, 0, 0, 0.025);
-  color: #334155;
+  background: rgba(0,0,0, 0.025);
+  color: #24504D;
   font-size: 14px;
   line-height: 1.55;
   text-align: left;
@@ -230,21 +226,21 @@
 }
 
 .dark .kt-option-card {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(255,255,255, 0.08);
+  background: rgba(255,255,255, 0.04);
+  color: rgba(255,255,255, 0.82);
 }
 
 .kt-option-card:hover:not(:disabled) {
-  border-color: rgba(99, 102, 241, 0.5);
-  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(28,133,120, 0.5);
+  background: rgba(28,133,120, 0.06);
   transform: scale(1.02);
-  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
+  box-shadow: 0 4px 16px rgba(28,133,120, 0.12);
 }
 
 .dark .kt-option-card:hover:not(:disabled) {
-  border-color: rgba(99, 102, 241, 0.45);
-  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(28,133,120, 0.45);
+  background: rgba(28,133,120, 0.1);
 }
 
 .kt-option-card:disabled {
@@ -252,24 +248,24 @@
 }
 
 .kt-option-card.kt-option-card--selected {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.1);
-  color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  border-color: #1C8578;
+  background: rgba(28,133,120, 0.1);
+  color: #1C8578;
+  box-shadow: 0 0 0 3px rgba(28,133,120, 0.18);
 }
 
 .dark .kt-option-card.kt-option-card--selected {
-  background: rgba(99, 102, 241, 0.18);
-  color: #a5b4fc;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  background: rgba(28,133,120, 0.18);
+  color: #F2BE55;
+  box-shadow: 0 0 0 3px rgba(28,133,120, 0.25);
 }
 
 /* Education resource card – light default */
 .kt-edu-card {
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
+  border: 1px solid rgba(0,0,0, 0.08);
+  border-radius: 8px;
   padding: 16px 20px;
-  background: rgba(0, 0, 0, 0.025);
+  background: rgba(0,0,0, 0.025);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -278,25 +274,25 @@
 }
 
 .kt-edu-card:hover {
-  background: rgba(99, 102, 241, 0.04);
-  border-color: rgba(99, 102, 241, 0.2);
+  background: rgba(28,133,120, 0.04);
+  border-color: rgba(28,133,120, 0.2);
 }
 
 .dark .kt-edu-card {
-  border-color: rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255,255,255, 0.07);
+  background: rgba(255,255,255, 0.035);
 }
 
 .dark .kt-edu-card:hover {
-  background: rgba(255, 255, 255, 0.065);
-  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(255,255,255, 0.065);
+  border-color: rgba(255,255,255, 0.13);
 }
 
 /* Free badge – light default */
 .kt-badge-free {
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #059669;
+  background: rgba(76,143,63, 0.1);
+  border: 1px solid rgba(76,143,63, 0.3);
+  color: #4C8F3F;
   border-radius: 6px;
   padding: 2px 9px;
   font-size: 11px;
@@ -306,8 +302,8 @@
 }
 
 .dark .kt-badge-free {
-  background: rgba(16, 185, 129, 0.14);
-  color: #34d399;
+  background: rgba(76,143,63, 0.14);
+  color: #93C97A;
 }
 
 /* Area tab selector – light default */
@@ -316,10 +312,10 @@
   align-items: center;
   gap: 7px;
   padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(0, 0, 0, 0.03);
-  color: #475569;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0, 0.1);
+  background: rgba(0,0,0, 0.03);
+  color: #3F5C59;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -329,31 +325,31 @@
 }
 
 .kt-area-tab:hover {
-  background: rgba(99, 102, 241, 0.07);
-  border-color: rgba(99, 102, 241, 0.25);
-  color: #1e293b;
+  background: rgba(28,133,120, 0.07);
+  border-color: rgba(28,133,120, 0.25);
+  color: #143B39;
 }
 
 .dark .kt-area-tab {
-  border-color: rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.6);
+  border-color: rgba(255,255,255, 0.07);
+  background: rgba(255,255,255, 0.03);
+  color: rgba(255,255,255, 0.6);
 }
 
 .dark .kt-area-tab:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255,255,255, 0.07);
+  border-color: rgba(255,255,255, 0.12);
+  color: rgba(255,255,255, 0.9);
 }
 
 .kt-area-tab.kt-tab-active {
   border-color: currentColor;
-  background: rgba(99, 102, 241, 0.08);
+  background: rgba(28,133,120, 0.08);
   font-weight: 600;
 }
 
 .dark .kt-area-tab.kt-tab-active {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255,255,255, 0.08);
   color: white;
 }
 
@@ -389,7 +385,7 @@
 
 @media (max-width: 640px) {
   .kt-page {
-    padding: 4.5rem 1rem 2rem;
+    padding: 120px 20px 72px;
   }
   .kt-option {
     font-size: 14px;

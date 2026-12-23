@@ -119,10 +119,10 @@ function InputField({ icon, error, rightElement, dark = true, className: _cls, .
   const [focused, setFocused] = useState(false)
 
   const borderColor = error
-    ? (focused ? 'rgba(239,68,68,0.8)' : 'rgba(239,68,68,0.55)')
-    : (focused ? 'rgba(99,102,241,0.65)' : (dark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.15)'))
+    ? (focused ? 'rgba(200,69,47,0.8)' : 'rgba(200,69,47,0.55)')
+    : (focused ? 'rgba(28,133,120,0.65)' : (dark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.15)'))
   const boxShadow = focused
-    ? (error ? '0 0 0 3px rgba(239,68,68,0.15)' : '0 0 0 3px rgba(99,102,241,0.18)')
+    ? (error ? '0 0 0 3px rgba(200,69,47,0.15)' : '0 0 0 3px rgba(28,133,120,0.18)')
     : 'none'
 
   return (
@@ -130,7 +130,7 @@ function InputField({ icon, error, rightElement, dark = true, className: _cls, .
       <div className="relative">
         <div
           className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none flex"
-          style={{ color: 'rgba(100,116,139,0.85)' }}
+          style={{ color: 'rgba(95,120,117,0.92)' }}
         >
           {icon}
         </div>
@@ -143,10 +143,10 @@ function InputField({ icon, error, rightElement, dark = true, className: _cls, .
             paddingBottom: 16,
             paddingLeft: 44,
             paddingRight: rightElement ? 44 : 16,
-            borderRadius: 12,
+            borderRadius: 8,
             border: `1px solid ${borderColor}`,
-            background: dark ? 'rgba(255,255,255,0.08)' : '#f8fafc',
-            color: dark ? 'rgba(226,232,240,0.95)' : '#0f172a',
+            background: dark ? 'rgba(255,255,255,0.08)' : '#F5F8F7',
+            color: dark ? 'rgba(220,229,227,0.95)' : '#102B2A',
             fontSize: 16,
             outline: 'none',
             boxSizing: 'border-box',
@@ -315,7 +315,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
     <button
       type="button"
       onClick={onToggle}
-      className="text-slate-500 hover:text-slate-300 transition-colors flex"
+      className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors flex"
       aria-label={show ? 'Şifreyi gizle' : 'Şifreyi göster'}
     >
       {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -334,8 +334,8 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-500/15 mb-4">
             <KeyRound className="h-5 w-5 text-indigo-400" />
           </div>
-          <h3 className="text-lg font-semibold mb-1" style={{ color: d ? '#f1f5f9' : '#0f172a' }}>Şifre Kurtarma</h3>
-          <p className="text-sm text-slate-500">E-posta adresinizi girin, sıfırlama bağlantısı gönderelim.</p>
+          <h3 className="text-lg font-semibold mb-1" style={{ color: d ? '#EDF2F1' : '#102B2A' }}>Şifre Kurtarma</h3>
+          <p className="text-sm text-slate-600 dark:text-slate-300">E-posta adresinizi girin, sıfırlama bağlantısı gönderelim.</p>
         </div>
 
         <InputField
@@ -353,7 +353,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
           type="submit"
           disabled={loading || !form.email}
           className="w-full flex items-center justify-center gap-2 rounded-xl font-semibold text-sm text-white
-            bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-indigo-500/30
+            btn-ana
             hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-indigo-500/30
             disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           style={{ minHeight: 52, padding: '14px 24px' }}
@@ -365,7 +365,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
           <button
             type="button"
             onClick={() => setAuthMode('login')}
-            className="text-sm text-slate-500 hover:text-blue-400 transition-colors"
+            className="text-sm text-slate-600 dark:text-slate-300 hover:text-blue-400 transition-colors"
           >
             ← Girişe dön
           </button>
@@ -390,8 +390,8 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
         </div>
 
         <div className="text-center">
-          <h3 className="text-lg font-semibold" style={{ color: d ? '#f1f5f9' : '#0f172a' }}>Son Adım</h3>
-          <p className="text-sm text-slate-500 mt-1">Sözleşmeleri onaylayın ve hesabınızı oluşturun</p>
+          <h3 className="text-lg font-semibold" style={{ color: d ? '#EDF2F1' : '#102B2A' }}>Son Adım</h3>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">Sözleşmeleri onaylayın ve hesabınızı oluşturun</p>
         </div>
 
         {/* Telefon (isteğe bağlı) */}
@@ -415,8 +415,8 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               onChange={e => onChange('agreeToTerms', e.target.checked)}
               className="w-4 h-4 mt-0.5 rounded accent-indigo-500 cursor-pointer flex-shrink-0"
             />
-            <span className="text-sm text-slate-500 leading-snug">
-              <Link to="/kullanim-sartlari" target="_blank" className="text-slate-400 underline hover:text-slate-300 transition-colors">Üyelik Sözleşmesi</Link>'ni okudum, kabul ediyorum.{' '}
+            <span className="text-sm text-slate-600 dark:text-slate-300 leading-snug">
+              <Link to="/kullanim-sartlari" target="_blank" className="text-slate-900 dark:text-white underline transition-colors">Üyelik Sözleşmesi</Link>'ni okudum, kabul ediyorum.{' '}
               <span className="text-red-400">*</span>
             </span>
           </label>
@@ -433,8 +433,8 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               onChange={e => onChange('agreeToKvkk', e.target.checked)}
               className="w-4 h-4 mt-0.5 rounded accent-indigo-500 cursor-pointer flex-shrink-0"
             />
-            <span className="text-sm text-slate-500 leading-snug">
-              <Link to="/gizlilik-politikasi" target="_blank" className="text-slate-400 underline hover:text-slate-300 transition-colors">Aydınlatma Metni</Link>'ni okudum, kişisel verilerimin işlenmesini kabul ediyorum.{' '}
+            <span className="text-sm text-slate-600 dark:text-slate-300 leading-snug">
+              <Link to="/gizlilik-politikasi" target="_blank" className="text-slate-900 dark:text-white underline transition-colors">Aydınlatma Metni</Link>'ni okudum, kişisel verilerimin işlenmesini kabul ediyorum.{' '}
               <span className="text-red-400">*</span>
             </span>
           </label>
@@ -451,9 +451,9 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               onChange={e => onChange('agreeToAI', e.target.checked)}
               className="w-4 h-4 mt-0.5 rounded accent-indigo-500 cursor-pointer flex-shrink-0"
             />
-            <span className="text-sm text-slate-500 leading-snug">
+            <span className="text-sm text-slate-600 dark:text-slate-300 leading-snug">
               Verilerimin AI analizleri için yurt dışına aktarılmasına{' '}
-              <Link to="/gizlilik-politikasi" target="_blank" className="text-slate-400 underline hover:text-slate-300 transition-colors">açık rıza</Link> veriyorum.{' '}
+              <Link to="/gizlilik-politikasi" target="_blank" className="text-slate-900 dark:text-white underline transition-colors">açık rıza</Link> veriyorum.{' '}
               <span className="text-xs text-slate-600">(İsteğe bağlı)</span>
             </span>
           </label>
@@ -463,7 +463,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
           type="submit"
           disabled={loading}
           className="w-full flex items-center justify-center gap-2 rounded-xl font-semibold text-sm text-white
-            bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-indigo-500/30
+            btn-ana
             hover:opacity-90 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           style={{ minHeight: 52 }}
         >
@@ -474,7 +474,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
           <button
             type="button"
             onClick={() => setStep('details')}
-            className="text-sm text-slate-500 hover:text-blue-400 transition-colors"
+            className="text-sm text-slate-600 dark:text-slate-300 hover:text-blue-400 transition-colors"
           >
             ← Bilgilere dön
           </button>
@@ -486,18 +486,18 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
     if (authMode === 'signup' && step === 'complete') return (
       <div className="text-center space-y-6 py-4">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/15">
-          <svg className="w-8 h-8" fill="none" stroke="#34d399" viewBox="0 0 24 24">
+          <svg className="w-8 h-8" fill="none" stroke="#93C97A" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
         <div>
-          <h3 className="text-xl font-bold mb-1" style={{ color: d ? '#f1f5f9' : '#0f172a' }}>Hoş Geldin!</h3>
-          <p className="text-sm text-slate-500">Hesabın başarıyla oluşturuldu.</p>
+          <h3 className="text-xl font-bold mb-1" style={{ color: d ? '#EDF2F1' : '#102B2A' }}>Hoş Geldin!</h3>
+          <p className="text-sm text-slate-600 dark:text-slate-300">Hesabın başarıyla oluşturuldu.</p>
         </div>
         <button
           onClick={onClose}
           className="w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-white
-            bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-indigo-500/30
+            btn-ana
             hover:opacity-90 focus:outline-none transition-all"
         >
           Başla
@@ -564,11 +564,11 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
             <button
               type="submit" disabled={loading}
               className="w-full flex items-center justify-center gap-2 rounded-xl font-semibold text-sm text-white
-                bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-indigo-500/30
+                btn-ana
                 hover:opacity-90 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               style={{ minHeight: 52 }}
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Devam Et →'}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Devam Et'}
             </button>
           </>
         ) : (
@@ -593,18 +593,18 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               <label className="flex items-center gap-2 cursor-pointer select-none py-1">
                 <input type="checkbox" checked={form.rememberMe}
                   onChange={e => onChange('rememberMe', e.target.checked)}
-                  className="w-4 h-4 rounded accent-indigo-500 cursor-pointer" style={{ accentColor: '#6366f1' }} />
-                <span className="text-sm text-slate-500">Beni hatırla</span>
+                  className="w-4 h-4 rounded accent-indigo-500 cursor-pointer" style={{ accentColor: '#1C8578' }} />
+                <span className="text-sm text-slate-600 dark:text-slate-300">Beni hatırla</span>
               </label>
               <button type="button" onClick={() => setAuthMode('reset')}
-                className="text-sm text-slate-500 hover:text-blue-400 transition-colors py-1 px-1">
+                className="text-sm text-slate-600 dark:text-slate-300 hover:text-blue-400 transition-colors py-1 px-1">
                 Şifremi unuttum?
               </button>
             </div>
             <button
               type="submit" disabled={loading}
               className="w-full flex items-center justify-center gap-2 rounded-xl font-semibold text-sm text-white
-                bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-indigo-500/30
+                btn-ana
                 hover:opacity-90 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               style={{ minHeight: 52 }}
             >
@@ -621,7 +621,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
       {/* Başarı bildirimi */}
       {successMsg && (
         <div className="flex items-center gap-2 mb-5 rounded-xl p-3 bg-emerald-500/10 border border-emerald-500/20">
-          <svg className="h-4 w-4 flex-shrink-0" fill="none" stroke="#34d399" viewBox="0 0 24 24">
+          <svg className="h-4 w-4 flex-shrink-0" fill="none" stroke="#93C97A" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
           <span className="text-sm text-emerald-300">{successMsg}</span>
@@ -641,11 +641,11 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
         <div className="text-center mb-8">
           <h2
             className="font-bold tracking-tight"
-            style={{ fontSize: 30, lineHeight: 1.2, color: d ? '#f1f5f9' : '#0f172a' }}
+            style={{ fontSize: 30, lineHeight: 1.2, color: d ? '#EDF2F1' : '#102B2A' }}
           >
-            {authMode === 'login' ? 'Tekrar Hoş Geldin' : 'Hesabını Oluştur'}
+            {authMode === 'login' ? 'Tekrar hoş geldin' : 'Hesabını Oluştur'}
           </h2>
-          <p className="text-sm text-slate-500" style={{ marginTop: 14 }}>
+          <p className="text-sm text-slate-600 dark:text-slate-300" style={{ marginTop: 14 }}>
             {authMode === 'login' ? 'Hesabına giriş yap' : 'Dakikalar içinde ücretsiz başla'}
           </p>
         </div>
@@ -667,15 +667,15 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                color: authMode === m ? (d ? '#f1f5f9' : '#0f172a') : '#64748b',
-                letterSpacing: '0.01em',
+                color: authMode === m ? (d ? '#EDF2F1' : '#102B2A') : (d ? '#A3BAB6' : '#4C6764'),
+                letterSpacing: 'normal',
               }}
             >
               {m === 'login' ? 'Giriş Yap' : 'Kayıt Ol'}
               {authMode === m && (
                 <span
                   className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full"
-                  style={{ background: 'linear-gradient(to right, #2563eb, #6366f1)' }}
+                  style={{ background: '#F5B32E' }}
                 />
               )}
             </button>
@@ -697,7 +697,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               padding: '16px 20px',
               background: d ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.04)',
               border: `1px solid ${d ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}`,
-              color: d ? '#cbd5e1' : '#475569',
+              color: d ? '#C3D1CE' : '#3F5C59',
               fontSize: 16,
             }}
             onMouseEnter={e => (e.currentTarget.style.background = d ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.07)')}
@@ -709,7 +709,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
 
           <div className="flex items-center gap-3 my-5">
             <div className="flex-1 h-px" style={{ background: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }} />
-            <span className="text-xs font-medium uppercase tracking-widest" style={{ color: '#94a3b8' }}>veya e-posta ile</span>
+            <span className="text-xs font-medium tracking-widest" style={{ color: '#93AAA6' }}>veya e-posta ile</span>
             <div className="flex-1 h-px" style={{ background: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }} />
           </div>
         </>
@@ -729,7 +729,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
             onClick={() => switchMode(authMode === 'login' ? 'signup' : 'login')}
             className="text-slate-400 hover:text-blue-400 font-medium transition-colors"
           >
-            {authMode === 'login' ? 'Ücretsiz kayıt ol →' : 'Giriş yap →'}
+            {authMode === 'login' ? 'Ücretsiz kayıt ol' : 'Giriş yap'}
           </button>
         </p>
       )}

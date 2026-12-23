@@ -20,9 +20,9 @@ function shuffle<T>(arr: T[]): T[] {
 type SelfScore = 'correct' | 'partial' | 'wrong'
 
 const SELF_SCORE_STYLE: Record<SelfScore, { label: string; color: string; bg: string; hoverBg: string; border: string }> = {
-  wrong:   { label: '✗ Yanlış', color: '#f87171', bg: 'rgba(239,68,68,0.08)',   hoverBg: 'rgba(239,68,68,0.2)',   border: 'rgba(239,68,68,0.35)' },
-  partial: { label: '~ Kısmi',  color: '#fbbf24', bg: 'rgba(245,158,11,0.08)',  hoverBg: 'rgba(245,158,11,0.2)',  border: 'rgba(245,158,11,0.35)' },
-  correct: { label: '✓ Tam',    color: '#34d399', bg: 'rgba(16,185,129,0.08)', hoverBg: 'rgba(16,185,129,0.22)', border: 'rgba(16,185,129,0.35)' },
+  wrong:   { label: '✗ Yanlış', color: '#EE8A6E', bg: 'rgba(200,69,47,0.08)',   hoverBg: 'rgba(200,69,47,0.2)',   border: 'rgba(200,69,47,0.35)' },
+  partial: { label: '~ Kısmi',  color: '#F5B32E', bg: 'rgba(208,138,14,0.08)',  hoverBg: 'rgba(208,138,14,0.2)',  border: 'rgba(208,138,14,0.35)' },
+  correct: { label: '✓ Tam',    color: '#93C97A', bg: 'rgba(76,143,63,0.08)', hoverBg: 'rgba(76,143,63,0.22)', border: 'rgba(76,143,63,0.35)' },
 }
 
 function SelfScoreButton({ score, onClick }: { score: SelfScore; onClick: () => void }) {
@@ -37,9 +37,9 @@ function SelfScoreButton({ score, onClick }: { score: SelfScore; onClick: () => 
       style={{
         flex: 1,
         height: '52px',
-        borderRadius: '12px',
+        borderRadius: '8px',
         fontWeight: 600,
-        fontSize: '14px',
+        fontSize: '16px',
         border: `1px solid ${cfg.border}`,
         background: hovered ? cfg.hoverBg : cfg.bg,
         color: cfg.color,
@@ -173,12 +173,12 @@ export function WrittenMode({ questions, kategori }: Props) {
     const partial = results.filter((r) => r === 'partial').length
     const wrong   = results.filter((r) => r === 'wrong').length
     return (
-      <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #060c18 0%, #090f1e 50%, #0a1020 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
+      <div className="dark" style={{ minHeight: '100vh', background: 'var(--petrol)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
-          style={{ width: '100%', maxWidth: '480px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '24px', padding: '48px 40px' }}
+          style={{ width: '100%', maxWidth: '480px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '10px', padding: '48px 40px' }}
         >
           {/* Emoji + başlık */}
           <div style={{ textAlign: 'center', marginBottom: '36px' }}>
@@ -189,11 +189,11 @@ export function WrittenMode({ questions, kategori }: Props) {
             >
               ✍️
             </motion.div>
-            <h1 style={{ fontSize: '28px', fontWeight: 800, color: 'white', letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: '28px', fontWeight: 680, color: 'white', letterSpacing: '-0.02em' }}>
               {earlyFinish ? 'Erken Tamamlandı!' : 'Tüm Sorular Tamamlandı!'}
             </h1>
             {earlyFinish && (
-              <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.45)', marginTop: '8px' }}>
+              <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.8)', marginTop: '8px' }}>
                 {results.length}/{deck.length} soruyu tamamladın
               </p>
             )}
@@ -202,28 +202,28 @@ export function WrittenMode({ questions, kategori }: Props) {
           {/* 3 stat kutusu */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '28px' }}>
             {([
-              { key: 'correct', value: correct, label: 'Tam',    color: '#34d399', bg: 'rgba(16,185,129,0.1)',  border: 'rgba(16,185,129,0.25)' },
-              { key: 'partial', value: partial, label: 'Kısmi',  color: '#fbbf24', bg: 'rgba(245,158,11,0.1)', border: 'rgba(245,158,11,0.25)' },
-              { key: 'wrong',   value: wrong,   label: 'Yanlış', color: '#f87171', bg: 'rgba(239,68,68,0.1)',  border: 'rgba(239,68,68,0.25)' },
+              { key: 'correct', value: correct, label: 'Tam',    color: '#93C97A', bg: 'rgba(76,143,63,0.1)',  border: 'rgba(76,143,63,0.25)' },
+              { key: 'partial', value: partial, label: 'Kısmi',  color: '#F5B32E', bg: 'rgba(208,138,14,0.1)', border: 'rgba(208,138,14,0.25)' },
+              { key: 'wrong',   value: wrong,   label: 'Yanlış', color: '#EE8A6E', bg: 'rgba(200,69,47,0.1)',  border: 'rgba(200,69,47,0.25)' },
             ] as const).map((item, i) => (
               <motion.div
                 key={item.key}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 + i * 0.08 }}
-                style={{ borderRadius: '12px', padding: '16px 12px', textAlign: 'center', background: item.bg, border: `1px solid ${item.border}` }}
+                style={{ borderRadius: '8px', padding: '16px 12px', textAlign: 'center', background: item.bg, border: `1px solid ${item.border}` }}
               >
-                <p style={{ fontSize: '32px', fontWeight: 800, color: item.color, lineHeight: 1, marginBottom: '6px' }}>{item.value}</p>
-                <p style={{ fontSize: '11px', color: item.color, fontWeight: 600, opacity: 0.85 }}>{item.label}</p>
+                <p style={{ fontSize: '32px', fontWeight: 680, color: item.color, lineHeight: 1, marginBottom: '6px' }}>{item.value}</p>
+                <p style={{ fontSize: '13px', color: item.color, fontWeight: 600, opacity: 0.85 }}>{item.label}</p>
               </motion.div>
             ))}
           </div>
 
           {/* 8px progress bar */}
           <div style={{ height: '8px', background: 'rgba(255,255,255,0.08)', borderRadius: '4px', overflow: 'hidden', display: 'flex', marginBottom: '32px' }}>
-            <motion.div initial={{ width: 0 }} animate={{ width: `${(correct / deck.length) * 100}%` }} transition={{ delay: 0.3, duration: 0.8 }} style={{ background: '#10b981', height: '100%' }} />
-            <motion.div initial={{ width: 0 }} animate={{ width: `${(partial  / deck.length) * 100}%` }} transition={{ delay: 0.5, duration: 0.8 }} style={{ background: '#f59e0b', height: '100%' }} />
-            <motion.div initial={{ width: 0 }} animate={{ width: `${(wrong   / deck.length) * 100}%` }} transition={{ delay: 0.7, duration: 0.8 }} style={{ background: '#ef4444', height: '100%' }} />
+            <motion.div initial={{ width: 0 }} animate={{ width: `${(correct / deck.length) * 100}%` }} transition={{ delay: 0.3, duration: 0.8 }} style={{ background: '#4C8F3F', height: '100%' }} />
+            <motion.div initial={{ width: 0 }} animate={{ width: `${(partial  / deck.length) * 100}%` }} transition={{ delay: 0.5, duration: 0.8 }} style={{ background: '#D08A0E', height: '100%' }} />
+            <motion.div initial={{ width: 0 }} animate={{ width: `${(wrong   / deck.length) * 100}%` }} transition={{ delay: 0.7, duration: 0.8 }} style={{ background: '#C8452F', height: '100%' }} />
           </div>
 
           {/* Butonlar */}
@@ -232,23 +232,23 @@ export function WrittenMode({ questions, kategori }: Props) {
               whileHover={{ filter: 'brightness(1.1)' }}
               whileTap={{ scale: 0.98 }}
               onClick={restart}
-              style={{ height: '52px', borderRadius: '12px', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', color: 'white', fontWeight: 700, fontSize: '15px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: '0 8px 24px rgba(99,102,241,0.35)' }}
+              style={{ height: '52px', borderRadius: '8px', background: '#F5B32E', color: '#102B2A', fontWeight: 700, fontSize: '17px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: 'none' }}
             >
               <RotateCcw size={16} /> Tekrar Başla
             </motion.button>
             <motion.button
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate(`/sorular/${kategori}`)}
-              style={{ height: '52px', borderRadius: '12px', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '14px', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+              style={{ height: '52px', borderRadius: '8px', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
             >
               <ArrowLeft size={16} /> Kategoriye Dön
             </motion.button>
             <motion.button
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate('/istatistikler')}
-              style={{ height: '52px', borderRadius: '12px', background: 'transparent', color: 'rgba(255,255,255,0.45)', fontWeight: 600, fontSize: '14px', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+              style={{ height: '52px', borderRadius: '8px', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontWeight: 600, fontSize: '16px', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
             >
-              📊 İstatistiklerime Git
+              İstatistiklerime Git
             </motion.button>
           </div>
         </motion.div>
@@ -258,10 +258,10 @@ export function WrittenMode({ questions, kategori }: Props) {
 
   // ── Ana ekran ──
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #060c18 0%, #090f1e 50%, #0a1020 100%)', display: 'flex', flexDirection: 'column' }}>
+    <div className="dark" style={{ minHeight: '100vh', background: 'var(--petrol)', display: 'flex', flexDirection: 'column' }}>
 
       {/* ── Üst bar ── */}
-      <div className="sticky top-0 z-10 glass border-b border-white/8">
+      <div className="sticky top-0 z-10 glass">
         <div style={{ maxWidth: '760px', margin: '0 auto', padding: '0 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '12px 0' }}>
             <Button variant="ghost" size="sm" onClick={() => navigate(`/sorular/${kategori}`)}>
@@ -269,13 +269,13 @@ export function WrittenMode({ questions, kategori }: Props) {
             </Button>
             <div style={{ flex: 1, height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '3px', overflow: 'hidden' }}>
               <motion.div
-                style={{ height: '100%', borderRadius: '3px', background: 'linear-gradient(90deg, #10b981, #059669)' }}
+                style={{ height: '100%', borderRadius: '3px', background: '#F5B32E' }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.4, ease: 'easeOut' }}
               />
             </div>
-            <span style={{ fontSize: '14px', fontWeight: 700, color: 'white', minWidth: '3.5rem', textAlign: 'right' }}>
-              {index + 1}<span style={{ color: 'rgba(255,255,255,0.35)', fontWeight: 400 }}>/{deck.length}</span>
+            <span style={{ fontSize: '16px', fontWeight: 700, color: 'white', minWidth: '3.5rem', textAlign: 'right' }}>
+              {index + 1}<span style={{ color: 'rgba(255,255,255,0.65)', fontWeight: 400 }}>/{deck.length}</span>
             </span>
           </div>
         </div>
@@ -294,10 +294,10 @@ export function WrittenMode({ questions, kategori }: Props) {
             >
               {/* Soru kartı */}
               <div style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '20px',
-                padding: '32px 36px',
+                background: '#FBFCFB',
+                color: '#102B2A',
+                borderRadius: '10px',
+                padding: 'clamp(24px, 4vw, 40px)',
                 marginBottom: '20px',
               }}>
                 {/* Badges */}
@@ -307,7 +307,7 @@ export function WrittenMode({ questions, kategori }: Props) {
                 </div>
 
                 {/* Soru */}
-                <p style={{ fontSize: '22px', fontWeight: 700, color: 'white', lineHeight: 1.5, marginBottom: '20px' }}>
+                <p style={{ fontSize: 'clamp(23px, 3.2vw, 34px)', fontWeight: 620, fontStretch: '108%', letterSpacing: '-0.025em', lineHeight: 1.18, marginBottom: '20px' }}>
                   {current.question}
                 </p>
 
@@ -317,7 +317,7 @@ export function WrittenMode({ questions, kategori }: Props) {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setShowHints(true)}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 14px', borderRadius: '999px', border: '1px solid rgba(255,193,7,0.4)', background: 'rgba(255,193,7,0.1)', color: '#fbbf24', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 14px', borderRadius: '999px', border: '1.5px solid #102B2A', background: 'transparent', color: '#102B2A', fontSize: '15px', fontWeight: 600, cursor: 'pointer' }}
                   >
                     <Lightbulb size={13} /> İpucu
                   </motion.button>
@@ -331,7 +331,7 @@ export function WrittenMode({ questions, kategori }: Props) {
                     style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}
                   >
                     {current.hints.map((h) => (
-                      <span key={h} style={{ padding: '4px 12px', borderRadius: '999px', border: '1px solid rgba(255,193,7,0.3)', background: 'rgba(255,193,7,0.1)', color: '#fbbf24', fontSize: '12px', fontWeight: 500 }}>
+                      <span key={h} style={{ padding: '4px 12px', borderRadius: '999px', border: 0, background: '#FCE1A6', color: '#102B2A', fontSize: '14px', fontWeight: 500 }}>
                         {h}
                       </span>
                     ))}
@@ -347,20 +347,20 @@ export function WrittenMode({ questions, kategori }: Props) {
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
                   disabled={showAnswer}
-                  placeholder="Cevabınızı buraya yazın..."
+                  placeholder="Cevabını buraya yaz"
                   rows={6}
                   style={{
                     width: '100%',
                     padding: '16px',
-                    borderRadius: '12px',
-                    border: `1px solid ${focused ? 'rgba(139,92,246,0.6)' : 'rgba(255,255,255,0.12)'}`,
+                    borderRadius: '8px',
+                    border: `1px solid ${focused ? 'rgba(28,133,120,0.6)' : 'rgba(255,255,255,0.12)'}`,
                     background: showAnswer ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.05)',
                     color: 'white',
-                    fontSize: '15px',
+                    fontSize: '17px',
                     outline: 'none',
                     resize: 'none',
                     transition: 'border-color 0.2s, box-shadow 0.2s',
-                    boxShadow: focused ? '0 0 0 3px rgba(139,92,246,0.15)' : 'none',
+                    boxShadow: focused ? '0 0 0 3px rgba(28,133,120,0.15)' : 'none',
                     fontFamily: 'inherit',
                     lineHeight: 1.65,
                     minHeight: '180px',
@@ -373,24 +373,24 @@ export function WrittenMode({ questions, kategori }: Props) {
               {/* Cevabımı Gör butonu */}
               {!showAnswer && (
                 <motion.button
-                  whileHover={{ filter: 'brightness(1.1)', boxShadow: '0 16px 40px rgba(16,185,129,0.45)' }}
+                  whileHover={{ filter: 'brightness(1.1)', boxShadow: 'none' }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handleReveal}
                   style={{
                     width: '100%',
                     height: '52px',
-                    borderRadius: '12px',
-                    background: 'linear-gradient(135deg, #10b981, #059669)',
-                    color: 'white',
+                    borderRadius: '8px',
+                    background: '#F5B32E',
+                    color: '#102B2A',
                     fontWeight: 600,
                     fontSize: '16px',
                     border: 'none',
                     cursor: 'pointer',
-                    boxShadow: '0 8px 24px rgba(16,185,129,0.35)',
+                    boxShadow: 'none',
                     transition: 'box-shadow 0.2s',
                   }}
                 >
-                  Cevabımı Gör
+                  Karşılaştır
                 </motion.button>
               )}
 
@@ -404,23 +404,23 @@ export function WrittenMode({ questions, kategori }: Props) {
                   >
                     {/* Model cevap */}
                     <div style={{
-                      background: 'rgba(16,185,129,0.08)',
-                      border: '1px solid rgba(16,185,129,0.25)',
-                      borderRadius: '16px',
+                      background: '#F5B32E',
+                      color: '#102B2A',
+                      borderRadius: '10px',
                       padding: '20px 24px',
                       marginBottom: '20px',
                     }}>
-                      <p style={{ fontSize: '11px', fontWeight: 700, color: '#34d399', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '10px' }}>
-                        Model Cevap
+                      <p style={{ fontSize: '13px', fontWeight: 700, letterSpacing: 'normal', textTransform: 'none', marginBottom: '10px' }}>
+                        Örnek cevap
                       </p>
-                      <p style={{ fontSize: '15px', color: 'rgba(226,232,240,0.88)', lineHeight: 1.7 }}>
+                      <p style={{ fontSize: '17px', fontWeight: 500, lineHeight: 1.55 }}>
                         {current.answer}
                       </p>
                     </div>
 
                     {/* Değerlendirme */}
-                    <p style={{ fontSize: '13px', fontWeight: 500, color: 'rgba(255,255,255,0.5)', marginBottom: '12px', textAlign: 'center' }}>
-                      Cevabınızı değerlendirin:
+                    <p style={{ fontSize: '15px', fontWeight: 500, color: 'rgba(255,255,255,0.78)', marginBottom: '12px', textAlign: 'center' }}>
+                      Kendi cevabını nasıl buldun?
                     </p>
                     <div style={{ display: 'flex', gap: '12px' }}>
                       {(['wrong', 'partial', 'correct'] as SelfScore[]).map((s) => (
@@ -439,14 +439,14 @@ export function WrittenMode({ questions, kategori }: Props) {
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setConfirmAction('save')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.15)', background: 'transparent', color: 'rgba(255,255,255,0.45)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
               >
                 <Save size={12} /> Bitir & Kaydet
               </motion.button>
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setConfirmAction('pause')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.15)', background: 'transparent', color: 'rgba(255,255,255,0.45)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
               >
                 <PauseCircle size={12} /> Sonra Devam Et
               </motion.button>
@@ -461,12 +461,12 @@ export function WrittenMode({ questions, kategori }: Props) {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '20px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
+            style={{ background: '#102B2A', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
           >
             <p style={{ fontSize: '20px', fontWeight: 700, color: 'white', marginBottom: '8px' }}>
-              {confirmAction === 'save' ? '💾 Bitir & Kaydet' : '⏸ Sonra Devam Et'}
+              {confirmAction === 'save' ? 'Bitir & Kaydet' : 'Sonra Devam Et'}
             </p>
-            <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', marginBottom: '28px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.78)', marginBottom: '28px', lineHeight: 1.6 }}>
               {confirmAction === 'save'
                 ? `${results.length}/${deck.length} soru tamamlandı. İlerleme kaydedilecek ve oturum sona erecek.`
                 : 'İlerleme yerel olarak kaydedilecek. Geri döndüğünde kaldığın yerden devam edebilirsin.'}
@@ -474,13 +474,13 @@ export function WrittenMode({ questions, kategori }: Props) {
             <div style={{ display: 'flex', gap: '12px' }}>
               <button
                 onClick={() => setConfirmAction(null)}
-                style={{ flex: 1, height: '44px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.15)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '14px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', cursor: 'pointer' }}
               >
                 İptal
               </button>
               <button
                 onClick={confirmAction === 'save' ? handleFinishAndSave : handlePauseLater}
-                style={{ flex: 1, height: '44px', borderRadius: '10px', border: 'none', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', color: 'white', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '6px', border: 'none', background: '#F5B32E', color: '#102B2A', fontWeight: 700, fontSize: '16px', cursor: 'pointer' }}
               >
                 Onayla
               </button>
@@ -495,23 +495,23 @@ export function WrittenMode({ questions, kategori }: Props) {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            style={{ background: '#0f172a', border: '1px solid rgba(99,102,241,0.3)', borderRadius: '20px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
+            style={{ background: '#102B2A', border: '1px solid rgba(28,133,120,0.3)', borderRadius: '10px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
           >
             <div style={{ fontSize: '40px', marginBottom: '16px' }}>⏸</div>
             <p style={{ fontSize: '20px', fontWeight: 700, color: 'white', marginBottom: '8px' }}>Yarım Kalan Oturum</p>
-            <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', marginBottom: '28px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.78)', marginBottom: '28px', lineHeight: 1.6 }}>
               {resumeData.index}/{resumeData.deckIds.length} soruyu tamamlamıştın. Kaldığın yerden devam etmek ister misin?
             </p>
             <div style={{ display: 'flex', gap: '12px' }}>
               <button
                 onClick={handleNewSession}
-                style={{ flex: 1, height: '44px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.15)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '14px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', cursor: 'pointer' }}
               >
                 Yeni Başla
               </button>
               <button
                 onClick={handleResume}
-                style={{ flex: 1, height: '44px', borderRadius: '10px', border: 'none', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', color: 'white', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '6px', border: 'none', background: '#F5B32E', color: '#102B2A', fontWeight: 700, fontSize: '16px', cursor: 'pointer' }}
               >
                 Devam Et
               </button>

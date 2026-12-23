@@ -8,7 +8,6 @@ import { AuthProvider } from './contexts/AuthProvider'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { AdminGuard } from './components/admin/AdminGuard'
-const AnoAI = lazy(() => import('./components/ui/animated-shader-background'))
 import { Home } from './pages/Home'
 import { Questions } from './pages/Questions'
 import { CategoryDetail } from './pages/CategoryDetail'
@@ -16,20 +15,22 @@ import { Training } from './pages/Training'
 import { Statistics } from './pages/Statistics'
 import { About } from './pages/About'
 import { Auth } from './pages/Auth'
-import { AdminLayout } from './pages/admin/AdminLayout'
-import { AdminDashboard } from './pages/admin/AdminDashboard'
-import { QuestionsModule } from './pages/admin/modules/QuestionsModule'
-import { CategoriesModule } from './pages/admin/modules/CategoriesModule'
-import { AnnouncementsModule } from './pages/admin/modules/AnnouncementsModule'
-import { UsersModule } from './pages/admin/modules/UsersModule'
 import { useTheme } from './hooks/useTheme'
-import { MulakatSimPage } from './pages/mulakat-sim'
 import { Haberler } from './pages/Haberler'
-import { HaberDetay } from './pages/HaberDetay'
-import { AdminHaberler } from './pages/admin/AdminHaberler'
-import { AdminHaberEkle } from './pages/admin/AdminHaberEkle'
 import { GizlilikPolitikasi } from './pages/GizlilikPolitikasi'
 import { KullanimSartlari } from './pages/KullanimSartlari'
+
+// Yönetim ve ağır sayfalar yalnızca açıldığında yüklenir
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout').then(m => ({ default: m.AdminLayout })))
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })))
+const QuestionsModule = lazy(() => import('./pages/admin/modules/QuestionsModule').then(m => ({ default: m.QuestionsModule })))
+const CategoriesModule = lazy(() => import('./pages/admin/modules/CategoriesModule').then(m => ({ default: m.CategoriesModule })))
+const AnnouncementsModule = lazy(() => import('./pages/admin/modules/AnnouncementsModule').then(m => ({ default: m.AnnouncementsModule })))
+const UsersModule = lazy(() => import('./pages/admin/modules/UsersModule').then(m => ({ default: m.UsersModule })))
+const AdminHaberler = lazy(() => import('./pages/admin/AdminHaberler').then(m => ({ default: m.AdminHaberler })))
+const AdminHaberEkle = lazy(() => import('./pages/admin/AdminHaberEkle').then(m => ({ default: m.AdminHaberEkle })))
+const MulakatSimPage = lazy(() => import('./pages/mulakat-sim').then(m => ({ default: m.MulakatSimPage })))
+const HaberDetay = lazy(() => import('./pages/HaberDetay').then(m => ({ default: m.HaberDetay })))
 
 // @react-pdf/renderer lazy load — eager import'ta browser crash'e yol açıyor
 const CvOlustur = lazy(() => import('./pages/cv-olustur').then(m => ({ default: m.CvOlustur })))
@@ -40,9 +41,9 @@ const ITKariyerSonuc = lazy(() => import('./pages/ITKariyerTesti/ResultPage'))
 const ITKariyerEgitim = lazy(() => import('./pages/ITKariyerTesti/EgitimPage'))
 
 const pageVariants = {
-  initial: { opacity: 0, y: 12 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] as const } },
-  exit: { opacity: 0, y: -8, transition: { duration: 0.2, ease: 'easeIn' as const } },
+  initial: { opacity: 0 },
+  enter: { opacity: 1, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] as const } },
+  exit: { opacity: 0, transition: { duration: 0.15, ease: 'easeIn' as const } },
 }
 
 function AnimatedRoutes() {
@@ -58,6 +59,7 @@ function AnimatedRoutes() {
         exit="exit"
         className="min-h-[calc(100vh-4rem)]"
       >
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/sorular" element={<Questions />} />
@@ -77,6 +79,7 @@ function AnimatedRoutes() {
           <Route path="/it-kariyer-testi/sonuc" element={<Suspense fallback={<div style={{ minHeight: '100vh' }} />}><ITKariyerSonuc /></Suspense>} />
           <Route path="/it-kariyer-testi/egitim" element={<Suspense fallback={<div style={{ minHeight: '100vh' }} />}><ITKariyerEgitim /></Suspense>} />
         </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   )
@@ -93,12 +96,12 @@ function AppLayout() {
 
   const isTraining = location.pathname.startsWith('/antrenman')
   const isAdminRoute = location.pathname.startsWith('/admin')
-  const isAuthRoute = location.pathname === '/giris'
 
   if (isAdminRoute) {
     return (
       <>
         <AdminGuard>
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
@@ -111,6 +114,7 @@ function AppLayout() {
               <Route path="haberler/duzenle/:id" element={<AdminHaberEkle />} />
             </Route>
           </Routes>
+          </Suspense>
         </AdminGuard>
         <Toaster position="bottom-right" />
       </>
@@ -118,9 +122,7 @@ function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 relative overflow-hidden">
-      {/* Global Aurora Background — Auth sayfası hariç (kendi AnoAI'ı var) */}
-      {!isAuthRoute && <Suspense fallback={null}><AnoAI className="absolute inset-0 w-full h-full z-0 pointer-events-none overflow-hidden" /></Suspense>}
+    <div className="min-h-screen flex flex-col relative">
       <div className="relative z-10 flex flex-col flex-1">
         {!isTraining && <Navbar />}
         <main className="flex-1">
@@ -132,10 +134,10 @@ function AppLayout() {
         position="bottom-right"
         toastOptions={{
           style: {
-            background: theme === 'dark' ? '#1E293B' : '#fff',
-            color: theme === 'dark' ? '#F1F5F9' : '#0F172A',
-            border: `1px solid ${theme === 'dark' ? '#334155' : '#E2E8F0'}`,
-            borderRadius: '12px',
+            background: theme === 'dark' ? '#143B39' : '#fff',
+            color: theme === 'dark' ? '#EDF2F1' : '#102B2A',
+            border: `1px solid ${theme === 'dark' ? '#24504D' : '#DCE5E3'}`,
+            borderRadius: '8px',
             fontSize: '14px',
           },
         }}

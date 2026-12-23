@@ -4,38 +4,26 @@ export function GizlilikPolitikasi() {
   const theme = useAppStore(s => s.theme)
   const d = theme === 'dark'
 
-  const cardBg = d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.02)'
-  const cardBorder = d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
-  const textColor = d ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)'
-  const headingColor = d ? '#fff' : '#0f172a'
+  const textColor = d ? 'rgba(255,255,255,0.78)' : 'rgba(0,0,0,0.78)'
+  const headingColor = d ? '#fff' : '#102B2A'
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '48px 24px 80px' }}>
-      <h1 style={{
-        fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
-        fontWeight: 800,
-        letterSpacing: '-0.02em',
-        marginBottom: '8px',
-        color: headingColor,
-      }}>
+    <div style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(120px, 16vh, 168px) 24px 120px' }}>
+      <h1 className="baslik" style={{ fontSize: 'clamp(34px, 5vw, 64px)', marginBottom: 16 }}>
         Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni
       </h1>
-      <p style={{ fontSize: '14px', color: d ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)', marginBottom: '40px' }}>
+      <p style={{ fontSize: '14px', color: d ? 'rgba(255,255,255,0.65)' : 'rgba(0,0,0,0.65)', marginBottom: '40px' }}>
         (mulakatsorulari.com.tr)
       </p>
 
       <div style={{
-        background: cardBg,
-        border: `1px solid ${cardBorder}`,
-        borderRadius: '16px',
-        padding: '32px',
-        display: 'flex',
+                display: 'flex',
         flexDirection: 'column',
         gap: '28px',
       }}>
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>1. Giriş</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>1. Giriş</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             mulakatsorulari.com.tr platformu (“Platform”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) ve ilgili mevzuat kapsamında kişisel verilerinizin güvenliğine önem veriyoruz.
             <br /><br />
             Bu Aydınlatma Metni, Platform üzerinden sunulan hizmetlerden faydalanmanız halinde kişisel verilerinizin hangi kapsamda işlendiği, hangi amaçlarla kullanıldığı, kimlere aktarılabileceği ve haklarınız hakkında sizleri bilgilendirmek amacıyla hazırlanmıştır.
@@ -45,8 +33,8 @@ export function GizlilikPolitikasi() {
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>2. Veri Sorumlusu</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>2. Veri Sorumlusu</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Kişisel verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla İsmail Tayşi (Adres: Ankara/İstanbul, info@mulakatsorulari.com.tr) tarafından işlenmektedir.
             <br /><br />
             Platform, veri sorumlusu adına faaliyet gösteren gönüllü ekip üyeleri ve teknik destek sağlayıcılar ile birlikte yürütülmekte olup, bu kişiler yalnızca görevleri kapsamında ve veri sorumlusunun talimatları doğrultusunda hareket etmektedir.
@@ -56,8 +44,8 @@ export function GizlilikPolitikasi() {
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>3. Hangi Kişisel Verilerinizi İşliyoruz?</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>3. Hangi Kişisel Verilerinizi İşliyoruz?</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Platform’u kullanmanız halinde aşağıdaki kişisel verileriniz işlenebilmektedir:
             <br /><br />
             <strong>3.1 Kullanıcı Hesap ve İletişim Bilgileri</strong><br />
@@ -83,8 +71,8 @@ export function GizlilikPolitikasi() {
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>4. Kişisel Verilerinizin İşlenme Amaçları, Hukuki Sebepleri ve Toplama Yöntemleri</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>4. Kişisel Verilerinizin İşlenme Amaçları, Hukuki Sebepleri ve Toplama Yöntemleri</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Kişisel verileriniz; Platform üzerinden elektronik ortamda, otomatik veya kısmen otomatik yöntemlerle toplanmakta ve aşağıdaki amaçlarla işlenmektedir:
             <br /><br />
             <strong>4.1 Üyelik ve Hesap Yönetimi Süreci</strong><br />
@@ -112,8 +100,8 @@ export function GizlilikPolitikasi() {
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>5. Kişisel Verileriniz Kimlere ve Hangi Amaçlarla Aktarılabilir?</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>5. Kişisel Verileriniz Kimlere ve Hangi Amaçlarla Aktarılabilir?</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Kişisel verileriniz, KVKK’nın 8. ve 9. maddelerine uygun olarak aşağıdaki taraflara aktarılabilir:
             <br /><br />
             <strong>5.1 Hizmet Sağlayıcılar ve İş Ortakları</strong><br />
@@ -127,15 +115,15 @@ export function GizlilikPolitikasi() {
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>6. Kişisel Verilerinizin Saklanması</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>6. Kişisel Verilerinizin Saklanması</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Kişisel verileriniz; üyelik verileri için üyelik süresince ve sona ermesini takiben 10 yıl; IP ve erişim logları için 5651 sayılı Kanun uyarınca 2 yıl; CV ve mülakat verileri için üyelik silindikten sonra 1 yıl süreyle saklanır.
           </p>
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>7. Kişisel Verilerinizin Korunması</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>7. Kişisel Verilerinizin Korunması</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Platform, kişisel verilerin korunması için gerekli teknik ve idari tedbirleri almaktadır. Bu kapsamda:<br />
             • SSL ve güvenli bağlantı teknolojileri kullanılmaktadır.<br />
             • Yetkisiz erişimlere karşı güvenlik önlemleri uygulanmaktadır.<br />
@@ -144,8 +132,8 @@ export function GizlilikPolitikasi() {
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>8. Haklarınız</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>8. Haklarınız</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             KVKK’nın 11. maddesi kapsamında aşağıdaki haklara sahipsiniz:<br />
             • Kişisel verilerinizin işlenip işlenmediğini öğrenme<br />
             • İşlenmişse bilgi talep etme<br />
@@ -160,25 +148,25 @@ export function GizlilikPolitikasi() {
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>9. İletişim</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>9. İletişim</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Kişisel verilerinizle ilgili taleplerinizi aşağıdaki iletişim kanalı üzerinden iletebilirsiniz:<br />
             info@mulakatsorulari.com.tr
           </p>
         </div>
 
         <div>
-          <h2 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px', color: headingColor }}>10. Güncellemeler</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 620, marginBottom: '8px', color: headingColor }}>10. Güncellemeler</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             Bu Aydınlatma Metni, mevzuat değişiklikleri veya Platform ihtiyaçları doğrultusunda güncellenebilir. Güncel versiyon Platform üzerinde yayımlandığı tarihten itibaren geçerli olacaktır.
           </p>
         </div>
 
-        <hr style={{ borderColor: cardBorder, margin: '20px 0' }} />
+        <hr style={{ borderColor: 'var(--border)', margin: '20px 0' }} />
 
         <div>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '16px', color: headingColor }}>AÇIK RIZA METNİ</h2>
-          <p style={{ fontSize: '15px', lineHeight: 1.7, color: textColor, margin: 0 }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 680, marginBottom: '16px', color: headingColor }}>AÇIK RIZA METNİ</h2>
+          <p style={{ fontSize: '17px', lineHeight: 1.7, color: textColor, margin: 0 }}>
             MulakatSorulari.com.tr olarak, kullanıcı deneyiminin geliştirilmesi ve sizlere daha kişiselleştirilmiş bir hizmet sunulabilmesi amacıyla kişisel verilerinizin işlenmesine ilişkin açık rızanıza ihtiyaç duymaktayız.
             <br /><br />
             Açık rızanızın bulunması halinde; platformumuz üzerinden gerçekleştirdiğiniz işlemler, tercih ve ilgi alanlarınıza ilişkin verileriniz doğrultusunda tarafınıza özel içeriklerin sunulması, kullanıcı deneyiminin iyileştirilmesi, hizmetlerimizin geliştirilmesi ve size uygun önerilerde bulunulması amacıyla profil oluşturma, analiz ve segmentasyon faaliyetleri gerçekleştirilecektir.

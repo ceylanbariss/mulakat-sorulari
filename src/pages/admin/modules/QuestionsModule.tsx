@@ -13,7 +13,7 @@ type QDoc = Question & { _id: string }
 type CatDoc = { id: string; label: string; _id: string }
 
 const DIFFICULTIES = ['kolay', 'orta', 'zor'] as const
-const DIFF_COLOR: Record<string, string> = { kolay: '#10b981', orta: '#f59e0b', zor: '#ef4444' }
+const DIFF_COLOR: Record<string, string> = { kolay: '#4C8F3F', orta: '#D08A0E', zor: '#C8452F' }
 
 function toSlug(str: string): string {
   return str
@@ -27,15 +27,15 @@ function toSlug(str: string): string {
 
 // ─── Shared design tokens ──────────────────────────────────────────────────────
 const C = {
-  bg: '#0a0f1e', card: '#111827', sidebar: '#0d1117',
-  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(6,182,212,0.35)',
-  cyan: '#06b6d4', purple: '#8b5cf6',
-  t1: '#ffffff', t2: '#94a3b8', t3: '#64748b',
-  gradient: 'linear-gradient(135deg, #06b6d4, #8b5cf6)',
+  bg: '#0A2928', card: '#0A2928', sidebar: '#0A2928',
+  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(28,133,120,0.35)',
+  cyan: '#1C8578', purple: '#1C8578',
+  t1: '#ffffff', t2: '#93AAA6', t3: '#5F7875',
+  gradient: '#1C8578',
 }
 
 const INPUT_STYLE: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 8,
+  width: '100%', padding: '10px 14px', borderRadius: 6,
   background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
   color: C.t1, fontSize: 13, outline: 'none', boxSizing: 'border-box',
   transition: 'border-color 0.15s',
@@ -47,7 +47,7 @@ const SELECT_STYLE: React.CSSProperties = {
 
 const LABEL_STYLE: React.CSSProperties = {
   display: 'block', color: C.t3, fontSize: 11, fontWeight: 700,
-  textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 6,
+  textTransform: 'none', letterSpacing: 'normal', marginBottom: 6,
 }
 
 
@@ -62,13 +62,13 @@ function Modal({ open, onClose, title, children, footer }: { open: boolean; onCl
       {open && (
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(6px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.8)', backdropFilter: 'none' }}
           onClick={e => e.target === e.currentTarget && onClose()}
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.18 }}
-            style={{ background: '#0d1117', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, width: '100%', maxWidth: 680, maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
+            style={{ background: '#0A2928', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, width: '100%', maxWidth: 680, maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
           >
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
@@ -95,17 +95,17 @@ function DeleteConfirm({ open, message, onCancel, onConfirm }: { open: boolean; 
       {open && (
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.85)', backdropFilter: 'none' }}
         >
           <motion.div
             initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }}
-            style={{ background: '#0d1117', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 14, width: '100%', maxWidth: 400, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
+            style={{ background: '#0A2928', border: '1px solid rgba(200,69,47,0.2)', borderRadius: 8, width: '100%', maxWidth: 400, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
           >
             <h3 style={{ color: C.t1, fontWeight: 700, fontSize: 15, margin: '0 0 10px' }}>Silmek istediğinden emin misin?</h3>
             <p style={{ color: C.t2, fontSize: 13, margin: '0 0 24px', lineHeight: 1.6 }}>{message}</p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
               <CancelBtn onClick={onCancel} />
-              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', background: '#ef4444', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
+              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#C8452F', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
             </div>
           </motion.div>
         </motion.div>
@@ -116,7 +116,7 @@ function DeleteConfirm({ open, message, onCancel, onConfirm }: { open: boolean; 
 
 function PrimaryBtn({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} disabled={disabled} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, opacity: disabled ? 0.6 : 1, transition: 'opacity 0.15s' }}>
+    <button onClick={onClick} disabled={disabled} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, opacity: disabled ? 0.6 : 1, transition: 'opacity 0.15s' }}>
       {children}
     </button>
   )
@@ -125,7 +125,7 @@ function PrimaryBtn({ onClick, disabled, children }: { onClick: () => void; disa
 function CancelBtn({ onClick }: { onClick: () => void }) {
   const [hov, setHov] = useState(false)
   return (
-    <button onClick={onClick} style={{ padding: '9px 20px', borderRadius: 8, border: `1px solid rgba(255,255,255,0.1)`, cursor: 'pointer', background: hov ? 'rgba(255,255,255,0.06)' : 'transparent', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+    <button onClick={onClick} style={{ padding: '9px 20px', borderRadius: 6, border: `1px solid rgba(255,255,255,0.1)`, cursor: 'pointer', background: hov ? 'rgba(255,255,255,0.06)' : 'transparent', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
       İptal
     </button>
   )
@@ -494,7 +494,7 @@ export function QuestionsModule() {
       if (mapped === '__new__') {
         const newId = raw.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'kategori'
         try {
-          await setDocument(categoriesCol(), newId, { id: newId, label: raw, emoji: '📌', description: '', color: '#3B82F6', bgColor: '#EFF6FF', order: 0 })
+          await setDocument(categoriesCol(), newId, { id: newId, label: raw, emoji: '📌', description: '', color: '#1C8578', bgColor: '#F5F8F7', order: 0 })
           resolved[raw] = newId
         } catch { toast.error(`"${raw}" kategorisi oluşturulamadı.`) }
       }
@@ -583,15 +583,15 @@ Kurallar:
               setBulkAssignTargetAltDal('');
               setBulkAssignOpen(true);
             }}
-            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, cursor: 'pointer', background: selectedQs.size > 0 ? 'rgba(139,92,246,0.15)' : 'rgba(255,255,255,0.05)', border: `1px solid ${selectedQs.size > 0 ? 'rgba(139,92,246,0.3)' : 'rgba(255,255,255,0.1)'}`, color: selectedQs.size > 0 ? C.purple : C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = selectedQs.size > 0 ? 'rgba(139,92,246,0.25)' : 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLButtonElement).style.color = selectedQs.size > 0 ? '#a78bfa' : C.t1 }}
-            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = selectedQs.size > 0 ? 'rgba(139,92,246,0.15)' : 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLButtonElement).style.color = selectedQs.size > 0 ? C.purple : C.t2 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, cursor: 'pointer', background: selectedQs.size > 0 ? 'rgba(28,133,120,0.15)' : 'rgba(255,255,255,0.05)', border: `1px solid ${selectedQs.size > 0 ? 'rgba(28,133,120,0.3)' : 'rgba(255,255,255,0.1)'}`, color: selectedQs.size > 0 ? C.purple : C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = selectedQs.size > 0 ? 'rgba(28,133,120,0.25)' : 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLButtonElement).style.color = selectedQs.size > 0 ? '#F2BE55' : C.t1 }}
+            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = selectedQs.size > 0 ? 'rgba(28,133,120,0.15)' : 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLButtonElement).style.color = selectedQs.size > 0 ? C.purple : C.t2 }}
           >
             <Pencil size={14} /> Toplu Alt Dal Ata {selectedQs.size > 0 && `(${selectedQs.size})`}
           </button>
           <button
             onClick={() => { setImportRaw(''); setImportParsed(null); setImportError(''); setImportProgress(0); setImportOpen(true) }}
-            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, cursor: 'pointer', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, cursor: 'pointer', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: C.t2, fontSize: 13, fontWeight: 600, transition: 'all 0.15s' }}
             onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLButtonElement).style.color = C.t1 }}
             onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLButtonElement).style.color = C.t2 }}
           >
@@ -599,7 +599,7 @@ Kurallar:
           </button>
           <button
             onClick={openAdd}
-            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: '0 4px 14px rgba(6,182,212,0.25)' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'none' }}
           >
             <Plus size={15} /> Soru Ekle
           </button>
@@ -632,7 +632,7 @@ Kurallar:
       </div>
 
       {/* Table */}
-      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden' }}>
+      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, overflow: 'hidden' }}>
         {filtered.length === 0 ? (
           <div style={{ padding: '64px 0', textAlign: 'center', color: C.t3, fontSize: 14 }}>
             Soru bulunamadı. Önce Dashboard'dan Firestore'u doldur.
@@ -645,7 +645,7 @@ Kurallar:
                   <input type="checkbox" checked={filtered.length > 0 && selectedQs.size === filtered.length} onChange={toggleAll} style={{ cursor: 'pointer' }} />
                 </th>
                 {['Soru', 'Kategori', 'Zorluk', ''].map((h, i) => (
-                  <th key={i} style={{ textAlign: 'left', padding: '12px 16px', color: C.t3, fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', width: i === 3 ? 80 : undefined }}>
+                  <th key={i} style={{ textAlign: 'left', padding: '12px 16px', color: C.t3, fontSize: 10, fontWeight: 700, textTransform: 'none', letterSpacing: 'normal', width: i === 3 ? 80 : undefined }}>
                     {h}
                   </th>
                 ))}
@@ -671,7 +671,7 @@ Kurallar:
                     <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>
                       <IconBtn onClick={() => setInlineMoveTarget(q)} hoverColor="#a855f7"><FolderTree size={13} /></IconBtn>
                       <IconBtn onClick={() => openEdit(q)} hoverColor={C.cyan}><Pencil size={13} /></IconBtn>
-                      <IconBtn onClick={() => setDeleteTarget(q)} hoverColor="#ef4444"><Trash2 size={13} /></IconBtn>
+                      <IconBtn onClick={() => setDeleteTarget(q)} hoverColor="#C8452F"><Trash2 size={13} /></IconBtn>
                     </div>
                   </td>
                 </TableRow>
@@ -786,7 +786,7 @@ Kurallar:
           <div style={{ display: 'flex', gap: 8 }}>
             {DIFFICULTIES.map(d => (
               <button key={d} type="button" onClick={() => setForm(f => ({ ...f, difficulty: d }))} style={{
-                padding: '8px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s',
+                padding: '8px 18px', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s',
                 border: form.difficulty === d ? `1px solid ${DIFF_COLOR[d]}60` : '1px solid rgba(255,255,255,0.08)',
                 background: form.difficulty === d ? `${DIFF_COLOR[d]}18` : 'rgba(255,255,255,0.03)',
                 color: form.difficulty === d ? DIFF_COLOR[d] : C.t3,
@@ -817,7 +817,7 @@ Kurallar:
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {(form.options ?? []).map((opt, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <button type="button" onClick={() => setOption(i, 'correct', true)} style={{ width: 20, height: 20, borderRadius: '50%', border: `2px solid ${opt.correct ? '#10b981' : 'rgba(255,255,255,0.15)'}`, background: opt.correct ? '#10b981' : 'transparent', cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s' }}>
+                <button type="button" onClick={() => setOption(i, 'correct', true)} style={{ width: 20, height: 20, borderRadius: '50%', border: `2px solid ${opt.correct ? '#4C8F3F' : 'rgba(255,255,255,0.15)'}`, background: opt.correct ? '#4C8F3F' : 'transparent', cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s' }}>
                   {opt.correct && <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#fff', display: 'block' }} />}
                 </button>
                 <span style={{ color: C.t3, fontSize: 11, fontWeight: 700, width: 14 }}>{opt.label || String.fromCharCode(65 + i)}</span>
@@ -859,11 +859,11 @@ Kurallar:
         }
       >
         {/* ── AI Prompt Şablonu ── */}
-        <div style={{ background: 'rgba(139,92,246,0.07)', border: '1px solid rgba(139,92,246,0.25)', borderRadius: 12, padding: '16px 18px' }}>
+        <div style={{ background: 'rgba(28,133,120,0.07)', border: '1px solid rgba(28,133,120,0.25)', borderRadius: 8, padding: '16px 18px' }}>
           <p style={{ color: C.purple, fontSize: 12, fontWeight: 700, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 6 }}>
             ✦ AI ile Soru Oluştur
           </p>
-          <p style={{ color: 'rgba(148,163,184,0.75)', fontSize: 12, margin: '0 0 12px', lineHeight: 1.6 }}>
+          <p style={{ color: 'rgba(160,184,179,0.75)', fontSize: 12, margin: '0 0 12px', lineHeight: 1.6 }}>
             Kategori ve soru sayısını gir → promptu kopyala → ChatGPT / Claude'a yapıştır → çıktıyı <code style={{ color: C.purple, fontSize: 11 }}>.txt</code> veya <code style={{ color: C.purple, fontSize: 11 }}>.json</code> olarak kaydet → aşağıdan yükle.
           </p>
 
@@ -894,13 +894,13 @@ Kurallar:
             readOnly
             value={buildPrompt()}
             rows={6}
-            style={{ ...INPUT_STYLE, resize: 'none', fontFamily: 'monospace', fontSize: 11, lineHeight: 1.6, color: 'rgba(148,163,184,0.7)', cursor: 'text' }}
+            style={{ ...INPUT_STYLE, resize: 'none', fontFamily: 'monospace', fontSize: 11, lineHeight: 1.6, color: 'rgba(160,184,179,0.7)', cursor: 'text' }}
           />
 
           {/* Kopyala butonu */}
           <button
             onClick={handleCopyPrompt}
-            style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, border: `1px solid ${promptCopied ? 'rgba(52,211,153,0.4)' : 'rgba(139,92,246,0.4)'}`, background: promptCopied ? 'rgba(16,185,129,0.12)' : 'rgba(139,92,246,0.12)', color: promptCopied ? '#34d399' : C.purple, fontSize: 12, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s' }}
+            style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 6, border: `1px solid ${promptCopied ? 'rgba(147,201,122,0.4)' : 'rgba(28,133,120,0.4)'}`, background: promptCopied ? 'rgba(76,143,63,0.12)' : 'rgba(28,133,120,0.12)', color: promptCopied ? '#93C97A' : C.purple, fontSize: 12, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s' }}
           >
             {promptCopied ? <><CheckCircle2 size={13} /> Kopyalandı!</> : <><FileText size={13} /> Promptu Kopyala</>}
           </button>
@@ -911,7 +911,7 @@ Kurallar:
           <label style={LABEL_STYLE}>Dosya Yükle <span style={{ fontWeight: 400, textTransform: 'none' }}>(herhangi bir metin dosyası)</span></label>
           <button
             onClick={() => fileInputRef.current?.click()}
-            style={{ width: '100%', padding: '20px', borderRadius: 10, border: '2px dashed rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', color: C.t3, fontSize: 13, cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, transition: 'all 0.15s' }}
+            style={{ width: '100%', padding: '20px', borderRadius: 6, border: '2px dashed rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', color: C.t3, fontSize: 13, cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, transition: 'all 0.15s' }}
             onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = C.cyan; (e.currentTarget as HTMLButtonElement).style.color = C.cyan }}
             onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLButtonElement).style.color = C.t3 }}
           >
@@ -934,46 +934,46 @@ Kurallar:
 
         {/* Hata / Önizleme */}
         {importError && (
-          <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 8, background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)' }}>
-            <AlertCircle size={14} style={{ color: '#f59e0b', flexShrink: 0, marginTop: 1 }} />
-            <p style={{ color: '#fbbf24', fontSize: 12, margin: 0, lineHeight: 1.5 }}>{importError}</p>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 6, background: 'rgba(208,138,14,0.08)', border: '1px solid rgba(208,138,14,0.25)' }}>
+            <AlertCircle size={14} style={{ color: '#D08A0E', flexShrink: 0, marginTop: 1 }} />
+            <p style={{ color: '#F5B32E', fontSize: 12, margin: 0, lineHeight: 1.5 }}>{importError}</p>
           </div>
         )}
         {importParsed && importParsed.length > 0 && (
           <>
-            <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 8, background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.25)' }}>
-              <CheckCircle2 size={14} style={{ color: '#34d399', flexShrink: 0, marginTop: 1 }} />
-              <p style={{ color: '#34d399', fontSize: 12, fontWeight: 700, margin: 0 }}>{importParsed.length} soru hazır</p>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 14px', borderRadius: 6, background: 'rgba(76,143,63,0.08)', border: '1px solid rgba(76,143,63,0.25)' }}>
+              <CheckCircle2 size={14} style={{ color: '#93C97A', flexShrink: 0, marginTop: 1 }} />
+              <p style={{ color: '#93C97A', fontSize: 12, fontWeight: 700, margin: 0 }}>{importParsed.length} soru hazır</p>
             </div>
 
             {/* ── Kategori Eşleştirme ── */}
-            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, padding: '14px 16px' }}>
-              <p style={{ color: C.t2, fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', margin: '0 0 12px' }}>
+            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 6, padding: '14px 16px' }}>
+              <p style={{ color: C.t2, fontSize: 11, fontWeight: 700, textTransform: 'none', letterSpacing: 'normal', margin: '0 0 12px' }}>
                 Kategori Eşleştirme
               </p>
               {Object.entries(catMappings).map(([raw, mapped]) => {
                 const isNew = mapped === '__new__'
                 return (
                   <div key={raw} style={{ display: 'grid', gridTemplateColumns: '1fr 20px 1fr', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                    <div style={{ padding: '7px 12px', borderRadius: 7, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', fontSize: 12, color: C.t2, fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ padding: '7px 12px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', fontSize: 12, color: C.t2, fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {raw}
                     </div>
                     <span style={{ color: C.t3, fontSize: 12, textAlign: 'center' }}>→</span>
                     <select
                       value={mapped}
                       onChange={e => setCatMappings(m => ({ ...m, [raw]: e.target.value }))}
-                      style={{ ...SELECT_STYLE, fontSize: 12, borderColor: isNew ? 'rgba(245,158,11,0.4)' : 'rgba(16,185,129,0.4)', color: isNew ? '#fbbf24' : '#34d399' }}
+                      style={{ ...SELECT_STYLE, fontSize: 12, borderColor: isNew ? 'rgba(208,138,14,0.4)' : 'rgba(76,143,63,0.4)', color: isNew ? '#F5B32E' : '#93C97A' }}
                     >
                       {categories.map(c => (
                         <option key={c._id} value={c.id} style={{ background: C.card, color: C.t1 }}>{c.label} — {c.id}</option>
                       ))}
-                      <option value="__new__" style={{ background: C.card, color: '#fbbf24' }}>+ Yeni kategori oluştur</option>
+                      <option value="__new__" style={{ background: C.card, color: '#F5B32E' }}>+ Yeni kategori oluştur</option>
                     </select>
                   </div>
                 )
               })}
               {Object.values(catMappings).some(v => v === '__new__') && (
-                <p style={{ color: '#fbbf24', fontSize: 11, margin: '4px 0 0', lineHeight: 1.5 }}>
+                <p style={{ color: '#F5B32E', fontSize: 11, margin: '4px 0 0', lineHeight: 1.5 }}>
                   ⚠ "Yeni kategori oluştur" seçilen kategoriler yükleme sırasında otomatik oluşturulacak.
                 </p>
               )}
@@ -981,8 +981,8 @@ Kurallar:
 
             {/* ── Alt Dal (Subcategory) Eşleştirme ── */}
             {Object.keys(subMappings).length > 0 && (
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, padding: '14px 16px' }}>
-                <p style={{ color: C.t2, fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', margin: '0 0 12px' }}>
+              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 6, padding: '14px 16px' }}>
+                <p style={{ color: C.t2, fontSize: 11, fontWeight: 700, textTransform: 'none', letterSpacing: 'normal', margin: '0 0 12px' }}>
                   Alt Dal Eşleştirme
                 </p>
                 {Object.entries(subMappings).map(([raw, mapped]) => {
@@ -990,14 +990,14 @@ Kurallar:
                   const matched = allAvail.find(s => s.slug === mapped)
                   return (
                     <div key={raw} style={{ display: 'grid', gridTemplateColumns: '1fr 20px 1fr', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                      <div style={{ padding: '7px 12px', borderRadius: 7, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', fontSize: 12, color: C.t2, fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <div style={{ padding: '7px 12px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', fontSize: 12, color: C.t2, fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {raw}
                       </div>
                       <span style={{ color: C.t3, fontSize: 12, textAlign: 'center' }}>→</span>
                       <select
                         value={mapped}
                         onChange={e => setSubMappings(m => ({ ...m, [raw]: e.target.value }))}
-                        style={{ ...SELECT_STYLE, fontSize: 12, borderColor: matched ? 'rgba(16,185,129,0.4)' : 'rgba(100,116,139,0.4)', color: matched ? '#34d399' : C.t2 }}
+                        style={{ ...SELECT_STYLE, fontSize: 12, borderColor: matched ? 'rgba(76,143,63,0.4)' : 'rgba(95,120,117,0.4)', color: matched ? '#93C97A' : C.t2 }}
                       >
                         <option value={toSlug(raw)} style={{ background: C.card, color: C.t1 }}>Otomatik: {toSlug(raw)}</option>
                         {allAvail.map(s => (
@@ -1101,7 +1101,7 @@ Kurallar:
               return q.subcategory === bulkAssignSourceSub
             }).length;
             return (
-              <div style={{ marginTop: 8, padding: 12, borderRadius: 8, background: 'rgba(6,182,212,0.1)', border: '1px solid rgba(6,182,212,0.2)' }}>
+              <div style={{ marginTop: 8, padding: 12, borderRadius: 6, background: 'rgba(28,133,120,0.1)', border: '1px solid rgba(28,133,120,0.2)' }}>
                 <p style={{ color: C.cyan, fontSize: 13, margin: 0 }}>
                   <AlertCircle size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />
                   Toplam <strong>{count}</strong> soru güncellenecek.
@@ -1130,7 +1130,7 @@ Kurallar:
         }
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-           <div style={{ padding: 12, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8 }}>
+           <div style={{ padding: 12, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 6 }}>
              <p style={{ margin: 0, fontSize: 13, color: C.t2, lineHeight: 1.5 }}>
                <strong>Soru:</strong> {inlineMoveTarget?.question}
              </p>
@@ -1195,7 +1195,7 @@ Kurallar:
                        const targetSubInfo = inlineMoveSubcats.find(s => s.slug === inlineMoveRol)
                        if(!targetSubInfo) return null
                        return (
-                         <div style={{ marginTop: 8, padding: 12, borderRadius: 8, background: 'rgba(6,182,212,0.1)', border: '1px solid rgba(6,182,212,0.2)' }}>
+                         <div style={{ marginTop: 8, padding: 12, borderRadius: 6, background: 'rgba(28,133,120,0.1)', border: '1px solid rgba(28,133,120,0.2)' }}>
                            <p style={{ color: C.cyan, fontSize: 13, margin: 0 }}>
                              <AlertCircle size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />
                              Soru şu alt dala yerleştirilecek: <strong>{targetSubInfo.name}</strong>
@@ -1238,7 +1238,7 @@ function TableRow({ isLast, children }: { isLast: boolean; children: React.React
 }
 
 function DiffBadge({ diff }: { diff: string }) {
-  const color = DIFF_COLOR[diff] ?? '#94a3b8'
+  const color = DIFF_COLOR[diff] ?? '#93AAA6'
   return (
     <span style={{ display: 'inline-block', padding: '3px 8px', borderRadius: 6, fontSize: 11, fontWeight: 700, color, background: `${color}18` }}>
       {diff}
@@ -1249,7 +1249,7 @@ function DiffBadge({ diff }: { diff: string }) {
 function IconBtn({ onClick, hoverColor, children }: { onClick: () => void; hoverColor: string; children: React.ReactNode }) {
   const [hov, setHov] = useState(false)
   return (
-    <button onClick={onClick} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#64748b', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
+    <button onClick={onClick} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#5F7875', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
       {children}
     </button>

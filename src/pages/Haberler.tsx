@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Newspaper, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import { useAppStore } from '../store/useAppStore'
 import { getHaberler, haberlerCol, updateDocument, getAll, where } from '../lib/firestore'
@@ -50,8 +50,8 @@ export function Haberler() {
 
   const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)'
   const cardBorder = d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)'
-  const textColor = d ? '#f1f5f9' : '#0f172a'
-  const mutedColor = d ? '#64748b' : '#94a3b8'
+  const textColor = d ? '#EDF2F1' : '#102B2A'
+  const mutedColor = d ? '#93AAA6' : '#5F7875'
 
   useEffect(() => {
     checkAndActivateScheduled()
@@ -82,7 +82,7 @@ export function Haberler() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', paddingTop: 80, paddingBottom: 64 }}>
+    <div style={{ minHeight: '100vh', paddingTop: 'clamp(120px, 16vh, 168px)', paddingBottom: 120 }}>
       <Helmet>
         <title>Haberler & Duyurular | Mülakat Soruları</title>
         <meta name="description" content="Yazılım mülakat ipuçları, sektör haberleri, platform güncellemeleri ve başarı hikâyeleri. Kariyerine değer katan içerikler mulakatsorulari.com.tr'de." />
@@ -91,14 +91,11 @@ export function Haberler() {
         <meta property="og:url" content="https://mulakatsorulari.com.tr/haberler" />
         <link rel="canonical" href="https://mulakatsorulari.com.tr/haberler" />
       </Helmet>
-      <div style={{ maxWidth: 672, margin: '0 auto', padding: '0 16px' }}>
+      <div style={{ maxWidth: 820, margin: '0 auto', padding: '0 20px' }}>
         {/* Sayfa başlığı */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 32, textAlign: 'center' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 56, height: 56, borderRadius: 16, background: 'rgba(99,102,241,0.15)', marginBottom: 14 }}>
-            <Newspaper size={26} style={{ color: '#818cf8' }} />
-          </div>
-          <h1 style={{ color: textColor, fontWeight: 800, fontSize: 28, margin: '0 0 8px', letterSpacing: '-0.02em' }}>Haberler & Güncellemeler</h1>
-          <p style={{ color: mutedColor, fontSize: 14, margin: 0 }}>Mülakat dünyasından en güncel içerikler</p>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 32 }}>
+          <h1 className="baslik" style={{ fontSize: 'clamp(42px, 7vw, 104px)' }}>Haberler</h1>
+          <p style={{ color: mutedColor, fontSize: 19, margin: '16px 0 0' }}>Mülakat tüyoları, sektörden gelişmeler ve sitedeki yenilikler.</p>
         </motion.div>
 
         {/* Filtre + sıralama */}
@@ -106,16 +103,7 @@ export function Haberler() {
           {/* Kategori chip'leri */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {KATEGORI_LIST.map(({ key, label }) => (
-              <button
-                key={key}
-                onClick={() => setKategori(key)}
-                style={{
-                  padding: '7px 14px', borderRadius: 20, border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600, transition: 'all 0.15s',
-                  background: kategori === key ? 'linear-gradient(135deg, #6366f1, #8b5cf6)' : (d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'),
-                  color: kategori === key ? '#fff' : (d ? '#94a3b8' : '#475569'),
-                  boxShadow: kategori === key ? '0 2px 8px rgba(99,102,241,0.3)' : 'none',
-                }}
-              >
+              <button key={key} className="secenek" aria-pressed={kategori === key} onClick={() => setKategori(key)}>
                 {label}
               </button>
             ))}
@@ -123,18 +111,9 @@ export function Haberler() {
 
           {/* Sıralama */}
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <span style={{ color: mutedColor, fontSize: 12, fontWeight: 600 }}>Sırala:</span>
+            <span style={{ color: mutedColor, fontSize: 14, fontWeight: 600 }}>Sırala:</span>
             {([['yeni', 'En Yeni'], ['populer', 'En Çok Okunan']] as [Siralama, string][]).map(([key, label]) => (
-              <button
-                key={key}
-                onClick={() => setSiralama(key)}
-                style={{
-                  padding: '5px 12px', borderRadius: 8, border: `1px solid ${siralama === key ? 'rgba(99,102,241,0.4)' : (d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)')}`,
-                  cursor: 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.15s',
-                  background: siralama === key ? 'rgba(99,102,241,0.15)' : 'transparent',
-                  color: siralama === key ? '#818cf8' : mutedColor,
-                }}
-              >
+              <button key={key} aria-pressed={siralama === key} onClick={() => setSiralama(key)} style={{ padding: '8px 4px', background: 'none', border: 0, cursor: 'pointer', fontSize: 16, fontWeight: siralama === key ? 620 : 480, color: siralama === key ? textColor : mutedColor, textDecoration: siralama === key ? 'underline' : 'none', textUnderlineOffset: 5 }}>
                 {label}
               </button>
             ))}
@@ -144,14 +123,13 @@ export function Haberler() {
         {/* Feed */}
         {loading ? (
           <div style={{ textAlign: 'center', padding: '64px 0', color: mutedColor }}>
-            <div style={{ width: 32, height: 32, border: '3px solid rgba(99,102,241,0.2)', borderTopColor: '#6366f1', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 12px' }} />
+            <div style={{ width: 32, height: 32, border: '3px solid rgba(28,133,120,0.2)', borderTopColor: '#1C8578', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 12px' }} />
             <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
             Haberler yükleniyor...
           </div>
         ) : haberler.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '64px 0', background: cardBg, border: cardBorder, borderRadius: 18 }}>
-            <Newspaper size={40} style={{ color: mutedColor, marginBottom: 12 }} />
-            <p style={{ color: mutedColor, fontSize: 15 }}>Bu kategoride henüz haber yok.</p>
+          <div style={{ textAlign: 'center', padding: '64px 0', background: cardBg, border: cardBorder, borderRadius: 10 }}>
+            <p style={{ color: mutedColor, fontSize: 17 }}>Bu kategoride henüz haber yok.</p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -174,10 +152,10 @@ export function Haberler() {
                   disabled={loadingMore}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 7,
-                    padding: '11px 28px', borderRadius: 10, border: `1px solid ${d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+                    padding: '11px 28px', borderRadius: 6, border: `1px solid ${d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                     cursor: loadingMore ? 'wait' : 'pointer',
                     background: d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-                    color: d ? '#94a3b8' : '#475569', fontSize: 13, fontWeight: 600,
+                    color: d ? '#93AAA6' : '#3F5C59', fontSize: 15, fontWeight: 600,
                     transition: 'all 0.15s',
                   }}
                 >
