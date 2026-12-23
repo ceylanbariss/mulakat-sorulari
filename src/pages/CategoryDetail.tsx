@@ -5,7 +5,8 @@ import { Helmet } from 'react-helmet-async'
 import { PageWrapper } from '../components/layout/PageWrapper'
 import { useCategories } from '../hooks/useCategories'
 import { useQuestions } from '../hooks/useQuestions'
-import { dosyaRengi } from '../data/dosyaRenkleri'
+import { kategoriGorseli } from '../data/gorseller'
+import { SayfaBasi } from '../components/gorsel/SayfaBasi'
 import { getAll, subcategoriesCol, where } from '../lib/firestore'
 
 const MODES = [
@@ -129,13 +130,12 @@ export function CategoryDetail() {
           <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         )}
       </Helmet>
-      <header className="kategori-ust" style={{ background: dosyaRengi(category.id) }}>
-        <div className="kap">
-          <nav aria-label="Konum"><Link to="/sorular">Tüm dosyalar</Link></nav>
-          <h1 className="baslik">{category.label} mülakat soruları</h1>
-          {category.description && <p>{category.description}</p>}
-        </div>
-      </header>
+      <SayfaBasi
+        gorsel={kategoriGorseli(category.id, category.label)}
+        baslik={`${category.label} mülakat soruları`}
+        aciklama={category.description}
+        ust={<Link to="/sorular" className="geri-bag">Tüm kategoriler</Link>}
+      />
 
       <div className="kap">
         {subcats.length > 0 && (

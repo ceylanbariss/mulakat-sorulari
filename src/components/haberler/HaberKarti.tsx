@@ -13,10 +13,10 @@ const KATEGORI_LABEL: Record<string, string> = {
 }
 
 const KATEGORI_COLOR: Record<string, { bg: string; color: string }> = {
-  'mulakat-ipucu': { bg: 'rgba(28,133,120,0.15)', color: '#F2BE55' },
-  'sektor-haberi': { bg: 'rgba(76,143,63,0.15)', color: '#93C97A' },
-  'platform-guncelleme': { bg: 'rgba(208,138,14,0.15)', color: '#F5B32E' },
-  'basari-hikayesi': { bg: 'rgba(28,133,120,0.15)', color: '#F2BE55' },
+  'mulakat-ipucu': { bg: 'rgba(59,107,246,0.15)', color: 'var(--vurgu)' },
+  'sektor-haberi': { bg: 'rgba(76,143,63,0.15)', color: 'var(--iyi)' },
+  'platform-guncelleme': { bg: 'rgba(208,138,14,0.15)', color: 'var(--orta)' },
+  'basari-hikayesi': { bg: 'rgba(59,107,246,0.15)', color: 'var(--vurgu)' },
 }
 
 function formatDate(ts: unknown): string {
@@ -51,12 +51,12 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
 
   const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.92)'
   const cardBorder = d ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'
-  const cardBorderHover = d ? 'rgba(28,133,120,0.3)' : 'rgba(28,133,120,0.25)'
-  const textColor = d ? '#EDF2F1' : '#102B2A'
-  const mutedColor = d ? '#93AAA6' : '#5F7875'
-  const subText = d ? '#93AAA6' : '#3F5C59'
+  const cardBorderHover = d ? 'rgba(59,107,246,0.3)' : 'rgba(59,107,246,0.25)'
+  const textColor = d ? '#EDF1F8' : '#0B1226'
+  const mutedColor = d ? '#9AA8C0' : '#5B6880'
+  const subText = d ? '#9AA8C0' : '#46536C'
 
-  const kategoriColor = KATEGORI_COLOR[haber.kategori] ?? { bg: 'rgba(28,133,120,0.15)', color: '#F2BE55' }
+  const kategoriColor = KATEGORI_COLOR[haber.kategori] ?? { bg: 'rgba(59,107,246,0.15)', color: 'var(--vurgu)' }
   const kapakGorsel = haber.medya?.find(m => m.tip === 'gorsel' || m.tip === 'gif')
 
   const postText = haber.tip === 'post' ? stripHtml(haber.icerik) : ''
@@ -80,7 +80,7 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
       style={{
         background: cardBg,
         border: `1px solid ${hovered ? cardBorderHover : cardBorder}`,
-        borderRadius: 10,
+        borderRadius: 16,
         padding: 20,
         cursor: 'pointer',
         transition: 'all 0.2s',
@@ -104,7 +104,7 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
             )}
           </div>
         </div>
-        <span style={{ padding: '3px 10px', borderRadius: 10, fontSize: 13, fontWeight: 700, background: kategoriColor.bg, color: kategoriColor.color, flexShrink: 0 }}>
+        <span style={{ padding: '3px 10px', borderRadius: 16, fontSize: 13, fontWeight: 700, background: kategoriColor.bg, color: kategoriColor.color, flexShrink: 0 }}>
           {KATEGORI_LABEL[haber.kategori] ?? haber.kategori}
         </span>
       </div>
@@ -118,7 +118,7 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
             <img
               src={optimizeCloudinaryUrl(kapakGorsel.url, 400)}
               alt={haber.baslik}
-              style={{ width: '100%', maxHeight: 240, objectFit: 'cover', borderRadius: 8, marginBottom: 12 }}
+              style={{ width: '100%', maxHeight: 240, objectFit: 'cover', borderRadius: 12, marginBottom: 12 }}
               loading="lazy"
             />
           )}
@@ -131,7 +131,7 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
           {isLongPost && (
             <button
               onClick={e => { e.stopPropagation(); setExpanded(v => !v) }}
-              style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', cursor: 'pointer', color: '#1C8578', fontSize: 15, fontWeight: 600, padding: '2px 0', marginBottom: 8 }}
+              style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--vurgu)', fontSize: 15, fontWeight: 600, padding: '2px 0', marginBottom: 8 }}
             >
               {expanded ? <><ChevronUp size={14} /> Daha az göster</> : <><ChevronDown size={14} /> Devamını oku</>}
             </button>
@@ -140,7 +140,7 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
             <img
               src={optimizeCloudinaryUrl(kapakGorsel.url, 400)}
               alt=""
-              style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 8, marginBottom: 8 }}
+              style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 12, marginBottom: 8 }}
               loading="lazy"
             />
           )}
@@ -158,8 +158,8 @@ export function HaberKarti({ haber, yorumSayisi = 0 }: HaberKartiProps) {
         <div style={{ flex: 1 }} />
         <button
           onClick={handleShare}
-          style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 6, border: 'none', cursor: 'pointer', background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)', color: mutedColor, fontSize: 14, transition: 'all 0.15s' }}
-          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#1C8578'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(28,133,120,0.1)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 10, border: 'none', cursor: 'pointer', background: d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)', color: mutedColor, fontSize: 14, transition: 'all 0.15s' }}
+          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#3B6BF6'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(59,107,246,0.1)' }}
           onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = mutedColor; (e.currentTarget as HTMLButtonElement).style.background = d ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)' }}
         >
           <Share2 size={13} /> Paylaş

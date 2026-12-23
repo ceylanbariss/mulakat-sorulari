@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
-import { OdaGirisi } from '../components/home/OdaGirisi'
-import { DosyaYigini } from '../components/home/DosyaYigini'
+import { Giris } from '../components/home/Giris'
+import { Kategoriler } from '../components/home/Kategoriler'
 import { UcMod } from '../components/home/UcMod'
 import { Prova } from '../components/home/Prova'
 import { Hazirlik } from '../components/home/Hazirlik'
@@ -29,8 +29,8 @@ export function Home() {
         <meta property="og:url" content="https://mulakatsorulari.com.tr/" />
         <link rel="canonical" href="https://mulakatsorulari.com.tr/" />
       </Helmet>
-      <OdaGirisi kategoriler={kategoriler} toplam={toplam} />
-      <DosyaYigini kategoriler={kategoriler} />
+      <Giris />
+      <Kategoriler kategoriler={kategoriler} toplam={toplam} />
       <UcMod />
       <Prova />
       <Hazirlik />

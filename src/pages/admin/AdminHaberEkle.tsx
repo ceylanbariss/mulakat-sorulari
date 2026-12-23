@@ -11,14 +11,14 @@ import { serverTimestamp, Timestamp } from 'firebase/firestore'
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
-  bg: '#0A2928', card: '#0A2928',
-  border: 'rgba(255,255,255,0.06)', borderFocus: 'rgba(28,133,120,0.4)',
-  cyan: '#1C8578', t1: '#ffffff', t2: '#93AAA6', t3: '#5F7875',
-  gradient: '#1C8578',
+  bg: '#070C1D', card: '#070C1D',
+  border: 'rgba(255,255,255,0.06)', borderFocus: 'rgba(59,107,246,0.4)',
+  cyan: '#3B6BF6', t1: '#ffffff', t2: '#9AA8C0', t3: '#5B6880',
+  gradient: '#3B6BF6',
 }
 
 const INPUT_STYLE: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 6,
+  width: '100%', padding: '10px 14px', borderRadius: 10,
   background: 'rgba(255,255,255,0.04)', border: `1px solid ${C.border}`,
   color: C.t1, fontSize: 13, outline: 'none', boxSizing: 'border-box',
   transition: 'border-color 0.15s', fontFamily: 'inherit',
@@ -81,7 +81,7 @@ function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: bool
     <label style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer', userSelect: 'none' }}>
       <div
         onClick={() => onChange(!value)}
-        style={{ width: 44, height: 24, borderRadius: 8, position: 'relative', transition: 'background 0.2s', background: value ? C.cyan : 'rgba(255,255,255,0.1)' }}
+        style={{ width: 44, height: 24, borderRadius: 12, position: 'relative', transition: 'background 0.2s', background: value ? C.cyan : 'rgba(255,255,255,0.1)' }}
       >
         <div style={{ position: 'absolute', top: 2, left: value ? 22 : 2, width: 20, height: 20, borderRadius: '50%', background: '#fff', transition: 'left 0.2s', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }} />
       </div>
@@ -200,7 +200,7 @@ export function AdminHaberEkle() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28 }}>
         <button
           onClick={() => navigate('/admin/haberler')}
-          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 6, border: `1px solid ${C.border}`, cursor: 'pointer', background: 'transparent', color: C.t2, fontSize: 13, fontWeight: 600 }}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 10, border: `1px solid ${C.border}`, cursor: 'pointer', background: 'transparent', color: C.t2, fontSize: 13, fontWeight: 600 }}
         >
           <ArrowLeft size={14} /> Geri
         </button>
@@ -216,7 +216,7 @@ export function AdminHaberEkle() {
         {/* Sol: İçerik */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {/* Tip toggle */}
-          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20 }}>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20 }}>
             <label style={LABEL_STYLE}>İçerik Tipi</label>
             <div style={{ display: 'flex', gap: 8 }}>
               {[{ key: 'makale', label: 'Makale', icon: FileText }, { key: 'post', label: 'Kısa Post', icon: AlignLeft }].map(({ key, label, icon: Icon }) => (
@@ -226,10 +226,10 @@ export function AdminHaberEkle() {
                   onClick={() => setForm(f => ({ ...f, tip: key as 'makale' | 'post' }))}
                   style={{
                     flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                    padding: '10px 16px', borderRadius: 6, border: `1px solid ${form.tip === key ? C.borderFocus : C.border}`,
+                    padding: '10px 16px', borderRadius: 10, border: `1px solid ${form.tip === key ? C.borderFocus : C.border}`,
                     cursor: 'pointer', fontWeight: 600, fontSize: 13, transition: 'all 0.15s',
-                    background: form.tip === key ? 'rgba(28,133,120,0.15)' : 'transparent',
-                    color: form.tip === key ? '#F2BE55' : C.t2,
+                    background: form.tip === key ? 'rgba(59,107,246,0.15)' : 'transparent',
+                    color: form.tip === key ? '#8FB0FF' : C.t2,
                   }}
                 >
                   <Icon size={15} /> {label}
@@ -239,7 +239,7 @@ export function AdminHaberEkle() {
           </div>
 
           {/* Başlık + Slug + Özet */}
-          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <FieldWithFocus label="Başlık *">
               {(focused, bind) => (
                 <input
@@ -284,7 +284,7 @@ export function AdminHaberEkle() {
           </div>
 
           {/* İçerik editörü */}
-          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20 }}>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20 }}>
             <label style={LABEL_STYLE}>{form.tip === 'makale' ? 'İçerik (Zengin Metin)' : 'Gönderi İçeriği'}</label>
             <HaberEditor
               value={form.icerik}
@@ -294,7 +294,7 @@ export function AdminHaberEkle() {
           </div>
 
           {/* Medya */}
-          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20 }}>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20 }}>
             <label style={LABEL_STYLE}>Medya</label>
             <MedyaYukleyici
               medya={form.medya}
@@ -307,7 +307,7 @@ export function AdminHaberEkle() {
         {/* Sağ: Ayarlar */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, position: 'sticky', top: 80 }}>
           {/* Kategori */}
-          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20 }}>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20 }}>
             <label style={LABEL_STYLE}>Kategori</label>
             <select
               value={form.kategori}
@@ -315,13 +315,13 @@ export function AdminHaberEkle() {
               style={{ ...INPUT_STYLE, cursor: 'pointer' }}
             >
               {KATEGORI_OPTIONS.map(opt => (
-                <option key={opt.value} value={opt.value} style={{ background: '#0A2928' }}>{opt.label}</option>
+                <option key={opt.value} value={opt.value} style={{ background: '#070C1D' }}>{opt.label}</option>
               ))}
             </select>
           </div>
 
           {/* Durum */}
-          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20 }}>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20 }}>
             <label style={LABEL_STYLE}>Durum</label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {[
@@ -329,7 +329,7 @@ export function AdminHaberEkle() {
                 { key: 'yayinda', label: 'Hemen Yayınla', desc: 'Şu an canlıya alınır' },
                 { key: 'zamanlanmis', label: 'Zamanla', desc: 'İleri tarihe yayınla' },
               ].map(({ key, label, desc }) => (
-                <label key={key} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', padding: '10px 12px', borderRadius: 6, background: form.durum === key ? 'rgba(28,133,120,0.1)' : 'transparent', border: `1px solid ${form.durum === key ? C.borderFocus : C.border}`, transition: 'all 0.15s' }}>
+                <label key={key} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', padding: '10px 12px', borderRadius: 10, background: form.durum === key ? 'rgba(59,107,246,0.1)' : 'transparent', border: `1px solid ${form.durum === key ? C.borderFocus : C.border}`, transition: 'all 0.15s' }}>
                   <input type="radio" value={key} checked={form.durum === key} onChange={() => setForm(f => ({ ...f, durum: key as DurumType }))} style={{ marginTop: 2, accentColor: C.cyan }} />
                   <div>
                     <span style={{ color: C.t1, fontSize: 13, fontWeight: 600, display: 'block' }}>{label}</span>
@@ -355,7 +355,7 @@ export function AdminHaberEkle() {
           </div>
 
           {/* Öne çıkar + meta */}
-          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <Toggle
               value={form.oneCikar}
               onChange={oneCikar => setForm(f => ({ ...f, oneCikar }))}
@@ -379,7 +379,7 @@ export function AdminHaberEkle() {
             disabled={saving}
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              padding: '13px 20px', borderRadius: 6, border: 'none',
+              padding: '13px 20px', borderRadius: 10, border: 'none',
               cursor: saving ? 'wait' : 'pointer',
               background: C.gradient, color: '#fff', fontSize: 14, fontWeight: 700,
               opacity: saving ? 0.7 : 1, transition: 'opacity 0.15s',

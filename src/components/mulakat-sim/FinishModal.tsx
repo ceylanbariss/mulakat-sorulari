@@ -14,7 +14,7 @@ interface Props {
 export function FinishModal({ open, onClose, onSave, d, saving }: Props) {
   const { interviewType, questionCount, messages } = useMulakatStore()
 
-  const cardBg = d ? '#143B39' : '#ffffff'
+  const cardBg = d ? '#121B36' : '#ffffff'
   const cardBorder = d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)'
 
   return (
@@ -38,7 +38,7 @@ export function FinishModal({ open, onClose, onSave, d, saving }: Props) {
             transform: 'translate(-50%, -50%)',
             background: cardBg,
             border: cardBorder,
-            borderRadius: '10px',
+            borderRadius: '16px',
             padding: '40px',
             width: '90vw',
             maxWidth: '440px',
@@ -62,7 +62,7 @@ export function FinishModal({ open, onClose, onSave, d, saving }: Props) {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)',
+                color: d ? 'var(--muted)' : 'var(--muted)',
               }}
             >
               <X size={16} />
@@ -70,19 +70,19 @@ export function FinishModal({ open, onClose, onSave, d, saving }: Props) {
           </Dialog.Close>
 
           <Dialog.Title
-            style={{ fontSize: '22px', fontWeight: 680, color: d ? 'white' : '#102B2A', marginBottom: '8px', letterSpacing: '-0.02em' }}
+            style={{ fontSize: '22px', fontWeight: 680, color: d ? 'white' : '#0B1226', marginBottom: '8px', letterSpacing: '-0.02em' }}
           >
             Mülakat Tamamlandı!
           </Dialog.Title>
-          <p style={{ fontSize: '16px', color: d ? 'rgba(160,184,179,0.92)' : 'rgba(63,92,89,0.92)', lineHeight: 1.65, marginBottom: '28px' }}>
-            <strong style={{ color: d ? 'rgba(220,229,227,0.9)' : '#102B2A' }}>{INTERVIEW_TYPE_LABELS[interviewType ?? '']}</strong> mülakatını
+          <p style={{ fontSize: '16px', color: d ? 'var(--muted)' : 'var(--muted)', lineHeight: 1.65, marginBottom: '28px' }}>
+            <strong style={{ color: d ? 'rgba(226,232,240,0.9)' : '#0B1226' }}>{INTERVIEW_TYPE_LABELS[interviewType ?? '']}</strong> mülakatını
             tamamladınız. {questionCount} soru yanıtladınız.
           </p>
 
           <div
             style={{
               background: d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-              borderRadius: '8px',
+              borderRadius: '12px',
               padding: '16px',
               marginBottom: '28px',
               display: 'flex',
@@ -90,12 +90,12 @@ export function FinishModal({ open, onClose, onSave, d, saving }: Props) {
             }}
           >
             <div style={{ textAlign: 'center' }}>
-              <p style={{ fontSize: '24px', fontWeight: 680, color: '#1C8578' }}>{questionCount}</p>
-              <p style={{ fontSize: '13px', color: d ? 'rgba(95,120,117,0.92)' : 'rgba(95,120,117,0.92)', fontWeight: 500 }}>Soru</p>
+              <p style={{ fontSize: '24px', fontWeight: 680, color: 'var(--vurgu)' }}>{questionCount}</p>
+              <p style={{ fontSize: '13px', color: d ? 'var(--muted)' : 'var(--muted)', fontWeight: 500 }}>Soru</p>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <p style={{ fontSize: '24px', fontWeight: 680, color: '#4C8F3F' }}>{messages.length}</p>
-              <p style={{ fontSize: '13px', color: d ? 'rgba(95,120,117,0.92)' : 'rgba(95,120,117,0.92)', fontWeight: 500 }}>Mesaj</p>
+              <p style={{ fontSize: '24px', fontWeight: 680, color: 'var(--iyi)' }}>{messages.length}</p>
+              <p style={{ fontSize: '13px', color: d ? 'var(--muted)' : 'var(--muted)', fontWeight: 500 }}>Mesaj</p>
             </div>
           </div>
 
@@ -106,7 +106,7 @@ export function FinishModal({ open, onClose, onSave, d, saving }: Props) {
               className="btn-ana"
               style={{
                 padding: '14px',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 fontSize: '17px',
                 fontWeight: 700,
                 border: 'none',
@@ -122,12 +122,12 @@ export function FinishModal({ open, onClose, onSave, d, saving }: Props) {
               disabled={saving}
               style={{
                 padding: '14px',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 fontSize: '16px',
                 fontWeight: 600,
                 border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
                 background: 'transparent',
-                color: d ? 'rgba(160,184,179,0.92)' : 'rgba(63,92,89,0.92)',
+                color: d ? 'var(--muted)' : 'var(--muted)',
                 cursor: saving ? 'not-allowed' : 'pointer',
               }}
             >

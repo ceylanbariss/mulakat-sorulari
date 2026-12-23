@@ -9,9 +9,9 @@ interface Props {
 }
 
 const types: { key: InterviewType; icon: typeof Users; color: string; bg: string }[] = [
-  { key: 'ik', icon: Users, color: '#1C8578', bg: 'rgba(28,133,120,0.12)' },
-  { key: 'teknik', icon: Code2, color: '#1C8578', bg: 'rgba(28,133,120,0.12)' },
-  { key: 'her-ikisi', icon: Layers, color: '#4C8F3F', bg: 'rgba(76,143,63,0.12)' },
+  { key: 'ik', icon: Users, color: 'var(--vurgu)', bg: 'rgba(59,107,246,0.12)' },
+  { key: 'teknik', icon: Code2, color: 'var(--vurgu)', bg: 'rgba(59,107,246,0.12)' },
+  { key: 'her-ikisi', icon: Layers, color: 'var(--iyi)', bg: 'rgba(76,143,63,0.12)' },
 ]
 
 const LANGUAGES: { key: InterviewLanguage; flag: string; label: string; sub: string }[] = [
@@ -30,14 +30,14 @@ export function Step2TypeSelect({ d, onStart }: Props) {
 
       {/* ── Dil Seçimi ── */}
       <div style={{ marginBottom: '28px' }}>
-        <p style={{ fontSize: '15px', fontWeight: 700, color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)', textTransform: 'none', letterSpacing: 'normal', marginBottom: '12px' }}>
+        <p style={{ fontSize: '15px', fontWeight: 700, color: d ? 'var(--muted)' : 'var(--muted)', textTransform: 'none', letterSpacing: 'normal', marginBottom: '12px' }}>
           Mülakat Dili
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px' }}>
           {LANGUAGES.map(({ key, flag, label, sub }, i) => {
             const selected = interviewLanguage === key
-            const color = key === 'en' ? '#1C8578' : '#1C8578'
-            const bg = key === 'en' ? 'rgba(28,133,120,0.12)' : 'rgba(28,133,120,0.12)'
+            const color = key === 'en' ? '#3B6BF6' : '#3B6BF6'
+            const bg = key === 'en' ? 'rgba(59,107,246,0.12)' : 'rgba(59,107,246,0.12)'
             return (
               <motion.button
                 key={key}
@@ -47,13 +47,13 @@ export function Step2TypeSelect({ d, onStart }: Props) {
                 onClick={() => setInterviewLanguage(key)}
                 style={{
                   padding: '16px 18px',
-                  borderRadius: '10px',
+                  borderRadius: '16px',
                   border: selected ? `2px solid ${color}` : cardBorder,
                   background: selected ? bg : d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)',
                   cursor: 'pointer',
                   textAlign: 'left',
                   transition: 'all 0.2s',
-                  boxShadow: selected ? `0 0 0 4px ${color}20` : '0 2px 12px rgba(0,0,0,0.05)',
+                  boxShadow: selected ? `0 0 0 4px color-mix(in srgb, ${color} 13%, transparent)` : '0 2px 12px rgba(0,0,0,0.05)',
                   transform: selected ? 'scale(1.02)' : 'scale(1)',
                   display: 'flex',
                   alignItems: 'center',
@@ -62,11 +62,11 @@ export function Step2TypeSelect({ d, onStart }: Props) {
               >
                 <span style={{ fontSize: '28px', lineHeight: 1 }}>{flag}</span>
                 <div>
-                  <div style={{ fontSize: '17px', fontWeight: 700, color: selected ? color : d ? 'white' : '#102B2A' }}>
+                  <div style={{ fontSize: '17px', fontWeight: 700, color: selected ? color : d ? 'white' : '#0B1226' }}>
                     {label}
                     {selected && <span style={{ marginLeft: '6px', fontSize: '14px' }}>✓</span>}
                   </div>
-                  <div style={{ fontSize: '14px', color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)', marginTop: '2px', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: '14px', color: d ? 'var(--muted)' : 'var(--muted)', marginTop: '2px', lineHeight: 1.4 }}>
                     {sub}
                   </div>
                 </div>
@@ -78,7 +78,7 @@ export function Step2TypeSelect({ d, onStart }: Props) {
 
       {/* ── Mülakat Türü ── */}
       <div style={{ marginBottom: '28px' }}>
-        <p style={{ fontSize: '15px', fontWeight: 700, color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)', textTransform: 'none', letterSpacing: 'normal', marginBottom: '12px' }}>
+        <p style={{ fontSize: '15px', fontWeight: 700, color: d ? 'var(--muted)' : 'var(--muted)', textTransform: 'none', letterSpacing: 'normal', marginBottom: '12px' }}>
           Mülakat Türü
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
@@ -93,23 +93,23 @@ export function Step2TypeSelect({ d, onStart }: Props) {
                 onClick={() => setInterviewType(key)}
                 style={{
                   padding: '22px 18px',
-                  borderRadius: '10px',
+                  borderRadius: '16px',
                   border: selected ? `2px solid ${color}` : cardBorder,
                   background: selected ? bg : d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)',
                   cursor: 'pointer',
                   textAlign: 'center',
                   transition: 'all 0.2s',
-                  boxShadow: selected ? `0 0 0 4px ${color}20` : '0 4px 24px rgba(0,0,0,0.06)',
+                  boxShadow: selected ? `0 0 0 4px color-mix(in srgb, ${color} 13%, transparent)` : '0 4px 24px rgba(0,0,0,0.06)',
                   transform: selected ? 'scale(1.03)' : 'scale(1)',
                 }}
               >
-                <div style={{ width: '48px', height: '48px', borderRadius: '8px', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
                   <Icon size={22} style={{ color }} />
                 </div>
-                <h3 style={{ fontSize: '17px', fontWeight: 700, color: d ? 'white' : '#102B2A', marginBottom: '6px' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: 700, color: d ? 'white' : '#0B1226', marginBottom: '6px' }}>
                   {INTERVIEW_TYPE_LABELS[key]}
                 </h3>
-                <p style={{ fontSize: '14px', color: d ? 'rgba(160,184,179,0.92)' : 'rgba(63,92,89,0.92)', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '14px', color: d ? 'var(--muted)' : 'var(--muted)', lineHeight: 1.55 }}>
                   {INTERVIEW_TYPE_DESCRIPTIONS[key]}
                 </p>
                 {selected && (
@@ -128,10 +128,10 @@ export function Step2TypeSelect({ d, onStart }: Props) {
           onClick={() => useMulakatStore.getState().goToStep(1)}
           style={{
             padding: '14px 24px',
-            borderRadius: '8px',
+            borderRadius: '12px',
             border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
             background: 'transparent',
-            color: d ? 'rgba(160,184,179,0.92)' : 'rgba(63,92,89,0.92)',
+            color: d ? 'var(--muted)' : 'var(--muted)',
             fontSize: '17px',
             fontWeight: 600,
             cursor: 'pointer',
@@ -145,13 +145,13 @@ export function Step2TypeSelect({ d, onStart }: Props) {
           className={canStart ? 'btn-ana' : ''}
           style={{
             padding: '14px 32px',
-            borderRadius: '8px',
+            borderRadius: '12px',
             fontSize: '17px',
             fontWeight: 700,
             border: 'none',
             cursor: canStart ? 'pointer' : 'not-allowed',
             background: canStart ? undefined : d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
-            color: canStart ? undefined : d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)',
+            color: canStart ? undefined : d ? 'var(--muted)' : 'var(--muted)',
             boxShadow: canStart ? 'none' : 'none',
           }}
         >

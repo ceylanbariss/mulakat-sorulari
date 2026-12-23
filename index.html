@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,7 @@
     <meta name="twitter:description" content="Flash Card, Quiz ve Yazılı Cevap modlarıyla yazılım mülakat sorularını çalış." />
     <meta name="twitter:image" content="https://mulakatsorulari.com.tr/logo.png" />
 
-    <meta name="theme-color" content="#0B3534" />
+    <meta name="theme-color" content="#050816" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/logo.png" />
@@ -48,6 +48,8 @@
       }
     }
     </script>
+    <!-- Açık temayı seçmiş ziyaretçide ilk karede renk atlamasın -->
+    <script>try{if(JSON.parse(localStorage.getItem('app-store')).state.theme==='light')document.documentElement.classList.remove('dark')}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

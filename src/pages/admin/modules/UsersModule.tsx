@@ -17,15 +17,15 @@ type UserDoc = UserProfile & { _id: string }
 
 // ─── Shared design tokens ──────────────────────────────────────────────────────
 const C = {
-  bg: '#0A2928', card: '#0A2928', sidebar: '#0A2928',
+  bg: '#070C1D', card: '#070C1D', sidebar: '#070C1D',
   border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(76,143,63,0.3)',
   cyan: '#4C8F3F', purple: '#93C97A', // Emerald theme for Users
-  t1: '#ffffff', t2: '#93AAA6', t3: '#5F7875',
+  t1: '#ffffff', t2: '#9AA8C0', t3: '#5B6880',
   gradient: '#4C8F3F',
 }
 
 const INPUT_STYLE: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 6,
+  width: '100%', padding: '10px 14px', borderRadius: 10,
   background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
   color: C.t1, fontSize: 13, outline: 'none', boxSizing: 'border-box',
   transition: 'border-color 0.15s',
@@ -111,7 +111,7 @@ export function UsersModule() {
       </div>
 
       {/* Table */}
-      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, overflow: 'hidden' }}>
+      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden' }}>
         {filtered.length === 0 ? (
           <div style={{ padding: '64px 0', textAlign: 'center', color: C.t3, fontSize: 14 }}>
             {users.length === 0
@@ -155,7 +155,7 @@ export function UsersModule() {
                     </td>
                     <td style={{ padding: '12px 16px' }}>
                       {admin && (
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 6, background: 'rgba(28,133,120,0.1)', color: '#38bdf8', fontSize: 10, fontWeight: 700, letterSpacing: 'normal' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 10, background: 'rgba(59,107,246,0.1)', color: '#38bdf8', fontSize: 10, fontWeight: 700, letterSpacing: 'normal' }}>
                           <ShieldCheck size={12} /> ADMIN
                         </div>
                       )}

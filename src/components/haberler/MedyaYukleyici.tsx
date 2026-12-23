@@ -5,14 +5,14 @@ import { optimizeCloudinaryUrl } from '../../lib/cloudinary'
 import type { HaberMedya } from '../../lib/firestore'
 
 const C = {
-  bg: '#0A2928',
-  card: '#0A2928',
+  bg: '#070C1D',
+  card: '#070C1D',
   border: 'rgba(255,255,255,0.06)',
-  borderHover: 'rgba(28,133,120,0.3)',
+  borderHover: 'rgba(59,107,246,0.3)',
   t1: '#ffffff',
-  t2: '#93AAA6',
-  t3: '#5F7875',
-  cyan: '#1C8578',
+  t2: '#9AA8C0',
+  t3: '#5B6880',
+  cyan: '#3B6BF6',
 }
 
 interface MedyaYukleyiciProps {
@@ -25,7 +25,7 @@ function UploadProgress({ progress }: { progress: number }) {
   return (
     <div style={{ marginTop: 8 }}>
       <div style={{ height: 4, background: 'rgba(255,255,255,0.1)', borderRadius: 2, overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${progress}%`, background: '#1C8578', borderRadius: 2, transition: 'width 0.3s' }} />
+        <div style={{ height: '100%', width: `${progress}%`, background: '#3B6BF6', borderRadius: 2, transition: 'width 0.3s' }} />
       </div>
       <span style={{ color: C.t3, fontSize: 13, marginTop: 4, display: 'block' }}>{Math.round(progress)}% yüklendi</span>
     </div>
@@ -152,9 +152,9 @@ export function MedyaYukleyici({ medya, onChange, haberId }: MedyaYukleyiciProps
             onClick={() => setActiveTab(key as typeof activeTab)}
             style={{
               display: 'flex', alignItems: 'center', gap: 6,
-              padding: '6px 12px', borderRadius: 6, border: 'none', cursor: 'pointer',
-              background: activeTab === key ? 'rgba(28,133,120,0.2)' : 'transparent',
-              color: activeTab === key ? '#F2BE55' : C.t3,
+              padding: '6px 12px', borderRadius: 10, border: 'none', cursor: 'pointer',
+              background: activeTab === key ? 'rgba(59,107,246,0.2)' : 'transparent',
+              color: activeTab === key ? 'var(--vurgu)' : C.t3,
               fontSize: 14, fontWeight: 600, transition: 'all 0.15s',
             }}
           >
@@ -172,10 +172,10 @@ export function MedyaYukleyici({ medya, onChange, haberId }: MedyaYukleyiciProps
           onClick={() => fileInputRef.current?.click()}
           style={{
             border: `2px dashed ${dragOver ? C.borderHover : C.border}`,
-            borderRadius: 6, padding: '28px 16px',
+            borderRadius: 10, padding: '28px 16px',
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
             cursor: 'pointer', transition: 'all 0.2s',
-            background: dragOver ? 'rgba(28,133,120,0.06)' : 'transparent',
+            background: dragOver ? 'rgba(59,107,246,0.06)' : 'transparent',
           }}
         >
           <Upload size={22} style={{ color: C.t3 }} />
@@ -193,20 +193,20 @@ export function MedyaYukleyici({ medya, onChange, haberId }: MedyaYukleyiciProps
             onChange={e => setVideoUrl(e.target.value)}
             placeholder="YouTube veya Vimeo URL'si"
             style={{
-              flex: 1, padding: '10px 14px', borderRadius: 6,
+              flex: 1, padding: '10px 14px', borderRadius: 10,
               background: 'rgba(255,255,255,0.04)', border: `1px solid ${C.border}`,
               color: C.t1, fontSize: 15, outline: 'none',
             }}
             onKeyDown={e => e.key === 'Enter' && addVideoLink()}
-            onFocus={e => (e.currentTarget.style.borderColor = 'rgba(28,133,120,0.4)')}
+            onFocus={e => (e.currentTarget.style.borderColor = 'rgba(59,107,246,0.4)')}
             onBlur={e => (e.currentTarget.style.borderColor = C.border)}
           />
           <button
             type="button"
             onClick={addVideoLink}
             style={{
-              padding: '10px 16px', borderRadius: 6, border: 'none', cursor: 'pointer',
-              background: 'rgba(28,133,120,0.2)', color: '#F2BE55', fontSize: 15, fontWeight: 600,
+              padding: '10px 16px', borderRadius: 10, border: 'none', cursor: 'pointer',
+              background: 'rgba(59,107,246,0.2)', color: 'var(--vurgu)', fontSize: 15, fontWeight: 600,
             }}
           >
             Ekle
@@ -219,7 +219,7 @@ export function MedyaYukleyici({ medya, onChange, haberId }: MedyaYukleyiciProps
         <div
           onClick={() => videoFileRef.current?.click()}
           style={{
-            border: `2px dashed ${C.border}`, borderRadius: 6, padding: '28px 16px',
+            border: `2px dashed ${C.border}`, borderRadius: 10, padding: '28px 16px',
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
             cursor: 'pointer',
           }}
@@ -251,7 +251,7 @@ export function MedyaYukleyici({ medya, onChange, haberId }: MedyaYukleyiciProps
               onDragEnd={handleDragEnd}
               style={{
                 display: 'flex', alignItems: 'center', gap: 10,
-                padding: '10px 12px', borderRadius: 6,
+                padding: '10px 12px', borderRadius: 10,
                 background: C.card, border: `1px solid ${C.border}`,
                 cursor: 'grab', opacity: dragIndex === idx ? 0.5 : 1,
                 transition: 'opacity 0.15s',
@@ -261,20 +261,20 @@ export function MedyaYukleyici({ medya, onChange, haberId }: MedyaYukleyiciProps
               {(item.tip === 'gorsel' || item.tip === 'gif') ? (
                 <img src={optimizeCloudinaryUrl(item.url, 400)} alt="" style={{ width: 48, height: 36, objectFit: 'cover', borderRadius: 4, flexShrink: 0 }} />
               ) : item.tip === 'video-link' ? (
-                <div style={{ width: 48, height: 36, background: 'rgba(28,133,120,0.15)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Video size={16} style={{ color: '#F2BE55' }} />
+                <div style={{ width: 48, height: 36, background: 'rgba(59,107,246,0.15)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Video size={16} style={{ color: 'var(--vurgu)' }} />
                 </div>
               ) : (
                 <div style={{ width: 48, height: 36, background: 'rgba(76,143,63,0.15)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Video size={16} style={{ color: '#93C97A' }} />
+                  <Video size={16} style={{ color: 'var(--iyi)' }} />
                 </div>
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <span style={{ color: C.t2, fontSize: 14, fontWeight: 600, textTransform: 'none' }}>{item.tip}</span>
                 <p style={{ color: C.t3, fontSize: 13, margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.url}</p>
               </div>
-              <button type="button" onClick={() => removeMedya(idx)} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'transparent', color: C.t3, display: 'flex', alignItems: 'center', transition: 'color 0.15s' }}
-                onMouseEnter={e => (e.currentTarget.style.color = '#C8452F')}
+              <button type="button" onClick={() => removeMedya(idx)} style={{ padding: 6, borderRadius: 10, border: 'none', cursor: 'pointer', background: 'transparent', color: C.t3, display: 'flex', alignItems: 'center', transition: 'color 0.15s' }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--kotu)')}
                 onMouseLeave={e => (e.currentTarget.style.color = C.t3)}
               >
                 <Trash2 size={14} />

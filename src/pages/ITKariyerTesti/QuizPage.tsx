@@ -147,7 +147,7 @@ export default function QuizPage() {
   }
 
   const navBtnBase: React.CSSProperties = {
-    border: 'none', borderRadius: '8px',
+    border: 'none', borderRadius: '12px',
     padding: '12px 24px', fontSize: '17px', fontWeight: 700,
     cursor: 'pointer', transition: 'opacity 0.2s, transform 0.2s',
   }
@@ -165,25 +165,25 @@ export default function QuizPage() {
               style={{
                 marginBottom: '1.25rem',
                 padding: '14px 18px',
-                borderRadius: '8px',
-                background: d ? 'rgba(28,133,120,0.15)' : 'rgba(28,133,120,0.08)',
-                border: '1.5px solid rgba(28,133,120,0.3)',
+                borderRadius: '12px',
+                background: d ? 'rgba(59,107,246,0.15)' : 'rgba(59,107,246,0.08)',
+                border: '1.5px solid rgba(59,107,246,0.3)',
                 display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap',
               }}
             >
-              <span style={{ flex: 1, fontSize: '16px', color: d ? '#F2BE55' : '#1C8578', fontWeight: 600 }}>
+              <span style={{ flex: 1, fontSize: '16px', color: d ? 'var(--vurgu)' : 'var(--vurgu)', fontWeight: 600 }}>
                 Kaldığın yerden devam etmek ister misin?
               </span>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   onClick={handleResume}
-                  style={{ padding: '7px 16px', borderRadius: '6px', fontSize: '15px', fontWeight: 700, background: '#1C8578', color: 'white', border: 'none', cursor: 'pointer' }}
+                  style={{ padding: '7px 16px', borderRadius: '10px', fontSize: '15px', fontWeight: 700, background: '#3B6BF6', color: 'white', border: 'none', cursor: 'pointer' }}
                 >
                   Devam Et
                 </button>
                 <button
                   onClick={handleRestart}
-                  style={{ padding: '7px 14px', borderRadius: '6px', fontSize: '15px', fontWeight: 600, background: 'transparent', border: '1px solid rgba(28,133,120,0.35)', color: d ? '#93AAA6' : '#5F7875', cursor: 'pointer' }}
+                  style={{ padding: '7px 14px', borderRadius: '10px', fontSize: '15px', fontWeight: 600, background: 'transparent', border: '1px solid rgba(59,107,246,0.35)', color: d ? '#9AA8C0' : '#5B6880', cursor: 'pointer' }}
                 >
                   Başa Dön
                 </button>
@@ -194,19 +194,19 @@ export default function QuizPage() {
           {/* Progress */}
           <div style={{ marginBottom: '1.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span style={{ fontSize: '15px', color: d ? '#93AAA6' : '#3F5C59', fontWeight: 600 }}>
+              <span style={{ fontSize: '15px', color: d ? '#9AA8C0' : '#46536C', fontWeight: 600 }}>
                 Soru {currentIndex + 1} / {SORULAR.length}
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <span style={{ fontSize: '15px', color: d ? '#93AAA6' : '#3F5C59' }}>
+                <span style={{ fontSize: '15px', color: d ? '#9AA8C0' : '#46536C' }}>
                   %{Math.round(progress)} tamamlandı
                 </span>
                 <button
                   onClick={handleExit}
                   style={{
-                    padding: '5px 11px', borderRadius: '6px', fontSize: '15px', fontWeight: 600,
+                    padding: '5px 11px', borderRadius: '10px', fontSize: '15px', fontWeight: 600,
                     border: '1.5px solid #C8452F', background: 'transparent', cursor: 'pointer',
-                    color: '#C8452F', display: 'flex', alignItems: 'center', gap: '5px',
+                    color: d ? '#F08A74' : '#B23A27', display: 'flex', alignItems: 'center', gap: '5px',
                     transition: 'background 0.15s',
                   }}
                   onMouseEnter={e => { e.currentTarget.style.background = 'rgba(200,69,47,0.08)' }}
@@ -235,22 +235,22 @@ export default function QuizPage() {
               <div style={{ display: 'flex', gap: '14px', marginBottom: '0.5rem', alignItems: 'flex-start' }}>
                 <div style={{
                   width: '32px', height: '32px', borderRadius: '50%', flexShrink: 0,
-                  background: d ? 'rgba(28,133,120,0.18)' : 'rgba(28,133,120,0.1)',
+                  background: d ? 'rgba(59,107,246,0.18)' : 'rgba(59,107,246,0.1)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '16px', fontWeight: 700, color: d ? '#F2BE55' : '#1C8578',
+                  fontSize: '16px', fontWeight: 700, color: d ? 'var(--vurgu)' : 'var(--vurgu)',
                   marginTop: '1px',
                 }}>
                   {currentIndex + 1}
                 </div>
                 <h2 style={{
                   fontSize: 'clamp(1rem, 2.4vw, 1.15rem)', fontWeight: 700,
-                  color: d ? '#EDF2F1' : '#102B2A', lineHeight: 1.45, margin: 0,
+                  color: d ? '#EDF1F8' : '#0B1226', lineHeight: 1.45, margin: 0,
                 }}>
                   {soru.soru}
                 </h2>
               </div>
 
-              <p style={{ fontSize: '15px', color: d ? '#93AAA6' : '#5F7875', marginBottom: '1.4rem', paddingLeft: '46px' }}>
+              <p style={{ fontSize: '15px', color: d ? '#9AA8C0' : '#5B6880', marginBottom: '1.4rem', paddingLeft: '46px' }}>
                 Lütfen sana en uygun olanı seç.
               </p>
 
@@ -280,7 +280,7 @@ export default function QuizPage() {
               </motion.div>
 
               {currentAnswer === null && (
-                <p style={{ fontSize: '14px', color: d ? '#93AAA6' : '#5F7875', marginTop: '14px' }}>
+                <p style={{ fontSize: '14px', color: d ? '#9AA8C0' : '#5B6880', marginTop: '14px' }}>
                   Devam etmek için bir seçenek seçmelisin.
                 </p>
               )}
@@ -296,7 +296,7 @@ export default function QuizPage() {
                 ...navBtnBase,
                 background: d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
                 border: d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.1)',
-                color: currentIndex === 0 ? (d ? '#24504D' : '#5F7875') : (d ? '#93AAA6' : '#3F5C59'),
+                color: currentIndex === 0 ? (d ? '#26324F' : '#5B6880') : (d ? '#9AA8C0' : '#46536C'),
                 cursor: currentIndex === 0 ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', gap: '5px',
                 padding: '10px 20px', fontSize: '16px',

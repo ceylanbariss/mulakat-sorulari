@@ -18,8 +18,8 @@ const CARD_VAR = {
 }
 
 const STAT_CARDS = [
-  { label: 'Toplam Soru', key: 'questions' as const, icon: BookOpen, color: '#1C8578', path: '/admin/sorular' },
-  { label: 'Kategori', key: 'categories' as const, icon: Tag, color: '#1C8578', path: '/admin/kategoriler' },
+  { label: 'Toplam Soru', key: 'questions' as const, icon: BookOpen, color: '#3B6BF6', path: '/admin/sorular' },
+  { label: 'Kategori', key: 'categories' as const, icon: Tag, color: '#3B6BF6', path: '/admin/kategoriler' },
   { label: 'Duyuru', key: 'announcements' as const, icon: Megaphone, color: '#D08A0E', path: '/admin/duyurular' },
   { label: 'Kullanıcı', key: 'users' as const, icon: Users, color: '#4C8F3F', path: '/admin/kullanicilar' },
 ]
@@ -70,7 +70,7 @@ export function AdminDashboard() {
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
         <h1 style={{ color: '#fff', fontWeight: 700, fontSize: 24, margin: 0 }}>Genel Bakış</h1>
-        <p style={{ color: '#5F7875', fontSize: 14, marginTop: 6, margin: '6px 0 0' }}>Sitenin genel durumunu buradan takip edebilirsin.</p>
+        <p style={{ color: '#5B6880', fontSize: 14, marginTop: 6, margin: '6px 0 0' }}>Sitenin genel durumunu buradan takip edebilirsin.</p>
       </div>
 
       {/* Stat cards */}
@@ -89,15 +89,15 @@ export function AdminDashboard() {
       {/* Seed */}
       <motion.div
         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-        style={{ background: '#0A2928', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: 8, padding: 24 }}
+        style={{ background: '#070C1D', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: 12, padding: 24 }}
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
-          <div style={{ width: 40, height: 40, borderRadius: 6, background: 'rgba(255,255,255,0.04)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <Database size={18} style={{ color: '#5F7875' }} />
+          <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.04)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <Database size={18} style={{ color: '#5B6880' }} />
           </div>
           <div style={{ flex: 1 }}>
-            <h3 style={{ color: '#DCE5E3', fontWeight: 700, fontSize: 14, margin: '0 0 6px' }}>Veritabanını Başlat</h3>
-            <p style={{ color: '#5F7875', fontSize: 13, margin: '0 0 16px', lineHeight: 1.6 }}>
+            <h3 style={{ color: '#DEE5F1', fontWeight: 700, fontSize: 14, margin: '0 0 6px' }}>Veritabanını Başlat</h3>
+            <p style={{ color: '#5B6880', fontSize: 13, margin: '0 0 16px', lineHeight: 1.6 }}>
               Mevcut TypeScript dosyalarındaki soruları ve kategorileri Firestore'a taşır. Tek seferlik çalıştır.
             </p>
             {seedDone && (
@@ -108,7 +108,7 @@ export function AdminDashboard() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <button
                 onClick={handleSeed} disabled={seeding}
-                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: seeding ? 'not-allowed' : 'pointer', background: '#1C8578', color: '#fff', fontSize: 13, fontWeight: 600, opacity: seeding ? 0.6 : 1, transition: 'opacity 0.15s' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px', borderRadius: 10, border: 'none', cursor: seeding ? 'not-allowed' : 'pointer', background: '#3B6BF6', color: '#fff', fontSize: 13, fontWeight: 600, opacity: seeding ? 0.6 : 1, transition: 'opacity 0.15s' }}
               >
                 {seeding
                   ? <><Spinner /> Yükleniyor...</>
@@ -133,9 +133,9 @@ function StatCard({ label, value, Icon, color, path }: { label: string; value: n
       to={path}
       style={{
         display: 'flex', flexDirection: 'column', gap: 16, padding: 20,
-        background: '#0A2928',
+        background: '#070C1D',
         border: hovered ? `1px solid ${color}40` : '1px solid rgba(255,255,255,0.06)',
-        borderRadius: 8, textDecoration: 'none',
+        borderRadius: 12, textDecoration: 'none',
         transform: hovered ? 'translateY(-2px)' : 'none',
         boxShadow: hovered ? `0 8px 24px ${color}14` : 'none',
         transition: 'all 0.15s ease',
@@ -145,14 +145,14 @@ function StatCard({ label, value, Icon, color, path }: { label: string; value: n
     >
       <div style={{ height: 2, background: color, borderRadius: 1 }} />
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-        <div style={{ width: 40, height: 40, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${color}18` }}>
+        <div style={{ width: 40, height: 40, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${color}18` }}>
           <Icon size={18} style={{ color }} />
         </div>
-        <ArrowUpRight size={14} style={{ color: hovered ? color : '#24504D', transition: 'color 0.15s', marginTop: 2 }} />
+        <ArrowUpRight size={14} style={{ color: hovered ? color : '#26324F', transition: 'color 0.15s', marginTop: 2 }} />
       </div>
       <div>
         <p style={{ color: '#fff', fontSize: 28, fontWeight: 680, lineHeight: 1, margin: 0 }}>{value}</p>
-        <p style={{ color: '#5F7875', fontSize: 11, fontWeight: 600, textTransform: 'none', letterSpacing: 'normal', marginTop: 4 }}>{label}</p>
+        <p style={{ color: '#5B6880', fontSize: 11, fontWeight: 600, textTransform: 'none', letterSpacing: 'normal', marginTop: 4 }}>{label}</p>
       </div>
     </Link>
   )

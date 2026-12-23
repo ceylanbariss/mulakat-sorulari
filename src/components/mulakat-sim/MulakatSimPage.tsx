@@ -9,9 +9,7 @@ import { Step1Upload } from './Step1Upload'
 import { Step2TypeSelect } from './Step2TypeSelect'
 import { Step3Chat } from './Step3Chat'
 import { HistoryPanel } from './HistoryPanel'
-import { OdaTuvali } from '../oda/OdaTuvali'
 
-const ODA = { soru: 'Bize biraz kendinden bahseder misin?', cevap: '', dosyalar: [] }
 
 export function MulakatSimPage() {
   const theme = useAppStore((s) => s.theme)
@@ -53,7 +51,7 @@ export function MulakatSimPage() {
   if (authLoading) {
     return (
       <div style={{ minHeight: '100vh', paddingTop: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: '3px solid rgba(28,133,120,0.2)', borderTopColor: '#1C8578', animation: 'spin 0.8s linear infinite' }} />
+        <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: '3px solid rgba(59,107,246,0.2)', borderTopColor: '#3B6BF6', animation: 'spin 0.8s linear infinite' }} />
       </div>
     )
   }
@@ -63,7 +61,7 @@ export function MulakatSimPage() {
     return (
       <div className="kap sayfa">
         <div className="iki-yan">
-          <div className="iki-yan__oda"><OdaTuvali icerik={ODA} ilerleme={0.4} className="oda__tuval" /></div>
+          <div className="iki-yan__oda"><img src="/gorsel/oturma-dik.webp" alt="" loading="lazy" className="alta" /></div>
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -105,7 +103,7 @@ export function MulakatSimPage() {
 
         {/* ── Tek büyük kart: viewport yüksekliğine kilitli ── */}
         <div
-          className="flex flex-col lg:flex-row items-stretch"
+          className="flex flex-col lg:flex-row items-stretch lg:gap-8"
           style={{
             ...(step === 3
               ? { height: 'calc(100vh - 120px)' }
@@ -113,7 +111,7 @@ export function MulakatSimPage() {
             position: 'relative',
           }}>
           {/* ── Sol: form içeriği ── */}
-          <div className="w-full lg:w-3/5" style={{ minWidth: 0, minHeight: 0, padding: step === 3 ? '12px 0' : '16px 0', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', justifyContent: step === 3 ? 'flex-start' : 'center', overflow: step === 3 ? 'hidden' : 'visible' }}>
+          <div className="w-full flex-1 lg:flex-none lg:w-3/5" style={{ minWidth: 0, minHeight: 0, padding: step === 3 ? '12px 0' : '16px 0', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', justifyContent: step === 3 ? 'flex-start' : 'center', overflow: step === 3 ? 'hidden' : 'visible' }}>
             {/* Başlık — step 3'te gizli */}
             {step !== 3 && (
               <motion.div
@@ -145,7 +143,7 @@ export function MulakatSimPage() {
               style={{ marginTop: step === 3 ? 0 : '6px', ...(step === 3 ? { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}) }}
             >
               {step !== 3 && (
-                <h2 style={{ fontSize: '16px', fontWeight: 680, color: d ? 'white' : '#102B2A', marginBottom: '16px', letterSpacing: '-0.01em' }}>
+                <h2 style={{ fontSize: '16px', fontWeight: 680, color: d ? 'white' : '#0B1226', marginBottom: '16px', letterSpacing: '-0.01em' }}>
                   {stepTitles[step - 1]}
                 </h2>
               )}
@@ -163,8 +161,8 @@ export function MulakatSimPage() {
           </div>
 
           {/* ── Sağ: mülakat odası, soru sorulan an ── */}
-          <div className="hidden lg:block lg:w-2/5" style={{ flexShrink: 0, position: 'relative', borderRadius: 10, overflow: 'hidden', background: 'var(--petrol)' }}>
-            <OdaTuvali icerik={ODA} ilerleme={0.4} className="oda__tuval" />
+          <div className="hidden lg:block lg:flex-1" style={{ minWidth: 0, position: 'relative', borderRadius: 16, overflow: 'hidden', background: 'var(--petrol)' }}>
+            <img src="/gorsel/oturma-dik.webp" alt="" loading="lazy" className="dolu alta" />
           </div>
 
         </div>

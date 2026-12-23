@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { SayfaBasi } from '../../components/gorsel/SayfaBasi'
 import { X, Compass } from 'lucide-react'
 import { IKON_MAP } from './ikon-map'
 import { IT_ALANLARI, type ITAlani } from './it-kariyer-data'
@@ -9,6 +10,7 @@ import './it-kariyer-testi.css'
 function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => void; onStart: () => void }) {
   const theme = useAppStore(s => s.theme)
   const d = theme === 'dark'
+  const RENK = d ? 'var(--vurgu)' : '#2F58D6'
   const IconComp = IKON_MAP[alan.ikon]
 
   return (
@@ -24,7 +26,7 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
     >
       <div
         className="kt-card"
-        style={{ width: '100%', maxWidth: '800px', maxHeight: '90vh', overflowY: 'auto', padding: '2rem', borderRadius: '10px', position: 'relative' }}
+        style={{ width: '100%', maxWidth: '800px', maxHeight: '90vh', overflowY: 'auto', padding: '2rem', borderRadius: '16px', position: 'relative' }}
       >
         {/* Close */}
         <button
@@ -35,7 +37,7 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
             border: d ? '1px solid rgba(255,255,255,0.15)' : '1px solid rgba(0,0,0,0.1)',
             background: d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)',
             cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: d ? '#93AAA6' : '#5F7875',
+            color: d ? '#9AA8C0' : '#5B6880',
           }}
         >
           <X size={16} />
@@ -47,26 +49,26 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '1rem' }}>
               <div style={{
-                width: '52px', height: '52px', borderRadius: '8px',
-                background: `${alan.renk}20`, flexShrink: 0,
+                width: '52px', height: '52px', borderRadius: '12px',
+                background: `color-mix(in srgb, ${RENK} 13%, transparent)`, flexShrink: 0,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                {IconComp && <IconComp size={26} color={alan.renk} strokeWidth={1.8} />}
+                {IconComp && <IconComp size={26} color={RENK} strokeWidth={1.8} />}
               </div>
-              <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: d ? '#EDF2F1' : '#102B2A', lineHeight: 1.2, margin: 0 }}>
+              <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: d ? '#EDF1F8' : '#0B1226', lineHeight: 1.2, margin: 0 }}>
                 {alan.ad}
               </h2>
             </div>
 
-            <p style={{ fontSize: '16px', color: d ? '#93AAA6' : '#3F5C59', lineHeight: 1.65, marginBottom: '1rem' }}>
+            <p style={{ fontSize: '16px', color: d ? '#9AA8C0' : '#46536C', lineHeight: 1.65, marginBottom: '1rem' }}>
               {alan.aciklamaDetay}
             </p>
 
             <div style={{
-              background: d ? 'rgba(28,133,120,0.12)' : 'rgba(28,133,120,0.06)',
-              border: `1px solid ${d ? 'rgba(28,133,120,0.25)' : 'rgba(28,133,120,0.15)'}`,
-              borderRadius: '8px', padding: '12px 14px',
-              fontSize: '15px', color: d ? '#F2BE55' : '#1C8578',
+              background: d ? 'rgba(59,107,246,0.12)' : 'rgba(59,107,246,0.06)',
+              border: `1px solid ${d ? 'rgba(59,107,246,0.25)' : 'rgba(59,107,246,0.15)'}`,
+              borderRadius: '12px', padding: '12px 14px',
+              fontSize: '15px', color: d ? 'var(--vurgu)' : 'var(--vurgu)',
               lineHeight: 1.65, marginBottom: '1.25rem',
               display: 'flex', gap: '8px', alignItems: 'flex-start',
             }}>
@@ -74,22 +76,22 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
               <span>{alan.idealKisi}</span>
             </div>
 
-            <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DCE5E3' : '#24504D', marginBottom: '10px' }}>
+            <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DEE5F1' : '#26324F', marginBottom: '10px' }}>
               Kimler İçin Uygun?
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {alan.kimlerIcin.map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <div style={{
-                    width: '18px', height: '18px', borderRadius: '6px',
-                    background: `${alan.renk}18`, flexShrink: 0,
+                    width: '18px', height: '18px', borderRadius: '10px',
+                    background: `color-mix(in srgb, ${RENK} 9%, transparent)`, flexShrink: 0,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
                     <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                      <path d="M1 3.5L3.8 6.5L9 1" stroke={alan.renk} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M1 3.5L3.8 6.5L9 1" stroke={RENK} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </div>
-                  <span style={{ fontSize: '15px', color: d ? '#C3D1CE' : '#24504D' }}>{item}</span>
+                  <span style={{ fontSize: '15px', color: d ? '#C9D3E4' : '#26324F' }}>{item}</span>
                 </div>
               ))}
             </div>
@@ -98,16 +100,16 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
           {/* Right */}
           <div>
             <div style={{ marginBottom: '1.5rem' }}>
-              <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DCE5E3' : '#24504D', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DEE5F1' : '#26324F', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>⚙️</span> Kullanılan Teknolojiler
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {alan.teknolojiler.map((tag, i) => (
                   <span key={i} style={{
-                    padding: '3px 10px', borderRadius: '6px', fontSize: '14px', fontWeight: 500,
+                    padding: '3px 10px', borderRadius: '10px', fontSize: '14px', fontWeight: 500,
                     background: d ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.05)',
                     border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
-                    color: d ? '#C3D1CE' : '#3F5C59',
+                    color: d ? '#C9D3E4' : '#46536C',
                   }}>
                     {tag}
                   </span>
@@ -116,14 +118,14 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
             </div>
 
             <div>
-              <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DCE5E3' : '#24504D', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DEE5F1' : '#26324F', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>📊</span> Kariyer Örnekleri
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                 {alan.unvanlar.map((unvan, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                    <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: alan.renk, flexShrink: 0 }} />
-                    <span style={{ fontSize: '15px', color: d ? '#C3D1CE' : '#3F5C59' }}>{unvan}</span>
+                    <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: RENK, flexShrink: 0 }} />
+                    <span style={{ fontSize: '15px', color: d ? '#C9D3E4' : '#46536C' }}>{unvan}</span>
                   </div>
                 ))}
               </div>
@@ -135,12 +137,12 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
         <div style={{
           background: d ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.025)',
           border: d ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.07)',
-          borderRadius: '8px', padding: '14px 16px', marginBottom: '1.5rem',
+          borderRadius: '12px', padding: '14px 16px', marginBottom: '1.5rem',
         }}>
-          <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DCE5E3' : '#24504D', marginBottom: '7px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <p style={{ fontSize: '15px', fontWeight: 600, color: d ? '#DEE5F1' : '#26324F', marginBottom: '7px', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <span>📈</span> Bu Testte Neler Ölçüyoruz?
           </p>
-          <p style={{ fontSize: '15px', color: d ? '#93AAA6' : '#3F5C59', lineHeight: 1.65, margin: 0 }}>
+          <p style={{ fontSize: '15px', color: d ? '#9AA8C0' : '#46536C', lineHeight: 1.65, margin: 0 }}>
             {alan.neOlcuyoruz}
           </p>
         </div>
@@ -150,10 +152,10 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
           <button
             onClick={onClose}
             style={{
-              padding: '11px 18px', borderRadius: '8px', fontSize: '16px', fontWeight: 600,
+              padding: '11px 18px', borderRadius: '12px', fontSize: '16px', fontWeight: 600,
               border: d ? '1px solid rgba(255,255,255,0.15)' : '1px solid rgba(0,0,0,0.15)',
               background: 'transparent', cursor: 'pointer',
-              color: d ? '#93AAA6' : '#3F5C59',
+              color: d ? '#9AA8C0' : '#46536C',
               display: 'flex', alignItems: 'center', gap: '7px',
             }}
           >
@@ -162,8 +164,8 @@ function AlanModal({ alan, onClose, onStart }: { alan: ITAlani; onClose: () => v
           <button
             onClick={onStart}
             style={{
-              padding: '11px 22px', borderRadius: '8px', fontSize: '16px', fontWeight: 700,
-              background: '#1C8578',
+              padding: '11px 22px', borderRadius: '12px', fontSize: '16px', fontWeight: 700,
+              background: '#3B6BF6',
               color: 'white', border: 'none', cursor: 'pointer',
               boxShadow: 'none',
               display: 'flex', alignItems: 'center', gap: '6px',
@@ -199,7 +201,10 @@ export default function ITKariyerTesti() {
   ]
 
   return (
-    <div className="kt-page">
+    <div className="ic-sayfa">
+      <SayfaBasi gorsel="bilisim" baslik="Hangi IT alanı sana göre?" aciklama="20 soru, yaklaşık 5 dakika. Cevapların kaydedilmez.">
+        <button className="btn-ana" onClick={() => navigate('/it-kariyer-testi/quiz')}>Teste başla</button>
+      </SayfaBasi>
       {modalAlan && (
         <AlanModal
           alan={modalAlan}
@@ -208,30 +213,17 @@ export default function ITKariyerTesti() {
         />
       )}
 
-      <div style={{ maxWidth: 1224, width: '100%' }}>
-
-        {/* Hero */}
-        <div style={{ marginBottom: '3.5rem' }}>
-
-          <h1 className="baslik" style={{ fontSize: 'clamp(42px, 7vw, 104px)', maxWidth: '9em', marginBottom: 24 }}>
-            Hangi IT alanı sana göre?
-          </h1>
-
-          <p style={{ color: d ? '#93AAA6' : '#3F5C59', fontSize: '1.05rem', marginBottom: '0.5rem' }}>
-            20 soru, yaklaşık 5 dakika. Cevapların kaydedilmez.
-          </p>
-          <button className="btn-ana" style={{ marginTop: 20 }} onClick={() => navigate('/it-kariyer-testi/quiz')}>Teste başla</button>
-        </div>
+      <div style={{ maxWidth: 1320, width: '100%', margin: '0 auto' }} className="kap ic-govde">
 
         {/* Info cards */}
         <div className="kt-grid-3" style={{ marginBottom: '1.25rem' }}>
           {infoCards.map((card, i) => {
             return (
               <div key={i} className="kt-card" style={{ padding: '20px' }}>
-                                <p style={{ fontSize: '16px', fontWeight: 700, color: d ? '#EDF2F1' : '#102B2A', marginBottom: '6px' }}>
+                                <p style={{ fontSize: '16px', fontWeight: 700, color: d ? '#EDF1F8' : '#0B1226', marginBottom: '6px' }}>
                   {card.title}
                 </p>
-                <p style={{ fontSize: '15px', color: d ? '#93AAA6' : '#5F7875', lineHeight: 1.65, margin: 0 }}>
+                <p style={{ fontSize: '15px', color: d ? '#9AA8C0' : '#5B6880', lineHeight: 1.65, margin: 0 }}>
                   {card.text}
                 </p>
               </div>
@@ -251,10 +243,10 @@ export default function ITKariyerTesti() {
                 }}>
                   {IconComp && <IconComp size={28} strokeWidth={1.8} />}
                 </div>
-                <p style={{ fontSize: '16px', fontWeight: 700, color: d ? '#EDF2F1' : '#102B2A', marginBottom: '4px', lineHeight: 1.3 }}>
+                <p style={{ fontSize: '16px', fontWeight: 700, color: d ? '#EDF1F8' : '#0B1226', marginBottom: '4px', lineHeight: 1.3 }}>
                   {alan.ad}
                 </p>
-                <p style={{ fontSize: '15px', color: d ? '#93AAA6' : '#5F7875', lineHeight: 1.55, margin: 0 }}>
+                <p style={{ fontSize: '15px', color: d ? '#9AA8C0' : '#5B6880', lineHeight: 1.55, margin: 0 }}>
                   {alan.aciklama}
                 </p>
                 <button className="kt-info-btn" onClick={() => setModalAlan(alan)}>

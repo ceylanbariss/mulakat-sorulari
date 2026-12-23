@@ -5,11 +5,11 @@ import { Bold, Italic, List, ListOrdered, Heading2, Heading3, Undo, Redo } from 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
   border: 'rgba(255,255,255,0.08)',
-  borderFocus: 'rgba(28,133,120,0.4)',
+  borderFocus: 'rgba(59,107,246,0.4)',
   bg: 'rgba(255,255,255,0.03)',
   t1: '#ffffff',
-  t2: '#93AAA6',
-  t3: '#5F7875',
+  t2: '#9AA8C0',
+  t3: '#5B6880',
 }
 
 interface HaberEditorProps {
@@ -39,11 +39,11 @@ function ToolbarBtn({
       title={title}
       style={{
         padding: '6px 8px',
-        borderRadius: 6,
+        borderRadius: 10,
         border: 'none',
         cursor: disabled ? 'not-allowed' : 'pointer',
-        background: active ? 'rgba(28,133,120,0.25)' : 'transparent',
-        color: active ? '#F2BE55' : C.t2,
+        background: active ? 'rgba(59,107,246,0.25)' : 'transparent',
+        color: active ? 'var(--vurgu)' : C.t2,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -51,10 +51,10 @@ function ToolbarBtn({
         opacity: disabled ? 0.4 : 1,
       }}
       onMouseEnter={e => {
-        if (!disabled) (e.currentTarget as HTMLButtonElement).style.background = active ? 'rgba(28,133,120,0.3)' : 'rgba(255,255,255,0.06)'
+        if (!disabled) (e.currentTarget as HTMLButtonElement).style.background = active ? 'rgba(59,107,246,0.3)' : 'rgba(255,255,255,0.06)'
       }}
       onMouseLeave={e => {
-        if (!disabled) (e.currentTarget as HTMLButtonElement).style.background = active ? 'rgba(28,133,120,0.25)' : 'transparent'
+        if (!disabled) (e.currentTarget as HTMLButtonElement).style.background = active ? 'rgba(59,107,246,0.25)' : 'transparent'
       }}
     >
       {children}
@@ -74,7 +74,7 @@ export function HaberEditor({ value, onChange, mode }: HaberEditorProps) {
         style: [
           'min-height: 300px',
           'outline: none',
-          'color: #DCE5E3',
+          'color: #DEE5F1',
           'font-size: 14px',
           'line-height: 1.7',
           'padding: 16px',
@@ -93,7 +93,7 @@ export function HaberEditor({ value, onChange, mode }: HaberEditorProps) {
         style={{
           width: '100%',
           padding: '12px 14px',
-          borderRadius: 6,
+          borderRadius: 10,
           background: C.bg,
           border: `1px solid ${C.border}`,
           color: C.t1,
@@ -116,7 +116,7 @@ export function HaberEditor({ value, onChange, mode }: HaberEditorProps) {
     <div
       style={{
         border: `1px solid ${C.border}`,
-        borderRadius: 6,
+        borderRadius: 10,
         overflow: 'hidden',
         background: C.bg,
       }}
@@ -195,8 +195,8 @@ export function HaberEditor({ value, onChange, mode }: HaberEditorProps) {
 
       {/* Editor Content */}
       <style>{`
-        .tiptap-editor h2 { font-size: 1.3em; font-weight: 700; margin: 1em 0 0.5em; color: #EDF2F1; }
-        .tiptap-editor h3 { font-size: 1.1em; font-weight: 600; margin: 1em 0 0.4em; color: #DCE5E3; }
+        .tiptap-editor h2 { font-size: 1.3em; font-weight: 700; margin: 1em 0 0.5em; color: #EDF1F8; }
+        .tiptap-editor h3 { font-size: 1.1em; font-weight: 600; margin: 1em 0 0.4em; color: #DEE5F1; }
         .tiptap-editor p { margin: 0.4em 0; }
         .tiptap-editor ul, .tiptap-editor ol { padding-left: 1.5em; margin: 0.4em 0; }
         .tiptap-editor li { margin: 0.2em 0; }
@@ -205,7 +205,7 @@ export function HaberEditor({ value, onChange, mode }: HaberEditorProps) {
         .tiptap-editor p.is-editor-empty:first-child::before {
           content: attr(data-placeholder);
           float: left;
-          color: #5F7875;
+          color: #5B6880;
           pointer-events: none;
           height: 0;
         }

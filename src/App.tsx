@@ -134,10 +134,10 @@ function AppLayout() {
         position="bottom-right"
         toastOptions={{
           style: {
-            background: theme === 'dark' ? '#143B39' : '#fff',
-            color: theme === 'dark' ? '#EDF2F1' : '#102B2A',
-            border: `1px solid ${theme === 'dark' ? '#24504D' : '#DCE5E3'}`,
-            borderRadius: '8px',
+            background: theme === 'dark' ? '#121B36' : '#fff',
+            color: theme === 'dark' ? '#EDF1F8' : '#0B1226',
+            border: `1px solid ${theme === 'dark' ? '#26324F' : '#DEE5F1'}`,
+            borderRadius: '12px',
             fontSize: '14px',
           },
         }}

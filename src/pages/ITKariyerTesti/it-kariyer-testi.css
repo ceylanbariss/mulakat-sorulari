@@ -11,13 +11,13 @@
 /* Glass card – light default */
 .kt-card {
   background: rgba(255,255,255, 0.85);
-  border: 1px solid rgba(28,133,120, 0.2);
+  border: 1px solid rgba(59,107,246, 0.2);
   border-radius: 10px;
 }
 
 .dark .kt-card {
-  background: rgba(16,43,42, 0.65);
-  border-color: rgba(28,133,120, 0.15);
+  background: rgba(11,18,38, 0.65);
+  border-color: rgba(59,107,246, 0.15);
 }
 
 /* Quiz option buttons – light default */
@@ -29,7 +29,7 @@
   border-radius: 8px;
   padding: 15px 20px;
   background: rgba(0,0,0, 0.025);
-  color: #24504D;
+  color: #26324F;
   font-size: 15px;
   line-height: 1.55;
   text-align: left;
@@ -43,14 +43,14 @@
 }
 
 .kt-option:hover:not(:disabled) {
-  border-color: rgba(28,133,120, 0.5);
-  background: rgba(28,133,120, 0.07);
+  border-color: rgba(59,107,246, 0.5);
+  background: rgba(59,107,246, 0.07);
   transform: translateX(4px);
 }
 
 .dark .kt-option:hover:not(:disabled) {
-  border-color: rgba(28,133,120, 0.45);
-  background: rgba(28,133,120, 0.09);
+  border-color: rgba(59,107,246, 0.45);
+  background: rgba(59,107,246, 0.09);
 }
 
 .kt-option:disabled {
@@ -58,14 +58,14 @@
 }
 
 .kt-option.kt-selected {
-  border-color: #1C8578;
-  background: rgba(28,133,120, 0.1);
-  color: #1C8578;
+  border-color: #3B6BF6;
+  background: rgba(59,107,246, 0.1);
+  color: #3B6BF6;
 }
 
 .dark .kt-option.kt-selected {
-  background: rgba(28,133,120, 0.18);
-  color: #F2BE55;
+  background: rgba(59,107,246, 0.18);
+  color: #8FB0FF;
 }
 
 /* Progress bar */
@@ -84,7 +84,7 @@
 .kt-progress-fill {
   height: 100%;
   border-radius: 99px;
-  background: #1C8578;
+  background: #3B6BF6;
   transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -104,17 +104,17 @@
 
 .kt-area-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(28,133,120, 0.25);
+  border-color: rgba(59,107,246, 0.25);
   box-shadow: 0 6px 24px rgba(0,0,0, 0.07);
 }
 
 .dark .kt-area-card {
   border-color: rgba(255,255,255, 0.07);
-  background: rgba(16,43,42, 0.55);
+  background: rgba(11,18,38, 0.55);
 }
 
 .dark .kt-area-card:hover {
-  border-color: rgba(28,133,120, 0.22);
+  border-color: rgba(59,107,246, 0.22);
   box-shadow: 0 6px 24px rgba(0,0,0, 0.25);
 }
 
@@ -131,29 +131,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  color: #93AAA6;
+  color: #9AA8C0;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
   font-style: italic;
 }
 
 .kt-area-card .kt-info-btn:hover {
-  background: rgba(28,133,120, 0.1);
-  border-color: rgba(28,133,120, 0.35);
-  color: #1C8578;
+  background: rgba(59,107,246, 0.1);
+  border-color: rgba(59,107,246, 0.35);
+  color: #3B6BF6;
 }
 
 .dark .kt-area-card .kt-info-btn {
   border-color: rgba(255,255,255, 0.14);
   background: rgba(255,255,255, 0.06);
-  color: #5F7875;
+  color: #5B6880;
 }
 
 .dark .kt-area-card .kt-info-btn:hover {
-  background: rgba(28,133,120, 0.18);
-  border-color: rgba(28,133,120, 0.4);
-  color: #F2BE55;
+  background: rgba(59,107,246, 0.18);
+  border-color: rgba(59,107,246, 0.4);
+  color: #8FB0FF;
 }
 
 /* Area grid helpers */
@@ -217,7 +217,7 @@
   border-radius: 10px;
   padding: 16px 18px;
   background: rgba(0,0,0, 0.025);
-  color: #24504D;
+  color: #26324F;
   font-size: 14px;
   line-height: 1.55;
   text-align: left;
@@ -232,15 +232,15 @@
 }
 
 .kt-option-card:hover:not(:disabled) {
-  border-color: rgba(28,133,120, 0.5);
-  background: rgba(28,133,120, 0.06);
+  border-color: rgba(59,107,246, 0.5);
+  background: rgba(59,107,246, 0.06);
   transform: scale(1.02);
-  box-shadow: 0 4px 16px rgba(28,133,120, 0.12);
+  box-shadow: 0 4px 16px rgba(59,107,246, 0.12);
 }
 
 .dark .kt-option-card:hover:not(:disabled) {
-  border-color: rgba(28,133,120, 0.45);
-  background: rgba(28,133,120, 0.1);
+  border-color: rgba(59,107,246, 0.45);
+  background: rgba(59,107,246, 0.1);
 }
 
 .kt-option-card:disabled {
@@ -248,16 +248,16 @@
 }
 
 .kt-option-card.kt-option-card--selected {
-  border-color: #1C8578;
-  background: rgba(28,133,120, 0.1);
-  color: #1C8578;
-  box-shadow: 0 0 0 3px rgba(28,133,120, 0.18);
+  border-color: #3B6BF6;
+  background: rgba(59,107,246, 0.1);
+  color: #3B6BF6;
+  box-shadow: 0 0 0 3px rgba(59,107,246, 0.18);
 }
 
 .dark .kt-option-card.kt-option-card--selected {
-  background: rgba(28,133,120, 0.18);
-  color: #F2BE55;
-  box-shadow: 0 0 0 3px rgba(28,133,120, 0.25);
+  background: rgba(59,107,246, 0.18);
+  color: #8FB0FF;
+  box-shadow: 0 0 0 3px rgba(59,107,246, 0.25);
 }
 
 /* Education resource card – light default */
@@ -274,8 +274,8 @@
 }
 
 .kt-edu-card:hover {
-  background: rgba(28,133,120, 0.04);
-  border-color: rgba(28,133,120, 0.2);
+  background: rgba(59,107,246, 0.04);
+  border-color: rgba(59,107,246, 0.2);
 }
 
 .dark .kt-edu-card {
@@ -295,7 +295,7 @@
   color: #4C8F3F;
   border-radius: 6px;
   padding: 2px 9px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
@@ -315,7 +315,7 @@
   border-radius: 6px;
   border: 1px solid rgba(0,0,0, 0.1);
   background: rgba(0,0,0, 0.03);
-  color: #3F5C59;
+  color: #46536C;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -325,9 +325,9 @@
 }
 
 .kt-area-tab:hover {
-  background: rgba(28,133,120, 0.07);
-  border-color: rgba(28,133,120, 0.25);
-  color: #143B39;
+  background: rgba(59,107,246, 0.07);
+  border-color: rgba(59,107,246, 0.25);
+  color: #121B36;
 }
 
 .dark .kt-area-tab {
@@ -344,7 +344,7 @@
 
 .kt-area-tab.kt-tab-active {
   border-color: currentColor;
-  background: rgba(28,133,120, 0.08);
+  background: rgba(59,107,246, 0.08);
   font-weight: 600;
 }
 

@@ -29,7 +29,7 @@ const RESULT_CONFIG = {
 
 const BUTTON_STYLE: Record<Result, { label: string; color: string; bg: string; hoverBg: string; border: string }> = {
   wrong: { label: '✗ Bilmedim', color: '#EE8A6E', bg: 'rgba(200,69,47,0.08)', hoverBg: 'rgba(200,69,47,0.2)', border: 'rgba(200,69,47,0.35)' },
-  partial: { label: '~ Karıştırdım', color: '#F5B32E', bg: 'rgba(208,138,14,0.08)', hoverBg: 'rgba(208,138,14,0.2)', border: 'rgba(208,138,14,0.35)' },
+  partial: { label: '~ Karıştırdım', color: '#E6BC63', bg: 'rgba(208,138,14,0.08)', hoverBg: 'rgba(208,138,14,0.2)', border: 'rgba(208,138,14,0.35)' },
   correct: { label: '✓ Bildim', color: '#93C97A', bg: 'rgba(76,143,63,0.08)', hoverBg: 'rgba(76,143,63,0.22)', border: 'rgba(76,143,63,0.35)' },
 }
 
@@ -45,7 +45,7 @@ function ResultButton({ result, onClick }: { result: Result; onClick: () => void
       style={{
         flex: 1,
         height: '52px',
-        borderRadius: '8px',
+        borderRadius: '12px',
         fontWeight: 600,
         fontSize: '16px',
         border: `1px solid ${cfg.border}`,
@@ -199,12 +199,12 @@ export function FlashCardMode({ questions, kategori }: Props) {
     const pct = Math.round((correct / deck.length) * 100)
 
     return (
-      <div className="dark" style={{ minHeight: '100vh', background: 'var(--petrol)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
+      <div className="dark calisma" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
-          style={{ width: '100%', maxWidth: '480px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '10px', padding: '48px 40px' }}
+          style={{ width: '100%', maxWidth: '480px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '48px 40px' }}
         >
           {/* Emoji + başlık */}
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
@@ -214,8 +214,8 @@ export function FlashCardMode({ questions, kategori }: Props) {
             <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.8)' }}>
               {earlyFinish ? `${results.length}/${deck.length} soruyu tamamladın` : `${deck.length} soruyu tamamladın`}
             </p>
-            <div style={{ marginTop: '20px', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 24px', borderRadius: '999px', background: 'rgba(28,133,120,0.12)', border: '1px solid rgba(28,133,120,0.3)' }}>
-              <span style={{ fontSize: '32px', fontWeight: 700, background: '#F2BE55', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>%{pct}</span>
+            <div style={{ marginTop: '20px', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 24px', borderRadius: '999px', background: 'rgba(59,107,246,0.12)', border: '1px solid rgba(59,107,246,0.3)' }}>
+              <span style={{ fontSize: '32px', fontWeight: 700, background: '#8FB0FF', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>%{pct}</span>
               <span style={{ fontSize: '16px', color: 'rgba(255,255,255,0.8)', fontWeight: 500 }}>başarı</span>
             </div>
           </div>
@@ -224,7 +224,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '28px' }}>
             {([
               { key: 'correct', value: correct, label: 'Bildim',      color: '#93C97A', bg: 'rgba(76,143,63,0.1)',  border: 'rgba(76,143,63,0.25)' },
-              { key: 'partial', value: partial, label: 'Karıştırdım', color: '#F5B32E', bg: 'rgba(208,138,14,0.1)', border: 'rgba(208,138,14,0.25)' },
+              { key: 'partial', value: partial, label: 'Karıştırdım', color: '#E6BC63', bg: 'rgba(208,138,14,0.1)', border: 'rgba(208,138,14,0.25)' },
               { key: 'wrong',   value: wrong,   label: 'Bilmedim',    color: '#EE8A6E', bg: 'rgba(200,69,47,0.1)',  border: 'rgba(200,69,47,0.25)' },
             ] as const).map((item, i) => (
               <motion.div
@@ -232,7 +232,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 + i * 0.08 }}
-                style={{ borderRadius: '8px', padding: '16px 12px', textAlign: 'center', background: item.bg, border: `1px solid ${item.border}` }}
+                style={{ borderRadius: '12px', padding: '16px 12px', textAlign: 'center', background: item.bg, border: `1px solid ${item.border}` }}
               >
                 <p style={{ fontSize: '28px', fontWeight: 680, color: item.color, lineHeight: 1, marginBottom: '6px' }}>{item.value}</p>
                 <p style={{ fontSize: '13px', color: item.color, fontWeight: 600, opacity: 0.85 }}>{item.label}</p>
@@ -253,21 +253,21 @@ export function FlashCardMode({ questions, kategori }: Props) {
               whileHover={{ filter: 'brightness(1.1)' }}
               whileTap={{ scale: 0.98 }}
               onClick={restart}
-              style={{ height: '52px', borderRadius: '8px', background: '#F5B32E', color: '#102B2A', fontWeight: 700, fontSize: '17px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: 'none' }}
+              style={{ height: '52px', borderRadius: '12px', background: '#3B6BF6', color: '#FFFFFF', fontWeight: 700, fontSize: '17px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: 'none' }}
             >
               <RotateCcw size={16} /> Tekrar Başla
             </motion.button>
             <motion.button
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate(`/sorular/${kategori}`)}
-              style={{ height: '52px', borderRadius: '8px', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+              style={{ height: '52px', borderRadius: '12px', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
             >
               <ArrowLeft size={16} /> Kategoriye Dön
             </motion.button>
             <motion.button
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate('/istatistikler')}
-              style={{ height: '52px', borderRadius: '8px', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontWeight: 600, fontSize: '16px', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+              style={{ height: '52px', borderRadius: '12px', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontWeight: 600, fontSize: '16px', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
             >
               İstatistiklerime Git
             </motion.button>
@@ -279,7 +279,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
 
   // ── Ana ekran ──
   return (
-    <div className="dark" style={{ minHeight: '100vh', background: 'var(--petrol)', display: 'flex', flexDirection: 'column' }}>
+    <div className="dark calisma" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
 
       {/* ── Üst bar ── */}
       <div className="sticky top-0 z-10 glass">
@@ -290,7 +290,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
             </Button>
             <div style={{ flex: 1, height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '3px', overflow: 'hidden' }}>
               <motion.div
-                style={{ height: '100%', borderRadius: '3px', background: '#F5B32E' }}
+                style={{ height: '100%', borderRadius: '3px', background: '#3B6BF6' }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.4, ease: 'easeOut' }}
               />
@@ -327,9 +327,9 @@ export function FlashCardMode({ questions, kategori }: Props) {
                   <div
                     style={{
                       position: 'absolute', inset: 0,
-                      borderRadius: '10px',
-                      background: '#FBFCFB',
-                      color: '#102B2A',
+                      borderRadius: '16px',
+                      background: '#F7F4EA',
+                      color: '#0B1226',
                       padding: 'clamp(20px, 5vw, 40px)',
                       display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px',
                       backfaceVisibility: 'hidden',
@@ -355,9 +355,9 @@ export function FlashCardMode({ questions, kategori }: Props) {
                   <div
                     style={{
                       position: 'absolute', inset: 0,
-                      borderRadius: '10px',
-                      background: '#F5B32E',
-                      color: '#102B2A',
+                      borderRadius: '16px',
+                      background: '#F7F4EA',
+                      color: '#0B1226',
                       padding: 'clamp(20px, 5vw, 40px)',
                       display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px',
                       backfaceVisibility: 'hidden',
@@ -368,7 +368,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
 
                     {/* CEVAP badge */}
                     <div>
-                      <span style={{ fontSize: 16, fontWeight: 600 }}>Cevap</span>
+                      <span style={{ fontSize: 16, fontWeight: 600, color: '#7A5A12' }}>Cevap</span>
                     </div>
 
                     {/* Cevap metni */}
@@ -382,7 +382,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
                         {current.hints.map((h) => (
                           <span
                             key={h}
-                            style={{ padding: '3px 10px', borderRadius: '999px', border: '1px solid rgba(16,43,42,0.4)', color: '#102B2A', fontSize: '13px', fontWeight: 500, whiteSpace: 'nowrap' }}
+                            style={{ padding: '3px 10px', borderRadius: '999px', border: '1px solid rgba(11,18,38,0.4)', color: '#0B1226', fontSize: '13px', fontWeight: 500, whiteSpace: 'nowrap' }}
                           >
                             {h}
                           </span>
@@ -434,14 +434,14 @@ export function FlashCardMode({ questions, kategori }: Props) {
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setConfirmAction('save')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontSize: '14px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.18s' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontSize: '14px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.18s' }}
               >
                 <Save size={12} /> Bitir & Kaydet
               </motion.button>
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setConfirmAction('pause')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontSize: '14px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.18s' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.8)', fontSize: '14px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.18s' }}
               >
                 <PauseCircle size={12} /> Sonra Devam Et
               </motion.button>
@@ -456,7 +456,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            style={{ background: '#102B2A', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
+            style={{ background: '#0B1226', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '16px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
           >
             <p style={{ fontSize: '20px', fontWeight: 700, color: 'white', marginBottom: '8px' }}>
               {confirmAction === 'save' ? 'Bitir & Kaydet' : 'Sonra Devam Et'}
@@ -469,13 +469,13 @@ export function FlashCardMode({ questions, kategori }: Props) {
             <div style={{ display: 'flex', gap: '12px' }}>
               <button
                 onClick={() => setConfirmAction(null)}
-                style={{ flex: 1, height: '44px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', cursor: 'pointer' }}
               >
                 İptal
               </button>
               <button
                 onClick={confirmAction === 'save' ? handleFinishAndSave : handlePauseLater}
-                style={{ flex: 1, height: '44px', borderRadius: '6px', border: 'none', background: '#F5B32E', color: '#102B2A', fontWeight: 700, fontSize: '16px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '10px', border: 'none', background: '#3B6BF6', color: '#FFFFFF', fontWeight: 700, fontSize: '16px', cursor: 'pointer' }}
               >
                 Onayla
               </button>
@@ -490,7 +490,7 @@ export function FlashCardMode({ questions, kategori }: Props) {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            style={{ background: '#102B2A', border: '1px solid rgba(28,133,120,0.3)', borderRadius: '10px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
+            style={{ background: '#0B1226', border: '1px solid rgba(59,107,246,0.3)', borderRadius: '16px', padding: '32px', maxWidth: '360px', width: '100%', textAlign: 'center' }}
           >
             <div style={{ fontSize: '40px', marginBottom: '16px' }}>⏸</div>
             <p style={{ fontSize: '20px', fontWeight: 700, color: 'white', marginBottom: '8px' }}>Yarım Kalan Oturum</p>
@@ -500,13 +500,13 @@ export function FlashCardMode({ questions, kategori }: Props) {
             <div style={{ display: 'flex', gap: '12px' }}>
               <button
                 onClick={handleNewSession}
-                style={{ flex: 1, height: '44px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.35)', background: 'transparent', color: 'rgba(255,255,255,0.6)', fontWeight: 600, fontSize: '16px', cursor: 'pointer' }}
               >
                 Yeni Başla
               </button>
               <button
                 onClick={handleResume}
-                style={{ flex: 1, height: '44px', borderRadius: '6px', border: 'none', background: '#F5B32E', color: '#102B2A', fontWeight: 700, fontSize: '16px', cursor: 'pointer' }}
+                style={{ flex: 1, height: '44px', borderRadius: '10px', border: 'none', background: '#3B6BF6', color: '#FFFFFF', fontWeight: 700, fontSize: '16px', cursor: 'pointer' }}
               >
                 Devam Et
               </button>

@@ -31,8 +31,8 @@ export function YorumBolumu({ haberFirestoreId }: YorumBolumuProps) {
 
   const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)'
   const cardBorder = d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)'
-  const textColor = d ? '#EDF2F1' : '#102B2A'
-  const mutedColor = d ? '#93AAA6' : '#5F7875'
+  const textColor = d ? '#EDF1F8' : '#0B1226'
+  const mutedColor = d ? '#9AA8C0' : '#5B6880'
   const inputBg = d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'
   const inputBorder = d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)'
 
@@ -79,7 +79,7 @@ export function YorumBolumu({ haberFirestoreId }: YorumBolumuProps) {
     <div style={{ marginTop: 48 }}>
       {/* Başlık */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-        <MessageSquare size={20} style={{ color: '#1C8578' }} />
+        <MessageSquare size={20} style={{ color: 'var(--vurgu)' }} />
         <h3 style={{ color: textColor, fontWeight: 700, fontSize: 18, margin: 0 }}>
           Yorumlar ({yorumlar.length})
         </h3>
@@ -87,14 +87,14 @@ export function YorumBolumu({ haberFirestoreId }: YorumBolumuProps) {
 
       {/* Yorum formu */}
       {user ? (
-        <div style={{ marginBottom: 24, background: cardBg, border: cardBorder, borderRadius: 10, padding: 20 }}>
+        <div style={{ marginBottom: 24, background: cardBg, border: cardBorder, borderRadius: 16, padding: 20 }}>
           <textarea
             value={metin}
             onChange={e => setMetin(e.target.value)}
             placeholder="Düşüncelerini paylaş..."
             rows={3}
             style={{
-              width: '100%', padding: '10px 14px', borderRadius: 6,
+              width: '100%', padding: '10px 14px', borderRadius: 10,
               background: inputBg, border: `1px solid ${inputBorder}`,
               color: textColor, fontSize: 16, outline: 'none',
               resize: 'none', boxSizing: 'border-box', fontFamily: 'inherit',
@@ -107,8 +107,8 @@ export function YorumBolumu({ haberFirestoreId }: YorumBolumuProps) {
               disabled={sending || !metin.trim()}
               style={{
                 display: 'flex', alignItems: 'center', gap: 7,
-                padding: '9px 18px', borderRadius: 6, border: 'none', cursor: sending || !metin.trim() ? 'not-allowed' : 'pointer',
-                background: '#1C8578',
+                padding: '9px 18px', borderRadius: 10, border: 'none', cursor: sending || !metin.trim() ? 'not-allowed' : 'pointer',
+                background: '#3B6BF6',
                 color: '#fff', fontSize: 15, fontWeight: 700,
                 opacity: sending || !metin.trim() ? 0.6 : 1,
                 transition: 'opacity 0.15s',
@@ -119,10 +119,10 @@ export function YorumBolumu({ haberFirestoreId }: YorumBolumuProps) {
           </div>
         </div>
       ) : (
-        <div style={{ marginBottom: 24, background: cardBg, border: cardBorder, borderRadius: 10, padding: 24, textAlign: 'center' }}>
+        <div style={{ marginBottom: 24, background: cardBg, border: cardBorder, borderRadius: 16, padding: 24, textAlign: 'center' }}>
           <LogIn size={24} style={{ color: mutedColor, marginBottom: 8 }} />
           <p style={{ color: mutedColor, fontSize: 16, margin: '0 0 12px' }}>Yorum yapmak için giriş yapman gerekiyor.</p>
-          <Link to="/giris" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 20px', borderRadius: 6, background: '#1C8578', color: '#fff', textDecoration: 'none', fontSize: 15, fontWeight: 700 }}>
+          <Link to="/giris" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 20px', borderRadius: 10, background: '#3B6BF6', color: '#fff', textDecoration: 'none', fontSize: 15, fontWeight: 700 }}>
             Giriş Yap
           </Link>
         </div>
@@ -144,11 +144,11 @@ export function YorumBolumu({ haberFirestoreId }: YorumBolumuProps) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                style={{ background: cardBg, border: cardBorder, borderRadius: 8, padding: 16 }}
+                style={{ background: cardBg, border: cardBorder, borderRadius: 12, padding: 16 }}
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   {/* Avatar */}
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#1C8578', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 14, fontWeight: 700, flexShrink: 0 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#3B6BF6', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 14, fontWeight: 700, flexShrink: 0 }}>
                     {initials(yorum.kullaniciAdi)}
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -160,15 +160,15 @@ export function YorumBolumu({ haberFirestoreId }: YorumBolumuProps) {
                       {(isAdmin || user?.uid === yorum.userId) && (
                         <button
                           onClick={() => handleSil(yorum._id)}
-                          style={{ padding: 4, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'transparent', color: mutedColor, display: 'flex', alignItems: 'center', transition: 'color 0.15s' }}
-                          onMouseEnter={e => (e.currentTarget.style.color = '#C8452F')}
+                          style={{ padding: 4, borderRadius: 10, border: 'none', cursor: 'pointer', background: 'transparent', color: mutedColor, display: 'flex', alignItems: 'center', transition: 'color 0.15s' }}
+                          onMouseEnter={e => (e.currentTarget.style.color = 'var(--kotu)')}
                           onMouseLeave={e => (e.currentTarget.style.color = mutedColor)}
                         >
                           <Trash2 size={13} />
                         </button>
                       )}
                     </div>
-                    <p style={{ color: d ? '#C3D1CE' : '#24504D', fontSize: 16, margin: 0, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
+                    <p style={{ color: d ? '#C9D3E4' : '#26324F', fontSize: 16, margin: 0, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
                       {yorum.metin}
                     </p>
                   </div>

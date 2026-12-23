@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Foto } from '../gorsel/Foto'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 
@@ -25,7 +26,7 @@ const BAS = new Map(PARCALAR.map((p, i) => [p, PARCALAR.slice(0, i).reduce((n, x
 
 function Kelime({ p, i, children }: { p: MotionValue<number>; i: number; children: string }) {
   const a = (i / TOPLAM) * 0.92
-  const opacity = useTransform(p, [a, a + 0.035], [0.22, 1])
+  const opacity = useTransform(p, [a, a + 0.035], [0.32, 1])
   return <motion.span style={{ opacity }}>{children} </motion.span>
 }
 
@@ -42,7 +43,8 @@ export function Prova() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 0.75', 'end 0.6'] })
 
   return (
-    <section className="prova">
+    <section className="prova dark" data-koyu-bolum>
+      <div className="prova__arka"><div className="prova__foto"><Foto ad="prova" /></div></div>
       <div className="kap prova__ic">
         <div className="prova__sol">
           <h2 className="baslik bolum-basligi">Önce yapay zekâyla prova et.</h2>

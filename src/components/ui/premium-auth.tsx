@@ -120,9 +120,9 @@ function InputField({ icon, error, rightElement, dark = true, className: _cls, .
 
   const borderColor = error
     ? (focused ? 'rgba(200,69,47,0.8)' : 'rgba(200,69,47,0.55)')
-    : (focused ? 'rgba(28,133,120,0.65)' : (dark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.15)'))
+    : (focused ? 'rgba(59,107,246,0.65)' : (dark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.15)'))
   const boxShadow = focused
-    ? (error ? '0 0 0 3px rgba(200,69,47,0.15)' : '0 0 0 3px rgba(28,133,120,0.18)')
+    ? (error ? '0 0 0 3px rgba(200,69,47,0.15)' : '0 0 0 3px rgba(59,107,246,0.18)')
     : 'none'
 
   return (
@@ -130,7 +130,7 @@ function InputField({ icon, error, rightElement, dark = true, className: _cls, .
       <div className="relative">
         <div
           className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none flex"
-          style={{ color: 'rgba(95,120,117,0.92)' }}
+          style={{ color: 'var(--muted)' }}
         >
           {icon}
         </div>
@@ -143,10 +143,10 @@ function InputField({ icon, error, rightElement, dark = true, className: _cls, .
             paddingBottom: 16,
             paddingLeft: 44,
             paddingRight: rightElement ? 44 : 16,
-            borderRadius: 8,
+            borderRadius: 12,
             border: `1px solid ${borderColor}`,
-            background: dark ? 'rgba(255,255,255,0.08)' : '#F5F8F7',
-            color: dark ? 'rgba(220,229,227,0.95)' : '#102B2A',
+            background: dark ? 'rgba(255,255,255,0.08)' : '#F6F8FC',
+            color: dark ? 'rgba(226,232,240,0.95)' : '#0B1226',
             fontSize: 16,
             outline: 'none',
             boxSizing: 'border-box',
@@ -334,7 +334,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-500/15 mb-4">
             <KeyRound className="h-5 w-5 text-indigo-400" />
           </div>
-          <h3 className="text-lg font-semibold mb-1" style={{ color: d ? '#EDF2F1' : '#102B2A' }}>Şifre Kurtarma</h3>
+          <h3 className="text-lg font-semibold mb-1" style={{ color: d ? '#EDF1F8' : '#0B1226' }}>Şifre Kurtarma</h3>
           <p className="text-sm text-slate-600 dark:text-slate-300">E-posta adresinizi girin, sıfırlama bağlantısı gönderelim.</p>
         </div>
 
@@ -390,7 +390,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
         </div>
 
         <div className="text-center">
-          <h3 className="text-lg font-semibold" style={{ color: d ? '#EDF2F1' : '#102B2A' }}>Son Adım</h3>
+          <h3 className="text-lg font-semibold" style={{ color: d ? '#EDF1F8' : '#0B1226' }}>Son Adım</h3>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">Sözleşmeleri onaylayın ve hesabınızı oluşturun</p>
         </div>
 
@@ -491,7 +491,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
           </svg>
         </div>
         <div>
-          <h3 className="text-xl font-bold mb-1" style={{ color: d ? '#EDF2F1' : '#102B2A' }}>Hoş Geldin!</h3>
+          <h3 className="text-xl font-bold mb-1" style={{ color: d ? '#EDF1F8' : '#0B1226' }}>Hoş Geldin!</h3>
           <p className="text-sm text-slate-600 dark:text-slate-300">Hesabın başarıyla oluşturuldu.</p>
         </div>
         <button
@@ -593,7 +593,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               <label className="flex items-center gap-2 cursor-pointer select-none py-1">
                 <input type="checkbox" checked={form.rememberMe}
                   onChange={e => onChange('rememberMe', e.target.checked)}
-                  className="w-4 h-4 rounded accent-indigo-500 cursor-pointer" style={{ accentColor: '#1C8578' }} />
+                  className="w-4 h-4 rounded accent-indigo-500 cursor-pointer" style={{ accentColor: '#3B6BF6' }} />
                 <span className="text-sm text-slate-600 dark:text-slate-300">Beni hatırla</span>
               </label>
               <button type="button" onClick={() => setAuthMode('reset')}
@@ -641,7 +641,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
         <div className="text-center mb-8">
           <h2
             className="font-bold tracking-tight"
-            style={{ fontSize: 30, lineHeight: 1.2, color: d ? '#EDF2F1' : '#102B2A' }}
+            style={{ fontSize: 30, lineHeight: 1.2, color: d ? '#EDF1F8' : '#0B1226' }}
           >
             {authMode === 'login' ? 'Tekrar hoş geldin' : 'Hesabını Oluştur'}
           </h2>
@@ -667,7 +667,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                color: authMode === m ? (d ? '#EDF2F1' : '#102B2A') : (d ? '#A3BAB6' : '#4C6764'),
+                color: authMode === m ? (d ? '#EDF1F8' : '#0B1226') : (d ? '#A3AFC4' : '#4A566E'),
                 letterSpacing: 'normal',
               }}
             >
@@ -675,7 +675,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               {authMode === m && (
                 <span
                   className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full"
-                  style={{ background: '#F5B32E' }}
+                  style={{ background: '#E6BC63' }}
                 />
               )}
             </button>
@@ -697,7 +697,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
               padding: '16px 20px',
               background: d ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.04)',
               border: `1px solid ${d ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)'}`,
-              color: d ? '#C3D1CE' : '#3F5C59',
+              color: d ? '#C9D3E4' : '#46536C',
               fontSize: 16,
             }}
             onMouseEnter={e => (e.currentTarget.style.background = d ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.07)')}
@@ -709,7 +709,7 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
 
           <div className="flex items-center gap-3 my-5">
             <div className="flex-1 h-px" style={{ background: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }} />
-            <span className="text-xs font-medium tracking-widest" style={{ color: '#93AAA6' }}>veya e-posta ile</span>
+            <span className="text-xs font-medium " style={{ color: 'var(--muted)' }}>veya e-posta ile</span>
             <div className="flex-1 h-px" style={{ background: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }} />
           </div>
         </>
@@ -722,12 +722,12 @@ export function AuthForm({ onSuccess, onClose, initialMode = 'login', className 
 
       {/* Alt link */}
       {showSocial && (
-        <p className="text-center text-sm mt-8 text-slate-600">
+        <p className="text-center text-sm mt-8 text-slate-600 dark:text-slate-300">
           {authMode === 'login' ? 'Hesabın yok mu?' : 'Zaten hesabın var mı?'}{' '}
           <button
             type="button"
             onClick={() => switchMode(authMode === 'login' ? 'signup' : 'login')}
-            className="text-slate-400 hover:text-blue-400 font-medium transition-colors"
+            className="text-blue-600 dark:text-blue-400 underline underline-offset-4 font-medium transition-colors"
           >
             {authMode === 'login' ? 'Ücretsiz kayıt ol' : 'Giriş yap'}
           </button>

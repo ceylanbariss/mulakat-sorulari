@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AuthForm } from '../components/ui/premium-auth'
-import { OdaTuvali } from '../components/oda/OdaTuvali'
+import { Foto } from '../components/gorsel/Foto'
 import { useAuthStore } from '../store/useAuthStore'
-
-const ODA = { soru: 'Bize biraz kendinden bahseder misin?', cevap: '', dosyalar: [] }
 
 export function Auth() {
   const navigate = useNavigate()
@@ -21,7 +19,7 @@ export function Auth() {
   return (
     <div className="kap sayfa">
       <div className="iki-yan">
-        <div className="iki-yan__oda"><OdaTuvali icerik={ODA} ilerleme={0.05} className="oda__tuval" /></div>
+        <div className="iki-yan__oda"><Foto ad="sandalye" sizes="(min-width: 940px) 50vw, 1px" /></div>
         <div className="iki-yan__form">
           <AuthForm
             onSuccess={() => {

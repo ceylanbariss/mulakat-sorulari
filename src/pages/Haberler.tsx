@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import { SayfaBasi } from '../components/gorsel/SayfaBasi'
 import { Helmet } from 'react-helmet-async'
 import { useAppStore } from '../store/useAppStore'
 import { getHaberler, haberlerCol, updateDocument, getAll, where } from '../lib/firestore'
@@ -50,8 +51,8 @@ export function Haberler() {
 
   const cardBg = d ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)'
   const cardBorder = d ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)'
-  const textColor = d ? '#EDF2F1' : '#102B2A'
-  const mutedColor = d ? '#93AAA6' : '#5F7875'
+  const textColor = d ? '#EDF1F8' : '#0B1226'
+  const mutedColor = d ? '#9AA8C0' : '#5B6880'
 
   useEffect(() => {
     checkAndActivateScheduled()
@@ -82,7 +83,7 @@ export function Haberler() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', paddingTop: 'clamp(120px, 16vh, 168px)', paddingBottom: 120 }}>
+    <div style={{ minHeight: '100vh', paddingBottom: 120 }}>
       <Helmet>
         <title>Haberler & Duyurular | Mülakat Soruları</title>
         <meta name="description" content="Yazılım mülakat ipuçları, sektör haberleri, platform güncellemeleri ve başarı hikâyeleri. Kariyerine değer katan içerikler mulakatsorulari.com.tr'de." />
@@ -91,12 +92,8 @@ export function Haberler() {
         <meta property="og:url" content="https://mulakatsorulari.com.tr/haberler" />
         <link rel="canonical" href="https://mulakatsorulari.com.tr/haberler" />
       </Helmet>
-      <div style={{ maxWidth: 820, margin: '0 auto', padding: '0 20px' }}>
-        {/* Sayfa başlığı */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 32 }}>
-          <h1 className="baslik" style={{ fontSize: 'clamp(42px, 7vw, 104px)' }}>Haberler</h1>
-          <p style={{ color: mutedColor, fontSize: 19, margin: '16px 0 0' }}>Mülakat tüyoları, sektörden gelişmeler ve sitedeki yenilikler.</p>
-        </motion.div>
+      <SayfaBasi gorsel="yapay-zeka" baslik="Haberler" aciklama="Mülakat tüyoları, sektörden gelişmeler ve sitedeki yenilikler." />
+      <div className="ic-govde" style={{ maxWidth: 860, margin: '0 auto', paddingInline: 20 }}>
 
         {/* Filtre + sıralama */}
         <div style={{ marginBottom: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -123,12 +120,12 @@ export function Haberler() {
         {/* Feed */}
         {loading ? (
           <div style={{ textAlign: 'center', padding: '64px 0', color: mutedColor }}>
-            <div style={{ width: 32, height: 32, border: '3px solid rgba(28,133,120,0.2)', borderTopColor: '#1C8578', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 12px' }} />
+            <div style={{ width: 32, height: 32, border: '3px solid rgba(59,107,246,0.2)', borderTopColor: '#3B6BF6', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 12px' }} />
             <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
             Haberler yükleniyor...
           </div>
         ) : haberler.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '64px 0', background: cardBg, border: cardBorder, borderRadius: 10 }}>
+          <div style={{ textAlign: 'center', padding: '64px 0', background: cardBg, border: cardBorder, borderRadius: 16 }}>
             <p style={{ color: mutedColor, fontSize: 17 }}>Bu kategoride henüz haber yok.</p>
           </div>
         ) : (
@@ -152,10 +149,10 @@ export function Haberler() {
                   disabled={loadingMore}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 7,
-                    padding: '11px 28px', borderRadius: 6, border: `1px solid ${d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+                    padding: '11px 28px', borderRadius: 10, border: `1px solid ${d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                     cursor: loadingMore ? 'wait' : 'pointer',
                     background: d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-                    color: d ? '#93AAA6' : '#3F5C59', fontSize: 15, fontWeight: 600,
+                    color: d ? '#9AA8C0' : '#46536C', fontSize: 15, fontWeight: 600,
                     transition: 'all 0.15s',
                   }}
                 >

@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useAppStore } from '../store/useAppStore'
 
 export function useTheme() {
-  const { theme, toggleTheme, setTheme } = useAppStore()
+  const { theme, toggleTheme } = useAppStore()
 
   useEffect(() => {
     const root = document.documentElement
@@ -12,14 +12,6 @@ export function useTheme() {
       root.classList.remove('dark')
     }
   }, [theme])
-
-  useEffect(() => {
-    const stored = localStorage.getItem('app-store')
-    if (!stored) {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      setTheme(prefersDark ? 'dark' : 'light')
-    }
-  }, [setTheme])
 
   return { theme, toggleTheme }
 }

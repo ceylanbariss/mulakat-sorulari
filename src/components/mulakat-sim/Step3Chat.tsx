@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Send, StopCircle, ShieldAlert, ArrowLeft } from 'lucide-react'
+import { Mic, Send, StopCircle, ShieldAlert, ArrowLeft } from 'lucide-react'
 
 const MAX_ANSWER_CHARS = 2000
 import { toast } from 'sonner'
@@ -300,10 +300,10 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
               alignItems: 'center',
               gap: '4px',
               padding: '5px 10px',
-              borderRadius: '6px',
+              borderRadius: '10px',
               border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
               background: 'transparent',
-              color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)',
+              color: d ? 'var(--muted)' : 'var(--muted)',
               fontSize: '14px',
               fontWeight: 600,
               cursor: 'pointer',
@@ -313,15 +313,15 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
           </button>
           <span style={{
             padding: '5px 12px',
-            borderRadius: '10px',
+            borderRadius: '16px',
             fontSize: '14px',
             fontWeight: 700,
-            background: 'rgba(28,133,120,0.15)',
-            color: '#F2BE55',
+            background: 'rgba(59,107,246,0.15)',
+            color: 'var(--vurgu)',
           }}>
             {INTERVIEW_TYPE_LABELS[interviewType ?? '']}
           </span>
-          <span style={{ fontSize: '15px', color: d ? 'rgba(95,120,117,0.92)' : 'rgba(95,120,117,0.92)', fontWeight: 500 }}>
+          <span style={{ fontSize: '15px', color: d ? 'var(--muted)' : 'var(--muted)', fontWeight: 500 }}>
             {questionCount} / {MAX_QUESTIONS} soru
           </span>
         </div>
@@ -332,10 +332,10 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
             alignItems: 'center',
             gap: '6px',
             padding: '8px 16px',
-            borderRadius: '8px',
+            borderRadius: '12px',
             border: '1px solid rgba(200,69,47,0.3)',
             background: d ? 'rgba(200,69,47,0.08)' : 'rgba(200,69,47,0.05)',
-            color: '#EE8A6E',
+            color: 'var(--kotu)',
             fontSize: '15px',
             fontWeight: 600,
             cursor: 'pointer',
@@ -351,7 +351,7 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
         style={{
           background: cardBg,
           border: cardBorder,
-          borderRadius: '10px',
+          borderRadius: '16px',
           padding: '16px',
           flex: 1,
           minHeight: 0,
@@ -361,7 +361,7 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
         }}
       >
         {messages.length === 0 && !isLoading && (
-          <div style={{ textAlign: 'center', padding: '40px 0', color: d ? 'rgba(95,120,117,0.92)' : 'rgba(95,120,117,0.92)', fontSize: '16px' }}>
+          <div style={{ textAlign: 'center', padding: '40px 0', color: d ? 'var(--muted)' : 'var(--muted)', fontSize: '16px' }}>
             Mülakat hazırlanıyor…
           </div>
         )}
@@ -373,8 +373,8 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
         {/* Yükleniyor - üç nokta animasyonu */}
         {isLoading && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#1C8578', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', flexShrink: 0 }}>
-              🎤
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#3B6BF6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', flexShrink: 0 }}>
+              <Mic size={16} />
             </div>
             <div style={{
               padding: '12px 16px',
@@ -391,7 +391,7 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
                     width: '7px',
                     height: '7px',
                     borderRadius: '50%',
-                    background: '#1C8578',
+                    background: '#3B6BF6',
                     opacity: 0.5,
                     animation: `bounce 1.2s ease-in-out ${i * 0.2}s infinite`,
                   }}
@@ -410,9 +410,9 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
             {/* Görev badge */}
             <div style={{ marginBottom: '8px' }}>
               <span style={{
-                padding: '3px 10px', borderRadius: '8px', fontSize: '13px', fontWeight: 700,
-                background: currentTaskType === 'sql' ? 'rgba(28,133,120,0.15)' : currentTaskType === 'algorithm' ? 'rgba(208,138,14,0.15)' : 'rgba(76,143,63,0.15)',
-                color: currentTaskType === 'sql' ? '#F2BE55' : currentTaskType === 'algorithm' ? '#F5B32E' : '#93C97A',
+                padding: '3px 10px', borderRadius: '12px', fontSize: '13px', fontWeight: 700,
+                background: currentTaskType === 'sql' ? 'rgba(59,107,246,0.15)' : currentTaskType === 'algorithm' ? 'rgba(208,138,14,0.15)' : 'rgba(76,143,63,0.15)',
+                color: currentTaskType === 'sql' ? 'var(--vurgu)' : currentTaskType === 'algorithm' ? 'var(--orta)' : 'var(--iyi)',
               }}>
                 {currentTaskType === 'sql' ? 'SQL Görevi' : currentTaskType === 'algorithm' ? 'Algoritma Görevi' : '💻 Kod Görevi'}
               </span>
@@ -433,8 +433,8 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
               style={{
                 width: '100%', boxSizing: 'border-box',
                 minHeight: '160px', resize: 'vertical',
-                background: '#0A2928', color: '#F5F8F7',
-                border: '1px solid #30363d', borderRadius: '6px',
+                background: '#070C1D', color: '#F6F8FC',
+                border: '1px solid #30363d', borderRadius: '10px',
                 padding: '12px 14px', fontSize: '15px',
                 fontFamily: '"JetBrains Mono", "Courier New", monospace',
                 lineHeight: 1.6, outline: 'none',
@@ -450,9 +450,9 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
                 rows={2}
                 disabled={isLoading}
                 style={{
-                  flex: 1, background: 'transparent', border: cardBorder, borderRadius: '6px',
+                  flex: 1, background: 'transparent', border: cardBorder, borderRadius: '10px',
                   padding: '8px 12px', fontSize: '15px',
-                  color: d ? 'rgba(220,229,227,0.9)' : '#102B2A',
+                  color: d ? 'rgba(226,232,240,0.9)' : '#0B1226',
                   fontFamily: 'inherit', resize: 'none', outline: 'none',
                   opacity: isLoading ? 0.5 : 1,
                 }}
@@ -461,15 +461,15 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
                 onClick={handleSendAnswer}
                 disabled={!codeAnswer.trim() || isLoading}
                 style={{
-                  width: '40px', height: '40px', borderRadius: '8px', border: 'none', flexShrink: 0,
-                  background: codeAnswer.trim() && !isLoading ? '#1C8578' : d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+                  width: '40px', height: '40px', borderRadius: '12px', border: 'none', flexShrink: 0,
+                  background: codeAnswer.trim() && !isLoading ? '#3B6BF6' : d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
                   cursor: codeAnswer.trim() && !isLoading ? 'pointer' : 'not-allowed',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   transition: 'all 0.2s',
                   boxShadow: codeAnswer.trim() && !isLoading ? 'none' : 'none',
                 }}
               >
-                <Send size={16} style={{ color: codeAnswer.trim() && !isLoading ? '#fff' : d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)' }} />
+                <Send size={16} style={{ color: codeAnswer.trim() && !isLoading ? '#fff' : d ? 'var(--muted)' : 'var(--muted)' }} />
               </button>
             </div>
           </div>
@@ -477,7 +477,7 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
           <div style={{
             background: cardBg,
             border: cardBorder,
-            borderRadius: '10px',
+            borderRadius: '16px',
             padding: '12px 16px',
             display: 'flex',
             gap: '12px',
@@ -500,7 +500,7 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
                   resize: 'none',
                   fontSize: '16px',
                   lineHeight: 1.65,
-                  color: d ? 'rgba(220,229,227,0.9)' : '#102B2A',
+                  color: d ? 'rgba(226,232,240,0.9)' : '#0B1226',
                   fontFamily: 'inherit',
                   opacity: isLoading ? 0.5 : 1,
                 }}
@@ -509,8 +509,8 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
                 <span style={{
                   fontSize: '13px',
                   color: currentAnswer.length >= MAX_ANSWER_CHARS
-                    ? '#EE8A6E'
-                    : d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)',
+                    ? 'var(--kotu)'
+                    : d ? 'var(--muted)' : 'var(--muted)',
                   alignSelf: 'flex-end',
                   lineHeight: 1,
                   paddingBottom: '2px',
@@ -525,10 +525,10 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
               style={{
                 width: '40px',
                 height: '40px',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 border: 'none',
                 background: currentAnswer.trim() && !isLoading
-                  ? '#1C8578'
+                  ? '#3B6BF6'
                   : d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
                 cursor: currentAnswer.trim() && !isLoading ? 'pointer' : 'not-allowed',
                 display: 'flex',
@@ -539,7 +539,7 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
                 boxShadow: currentAnswer.trim() && !isLoading ? 'none' : 'none',
               }}
             >
-              <Send size={16} style={{ color: currentAnswer.trim() && !isLoading ? '#fff' : d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)' }} />
+              <Send size={16} style={{ color: currentAnswer.trim() && !isLoading ? '#fff' : d ? 'var(--muted)' : 'var(--muted)' }} />
             </button>
           </div>
         )
@@ -552,9 +552,9 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
             style={{
               width: '100%',
               padding: '15px 28px',
-              borderRadius: '8px',
+              borderRadius: '12px',
               border: 'none',
-              background: '#1C8578',
+              background: '#3B6BF6',
               color: '#fff',
               fontSize: '17px',
               fontWeight: 700,
@@ -571,14 +571,14 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
       {isTerminated && (
         <div style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px',
-          padding: '20px', borderRadius: '8px', textAlign: 'center',
+          padding: '20px', borderRadius: '12px', textAlign: 'center',
           background: 'rgba(200,69,47,0.08)', border: '1px solid rgba(200,69,47,0.25)',
         }}>
           <ShieldAlert size={28} color="#EE8A6E" />
-          <span style={{ fontSize: '16px', fontWeight: 600, color: '#EE8A6E' }}>
+          <span style={{ fontSize: '16px', fontWeight: 600, color: 'var(--kotu)' }}>
             Mülakat Sonlandırıldı
           </span>
-          <span style={{ fontSize: '15px', color: d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)' }}>
+          <span style={{ fontSize: '15px', color: d ? 'var(--muted)' : 'var(--muted)' }}>
             Uygunsuz içerik nedeniyle mülakat sona erdirildi.
           </span>
         </div>
@@ -595,24 +595,24 @@ export function Step3Chat({ d, userId, onFinished }: Props) {
       <Dialog.Root open={showBackConfirm} onOpenChange={(v) => !v && setShowBackConfirm(false)}>
         <Dialog.Portal>
           <Dialog.Overlay style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'none', WebkitBackdropFilter: 'none', zIndex: 200 }} />
-          <Dialog.Content style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', background: d ? '#143B39' : '#ffffff', border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)', borderRadius: '10px', padding: '36px', width: '90vw', maxWidth: '380px', zIndex: 201, textAlign: 'center', boxShadow: '0 24px 80px rgba(0,0,0,0.3)' }}>
+          <Dialog.Content style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', background: d ? '#121B36' : '#ffffff', border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)', borderRadius: '16px', padding: '36px', width: '90vw', maxWidth: '380px', zIndex: 201, textAlign: 'center', boxShadow: '0 24px 80px rgba(0,0,0,0.3)' }}>
             <div style={{ fontSize: '44px', marginBottom: '14px', lineHeight: 1 }}>⚠️</div>
-            <Dialog.Title style={{ fontSize: '18px', fontWeight: 680, color: d ? 'white' : '#102B2A', marginBottom: '8px', letterSpacing: '-0.02em' }}>
+            <Dialog.Title style={{ fontSize: '18px', fontWeight: 680, color: d ? 'white' : '#0B1226', marginBottom: '8px', letterSpacing: '-0.02em' }}>
               Mülakata Geri Dön?
             </Dialog.Title>
-            <p style={{ fontSize: '16px', color: d ? 'rgba(160,184,179,0.92)' : 'rgba(63,92,89,0.92)', lineHeight: 1.65, marginBottom: '24px' }}>
+            <p style={{ fontSize: '16px', color: d ? 'var(--muted)' : 'var(--muted)', lineHeight: 1.65, marginBottom: '24px' }}>
               Mülakat devam ediyor. Geri dönerseniz bu oturum kaybolacak ve mülakat türü seçim ekranına yönlendirileceksiniz.
             </p>
             <div style={{ display: 'flex', gap: '10px' }}>
               <button
                 onClick={() => setShowBackConfirm(false)}
-                style={{ flex: 1, padding: '12px', borderRadius: '8px', fontSize: '16px', fontWeight: 600, border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)', background: 'transparent', color: d ? 'rgba(160,184,179,0.92)' : 'rgba(63,92,89,0.92)', cursor: 'pointer' }}
+                style={{ flex: 1, padding: '12px', borderRadius: '12px', fontSize: '16px', fontWeight: 600, border: d ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)', background: 'transparent', color: d ? 'var(--muted)' : 'var(--muted)', cursor: 'pointer' }}
               >
                 Devam Et
               </button>
               <button
                 onClick={handleConfirmGoBack}
-                style={{ flex: 1, padding: '12px', borderRadius: '8px', fontSize: '16px', fontWeight: 700, border: 'none', background: 'rgba(200,69,47,0.15)', color: '#EE8A6E', cursor: 'pointer' }}
+                style={{ flex: 1, padding: '12px', borderRadius: '12px', fontSize: '16px', fontWeight: 700, border: 'none', background: 'rgba(200,69,47,0.15)', color: 'var(--kotu)', cursor: 'pointer' }}
               >
                 Geri Dön
               </button>

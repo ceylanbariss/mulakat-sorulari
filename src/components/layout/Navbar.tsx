@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ThemeToggle } from '../ui/ThemeToggle'
-import { Isaret } from '../oda/Isaret'
 import { cn } from '../../lib/utils'
 import { useAuthStore } from '../../store/useAuthStore'
 import { logout } from '../../lib/auth'
@@ -23,7 +22,7 @@ export function Navbar() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [koyu, setKoyu] = useState(pathname === '/')
+  const [koyu, setKoyu] = useState(true)
   const [gizli, setGizli] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { user } = useAuthStore()
@@ -62,7 +61,7 @@ export function Navbar() {
   return (
     <header className={cn('menu', koyu ? 'menu--koyu' : scrolled && 'menu--dolu', gizli && 'menu--gizli')}>
       <div className="kap menu__ic">
-        <Link to="/" className="menu__logo"><Isaret /> Mülakat Soruları</Link>
+        <Link to="/" className="menu__logo"><img src="/logo.png" alt="" width={46} height={46} /> Mülakat Soruları</Link>
 
         <nav className="menu__liste" aria-label="Ana menü">
           {navLinks.map(({ to, label }) => (
@@ -86,7 +85,7 @@ export function Navbar() {
               initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }}
               transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>
               <div className="kap menu__ic" style={{ flexShrink: 0 }}>
-                <Link to="/" className="menu__logo" onClick={() => setMenuOpen(false)}><Isaret /> Mülakat Soruları</Link>
+                <Link to="/" className="menu__logo" onClick={() => setMenuOpen(false)}><img src="/logo.png" alt="" width={46} height={46} /> Mülakat Soruları</Link>
                 <button autoFocus className="menu__dugme" onClick={() => setMenuOpen(false)} aria-label="Menüyü kapat"><X size={24} /></button>
               </div>
               <nav className="kap" aria-label="Mobil menü">

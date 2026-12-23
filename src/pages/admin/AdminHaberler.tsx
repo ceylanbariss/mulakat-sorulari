@@ -8,15 +8,15 @@ import type { HaberDoc } from '../../lib/firestore'
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
-  bg: '#0A2928', card: '#0A2928', sidebar: '#0A2928',
-  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(28,133,120,0.3)',
-  cyan: '#1C8578', purple: '#1C8578',
-  t1: '#ffffff', t2: '#93AAA6', t3: '#5F7875',
-  gradient: '#1C8578',
+  bg: '#070C1D', card: '#070C1D', sidebar: '#070C1D',
+  border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(59,107,246,0.3)',
+  cyan: '#3B6BF6', purple: '#3B6BF6',
+  t1: '#ffffff', t2: '#9AA8C0', t3: '#5B6880',
+  gradient: '#3B6BF6',
 }
 
 const DURUM_COLOR: Record<string, { bg: string; color: string; label: string }> = {
-  taslak: { bg: 'rgba(95,120,117,0.15)', color: '#93AAA6', label: 'TASLAK' },
+  taslak: { bg: 'rgba(91,104,128,0.15)', color: '#9AA8C0', label: 'TASLAK' },
   yayinda: { bg: 'rgba(76,143,63,0.1)', color: '#4C8F3F', label: 'YAYINDA' },
   zamanlanmis: { bg: 'rgba(208,138,14,0.1)', color: '#D08A0E', label: 'ZAMANLANMIŞ' },
 }
@@ -40,7 +40,7 @@ function formatDate(ts: unknown): string {
 function IconBtn({ onClick, hoverColor, children }: { onClick: () => void; hoverColor: string; children: React.ReactNode }) {
   const [hov, setHov] = useState(false)
   return (
-    <button onClick={onClick} style={{ padding: 6, borderRadius: 6, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#5F7875', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
+    <button onClick={onClick} style={{ padding: 6, borderRadius: 10, border: 'none', cursor: 'pointer', background: hov ? `${hoverColor}18` : 'transparent', color: hov ? hoverColor : '#5B6880', transition: 'all 0.15s', display: 'flex', alignItems: 'center' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
       {children}
     </button>
@@ -54,12 +54,12 @@ function DeleteConfirm({ open, title, onCancel, onConfirm }: { open: boolean; ti
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.85)', backdropFilter: 'none' }}>
           <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }}
-            style={{ background: '#0A2928', border: '1px solid rgba(200,69,47,0.2)', borderRadius: 8, width: '100%', maxWidth: 400, padding: 28 }}>
+            style={{ background: '#070C1D', border: '1px solid rgba(200,69,47,0.2)', borderRadius: 12, width: '100%', maxWidth: 400, padding: 28 }}>
             <h3 style={{ color: C.t1, fontWeight: 700, fontSize: 15, margin: '0 0 10px' }}>Silmek istediğinden emin misin?</h3>
             <p style={{ color: C.t2, fontSize: 13, margin: '0 0 24px', lineHeight: 1.6 }}>"{title}" başlıklı haberi silmek üzeresin. Bu işlem geri alınamaz.</p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-              <button onClick={onCancel} style={{ padding: '9px 20px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', background: 'transparent', color: C.t2, fontSize: 13, fontWeight: 600 }}>İptal</button>
-              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: '#C8452F', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
+              <button onClick={onCancel} style={{ padding: '9px 20px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', background: 'transparent', color: C.t2, fontSize: 13, fontWeight: 600 }}>İptal</button>
+              <button onClick={onConfirm} style={{ padding: '9px 20px', borderRadius: 10, border: 'none', cursor: 'pointer', background: '#C8452F', color: '#fff', fontSize: 13, fontWeight: 600 }}>Sil</button>
             </div>
           </motion.div>
         </motion.div>
@@ -123,7 +123,7 @@ export function AdminHaberler() {
         </div>
         <button
           onClick={() => navigate('/admin/haberler/yeni')}
-          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 6, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 700, boxShadow: 'none' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 20px', borderRadius: 10, border: 'none', cursor: 'pointer', background: C.gradient, color: '#fff', fontSize: 13, fontWeight: 700, boxShadow: 'none' }}
         >
           <Plus size={15} /> Yeni Haber
         </button>
@@ -139,9 +139,9 @@ export function AdminHaberler() {
               key={key}
               onClick={() => setDurumFilter(key)}
               style={{
-                padding: '6px 14px', borderRadius: 10, border: `1px solid ${durumFilter === key ? C.cyan : C.border}`,
+                padding: '6px 14px', borderRadius: 16, border: `1px solid ${durumFilter === key ? C.cyan : C.border}`,
                 cursor: 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.15s',
-                background: durumFilter === key ? 'rgba(28,133,120,0.15)' : 'transparent',
+                background: durumFilter === key ? 'rgba(59,107,246,0.15)' : 'transparent',
                 color: durumFilter === key ? C.cyan : C.t3,
               }}
             >
@@ -155,7 +155,7 @@ export function AdminHaberler() {
       {loading ? (
         <div style={{ textAlign: 'center', padding: '48px 0', color: C.t3 }}>Yükleniyor...</div>
       ) : filtered.length === 0 ? (
-        <div style={{ padding: '64px 0', textAlign: 'center', color: C.t3, fontSize: 14, background: C.card, border: `1px solid ${C.border}`, borderRadius: 8 }}>
+        <div style={{ padding: '64px 0', textAlign: 'center', color: C.t3, fontSize: 14, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12 }}>
           Henüz haber yok. İlk haberi ekle!
         </div>
       ) : (
@@ -165,7 +165,7 @@ export function AdminHaberler() {
             return (
               <div
                 key={haber._id}
-                style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 8, padding: '14px 20px', display: 'flex', alignItems: 'center', gap: 14, transition: 'all 0.15s' }}
+                style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: '14px 20px', display: 'flex', alignItems: 'center', gap: 14, transition: 'all 0.15s' }}
                 onMouseEnter={e => {
                   e.currentTarget.style.borderColor = C.borderHover
                   const actions = e.currentTarget.querySelector('.haber-actions') as HTMLElement
@@ -178,7 +178,7 @@ export function AdminHaberler() {
                 }}
               >
                 {/* Tip icon */}
-                <div style={{ width: 36, height: 36, borderRadius: 6, background: 'rgba(28,133,120,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(59,107,246,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Newspaper size={15} style={{ color: C.cyan }} />
                 </div>
 
@@ -188,10 +188,10 @@ export function AdminHaberler() {
                     <h3 style={{ color: C.t1, fontWeight: 600, fontSize: 14, margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 300 }}>
                       {haber.baslik}
                     </h3>
-                    <span style={{ padding: '2px 8px', borderRadius: 6, fontSize: 10, fontWeight: 700, letterSpacing: 'normal', background: 'rgba(28,133,120,0.1)', color: C.cyan }}>
+                    <span style={{ padding: '2px 8px', borderRadius: 10, fontSize: 10, fontWeight: 700, letterSpacing: 'normal', background: 'rgba(59,107,246,0.1)', color: C.cyan }}>
                       {KATEGORI_LABEL[haber.kategori] ?? haber.kategori}
                     </span>
-                    <span style={{ padding: '2px 8px', borderRadius: 6, fontSize: 10, fontWeight: 700, letterSpacing: 'normal', background: durum.bg, color: durum.color }}>
+                    <span style={{ padding: '2px 8px', borderRadius: 10, fontSize: 10, fontWeight: 700, letterSpacing: 'normal', background: durum.bg, color: durum.color }}>
                       {durum.label}
                     </span>
                   </div>
@@ -205,7 +205,7 @@ export function AdminHaberler() {
 
                 {/* Aksiyonlar */}
                 <div className="haber-actions" style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0, opacity: 0, transition: 'opacity 0.15s' }}>
-                  <IconBtn onClick={() => navigate(`/admin/haberler/duzenle/${haber._id}`)} hoverColor="#1C8578">
+                  <IconBtn onClick={() => navigate(`/admin/haberler/duzenle/${haber._id}`)} hoverColor="#3B6BF6">
                     <Pencil size={15} />
                   </IconBtn>
                   <IconBtn onClick={() => setDeleteTarget(haber)} hoverColor="#C8452F">

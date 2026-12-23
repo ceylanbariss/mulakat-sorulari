@@ -1,3 +1,4 @@
+import { Mic, User } from 'lucide-react'
 import type { ChatMessage as ChatMessageType } from '../../store/useMulakatStore'
 
 interface Props {
@@ -22,7 +23,7 @@ export function ChatMessage({ message, d }: Props) {
             width: '32px',
             height: '32px',
             borderRadius: '50%',
-            background: '#1C8578',
+            background: '#3B6BF6',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -32,7 +33,7 @@ export function ChatMessage({ message, d }: Props) {
             marginTop: '2px',
           }}
         >
-          🎤
+          <Mic size={16} />
         </div>
       )}
       <div
@@ -44,11 +45,11 @@ export function ChatMessage({ message, d }: Props) {
             ? d
               ? 'rgba(255,255,255,0.07)'
               : 'rgba(0,0,0,0.05)'
-            : '#1C8578',
+            : '#3B6BF6',
           color: isInterviewer
             ? d
-              ? 'rgba(220,229,227,0.9)'
-              : '#143B39'
+              ? 'rgba(226,232,240,0.9)'
+              : '#121B36'
             : '#ffffff',
           fontSize: '16px',
           lineHeight: 1.65,
@@ -67,7 +68,7 @@ export function ChatMessage({ message, d }: Props) {
             width: '32px',
             height: '32px',
             borderRadius: '50%',
-            background: '#1C8578',
+            background: '#3B6BF6',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -77,7 +78,7 @@ export function ChatMessage({ message, d }: Props) {
             marginTop: '2px',
           }}
         >
-          👤
+          <User size={16} />
         </div>
       )}
     </div>

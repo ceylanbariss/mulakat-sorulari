@@ -29,14 +29,14 @@ export function StepIndicator({ currentStep, d }: Props) {
                   fontWeight: 700,
                   transition: 'all 0.3s',
                   background: isCompleted
-                    ? '#4C8F3F'
+                    ? (d ? '#7FD0A0' : '#23794F')
                     : isActive
-                    ? '#1C8578'
+                    ? '#3B6BF6'
                     : d
                     ? 'rgba(255,255,255,0.08)'
                     : 'rgba(0,0,0,0.07)',
-                  color: isCompleted || isActive ? '#fff' : d ? 'rgba(160,184,179,0.92)' : 'rgba(95,120,117,0.92)',
-                  boxShadow: isActive ? '0 0 0 4px rgba(28,133,120,0.2)' : 'none',
+                  color: isCompleted || isActive ? '#fff' : d ? 'var(--muted)' : 'var(--muted)',
+                  boxShadow: isActive ? '0 0 0 4px rgba(59,107,246,0.2)' : 'none',
                 }}
               >
                 {isCompleted ? '✓' : step.num}
@@ -46,10 +46,10 @@ export function StepIndicator({ currentStep, d }: Props) {
                   fontSize: '13px',
                   fontWeight: isActive ? 700 : 500,
                   color: isActive
-                    ? d ? '#F2BE55' : '#1C8578'
+                    ? 'var(--vurgu)'
                     : isCompleted
-                    ? '#4C8F3F'
-                    : d ? 'rgba(95,120,117,0.92)' : 'rgba(95,120,117,0.92)',
+                    ? (d ? '#7FD0A0' : '#23794F')
+                    : d ? 'var(--muted)' : 'var(--muted)',
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -66,7 +66,7 @@ export function StepIndicator({ currentStep, d }: Props) {
                   marginLeft: '6px',
                   marginRight: '6px',
                   background: isCompleted
-                    ? '#4C8F3F'
+                    ? (d ? '#7FD0A0' : '#23794F')
                     : d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
                   transition: 'background 0.3s',
                 }}

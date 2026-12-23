@@ -1,3 +1,4 @@
+import { SayfaBasi } from '../components/gorsel/SayfaBasi'
 import { useAppStore } from '../store/useAppStore'
 
 export function KullanimSartlari() {
@@ -5,13 +6,12 @@ export function KullanimSartlari() {
   const d = theme === 'dark'
 
   const textColor = d ? 'rgba(255,255,255,0.78)' : 'rgba(0,0,0,0.78)'
-  const headingColor = d ? '#fff' : '#102B2A'
+  const headingColor = d ? '#fff' : '#0B1226'
 
   return (
-    <div style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(120px, 16vh, 168px) 24px 120px' }}>
-      <h1 className="baslik" style={{ fontSize: 'clamp(34px, 5vw, 64px)', marginBottom: 16 }}>
-        MülakatSoruları.com.tr Üyelik Sözleşmesi
-      </h1>
+    <div className="ic-sayfa">
+    <SayfaBasi gorsel="kamu" baslik="Üyelik sözleşmesi" aciklama="MülakatSoruları.com.tr Üyelik Sözleşmesi" />
+    <div className="ic-govde" style={{ maxWidth: '860px', margin: '0 auto', paddingInline: 24, paddingBottom: 120 }}>
       <p style={{ fontSize: '14px', color: d ? 'rgba(255,255,255,0.65)' : 'rgba(0,0,0,0.65)', marginBottom: '40px' }}>
         Son güncelleme: Nisan 2026
       </p>
@@ -114,6 +114,7 @@ export function KullanimSartlari() {
         </div>
 
       </div>
+    </div>
     </div>
   )
 }
