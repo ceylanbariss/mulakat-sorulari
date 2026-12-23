@@ -26,7 +26,7 @@ const C = {
   bg: '#070C1D', card: '#070C1D', sidebar: '#070C1D',
   border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(208,138,14,0.3)',
   cyan: '#D08A0E', purple: '#E6BC63', // Amber theme for Announcements
-  t1: '#ffffff', t2: '#9AA8C0', t3: '#5B6880',
+  t1: '#ffffff', t2: '#9AA8C0', t3: '#93A1BA',
   gradient: '#D08A0E',
 }
 

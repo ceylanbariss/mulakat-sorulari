@@ -20,7 +20,7 @@ const C = {
   bg: '#070C1D', card: '#070C1D', sidebar: '#070C1D',
   border: 'rgba(255,255,255,0.06)', borderHover: 'rgba(76,143,63,0.3)',
   cyan: '#4C8F3F', purple: '#93C97A', // Emerald theme for Users
-  t1: '#ffffff', t2: '#9AA8C0', t3: '#5B6880',
+  t1: '#ffffff', t2: '#9AA8C0', t3: '#93A1BA',
   gradient: '#4C8F3F',
 }
 

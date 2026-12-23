@@ -13,7 +13,7 @@ import { serverTimestamp, Timestamp } from 'firebase/firestore'
 const C = {
   bg: '#070C1D', card: '#070C1D',
   border: 'rgba(255,255,255,0.06)', borderFocus: 'rgba(59,107,246,0.4)',
-  cyan: '#3B6BF6', t1: '#ffffff', t2: '#9AA8C0', t3: '#5B6880',
+  cyan: '#3B6BF6', t1: '#ffffff', t2: '#9AA8C0', t3: '#93A1BA',
   gradient: '#3B6BF6',
 }
 
