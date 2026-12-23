@@ -8,7 +8,7 @@ import { useTrainingStats } from '../hooks/useTrainingStats'
 import { PersonalCoach } from '../components/stats/PersonalCoach'
 
 const CATEGORY_LABELS: Record<string, string> = {
-  yazilim: 'Yazılım', kamu: 'Kamu', banka: 'Banka', ik: 'İnsan Kaynakları',
+  yazilim: 'Yazılım', kamu: 'Kamu', banka: 'Banka', ik: 'İnsan Kaynakları', 'yapay-zeka': 'Yapay Zeka',
 }
 const CATEGORY_COLORS: Record<string, string> = {
   yazilim: 'var(--vurgu)', kamu: 'var(--iyi)', banka: 'var(--orta)', ik: 'var(--vurgu)',

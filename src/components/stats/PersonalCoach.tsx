@@ -8,7 +8,7 @@ import type { TrainingStats, TrainingSession, CategoryStat } from '../../hooks/u
 const ALL_CATEGORIES = ['yazilim', 'kamu', 'banka', 'ik']
 
 const CATEGORY_LABELS: Record<string, string> = {
-  yazilim: 'Yazılım', kamu: 'Kamu', banka: 'Banka', ik: 'İnsan Kaynakları',
+  yazilim: 'Yazılım', kamu: 'Kamu', banka: 'Banka', ik: 'İnsan Kaynakları', 'yapay-zeka': 'Yapay Zeka',
 }
 const MODE_LABELS: Record<string, string> = {
   flashcard: 'Flash Card', quiz: 'Quiz Modu', written: 'Yazılı Cevap',
