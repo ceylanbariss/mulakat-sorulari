@@ -189,7 +189,7 @@ export function CategoryDetail() {
 
         {questions.length > 0 && (
           <section className="kategori-bolum">
-            <h2>Dosyadan birkaç soru</h2>
+            <h2>Örnek sorular</h2>
             {questions.slice(0, 5).map(q => (
               <div key={q.id} className="soru-satiri">
                 <p>{q.question}</p>
